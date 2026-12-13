@@ -107,7 +107,20 @@
       color: #E2F1FF;
     }
 
-    /* Hero cover image: Day (ภาพปก.png) & Night after 18:00 (ภาพปกกลางคืน.png with fallback) */
+    /* Soft blue-to-sunset-orange header bar (never pitch dark) */
+    .twilight-header-bar {
+      background: linear-gradient(115deg, rgba(2, 132, 199, 0.92) 0%, rgba(56, 189, 248, 0.88) 46%, rgba(251, 146, 60, 0.90) 82%, rgba(255, 107, 74, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .twilight-drawer-panel {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.96) 0%, rgba(14, 165, 233, 0.95) 48%, rgba(251, 146, 60, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Hero cover image: Day (ภาพปก.png) & Evening/Night after 18:00 (ภาพปกกลางคืน.png with fallback) */
     .ocean-hero-backdrop {
       position: relative;
       background-color: #0096C7;
@@ -121,9 +134,9 @@
     }
 
     body.night-mode .ocean-hero-backdrop {
-      background-color: #040D1A;
+      background-color: #0A192F;
       background-image:
-        linear-gradient(180deg, rgba(4, 13, 26, 0.42) 0%, rgba(7, 25, 51, 0.35) 55%, rgba(4, 13, 26, 0.72) 100%),
+        linear-gradient(180deg, rgba(14, 116, 144, 0.22) 0%, rgba(251, 146, 60, 0.18) 58%, rgba(15, 23, 42, 0.58) 100%),
         url('ภาพปกกลางคืน.png'),
         url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
     }
@@ -223,7 +236,7 @@
     body.night-mode .ocean-sun-glow {
       background:
         radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 82% 30%, rgba(14, 165, 233, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 82% 30%, rgba(251, 146, 60, 0.14) 0%, transparent 38%),
         radial-gradient(circle at 50% 72%, rgba(56, 189, 248, 0.10) 0%, transparent 45%);
     }
 
@@ -387,7 +400,7 @@
     }
 
     body.night-mode .sunset-sky-footer {
-      background: linear-gradient(125deg, #061830 0%, #0C3866 38%, #9A3412 76%, #C2410C 100%);
+      background: linear-gradient(125deg, #0369A1 0%, #0284C7 35%, #EA580C 74%, #FF6B4A 100%);
     }
 
     /* Fresh crystal sea-blue sticky bottom bar */
@@ -450,38 +463,36 @@
   </div>
 
   <!-- ==================== HEADER WITH CLEAN MOBILE TOGGLE ==================== -->
-  <header id="main-header" class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-lagoon-100 shadow-xs transition-colors duration-300">
+  <header id="main-header" class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-lagoon-100 shadow-xs transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-lagoon-300 via-lagoon-400 to-lagoon-600 flex items-center justify-center text-white shadow-sm">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-lagoon-300 via-lagoon-400 to-lagoon-600 flex items-center justify-center text-white shadow-sm ring-1 ring-white/50">
           <i data-lucide="waves" class="w-5 h-5"></i>
         </div>
         <div>
           <span id="brand-title" class="font-extrabold text-lg tracking-tight text-lagoon-900 block leading-none transition-colors">
-            KohChang<span class="text-lagoon-500">Drive</span>
+            KohChang<span id="brand-accent" class="text-lagoon-500">Drive</span>
           </span>
-          <span data-i18n="brandSub" id="brand-sub" class="text-[11px] text-lagoon-600 font-semibold">Private Car Driver</span>
+          <span data-i18n="brandSub" id="brand-sub" class="text-[11px] text-lagoon-600 font-semibold transition-colors">Private Car Driver</span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-bold text-lagoon-900/80">
-        <a href="#steps" data-i18n="navSteps" class="hover:text-lagoon-500 transition">How to Book</a>
-        <a href="#story" data-i18n="navStory" class="hover:text-lagoon-500 transition">Island Story</a>
-        <a href="#routes" data-i18n="navRoutes" class="hover:text-lagoon-500 transition">Routes &amp; Rates</a>
+      <nav aria-label="Primary Navigation" id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-bold text-lagoon-900/80 transition-colors">
+        <a href="#steps" data-i18n="navSteps" class="hover:opacity-80 transition">How to Book</a>
+        <a href="#story" data-i18n="navStory" class="hover:opacity-80 transition">Island Story</a>
+        <a href="#routes" data-i18n="navRoutes" class="hover:opacity-80 transition">Routes &amp; Rates</a>
       </nav>
 
-      <!-- Desktop Controls (Hidden on Mobile so header never feels crowded) -->
+      <!-- Desktop Controls -->
       <div class="hidden md:flex items-center gap-2.5">
-        <!-- Day / Night Mode Button -->
         <button type="button" onclick="toggleDayNight()" id="desktop-theme-btn" aria-label="Toggle Day/Night Mode"
                 class="w-9 h-9 rounded-full bg-lagoon-50 border border-lagoon-200 text-lagoon-900 hover:bg-lagoon-100 flex items-center justify-center transition">
           <i data-lucide="moon" id="desktop-theme-icon" class="w-4 h-4"></i>
         </button>
 
-        <!-- Language Switcher -->
-        <div id="desktop-lang-box" class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200" role="group" aria-label="Language Switcher">
+        <div id="desktop-lang-box" class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200 transition-colors" role="group" aria-label="Language Switcher">
           <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition">
             EN
           </button>
@@ -512,8 +523,8 @@
       </div>
 
       <!-- Language & Day/Night Controls Inside Mobile Toggle -->
-      <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-        <div class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200" role="group" aria-label="Mobile Language Switcher">
+      <div class="pt-2 border-t border-white/25 flex items-center justify-between gap-2">
+        <div id="mobile-lang-box" class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200 transition-colors" role="group" aria-label="Mobile Language Switcher">
           <button type="button" id="m-lang-en-btn" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition">
             English (EN)
           </button>
@@ -537,7 +548,7 @@
   </header>
 
   <main class="relative z-10">
-    <!-- ==================== HERO SECTION (AUTO SWITCHES DAY / NIGHT AFTER 18:00) ==================== -->
+    <!-- ==================== HERO SECTION (STARTS DAY, AUTO SWITCHES AFTER 18:00) ==================== -->
     <section class="ocean-hero-backdrop text-white pt-10 sm:pt-14">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
         <div class="text-center max-w-2xl mx-auto">
@@ -1088,7 +1099,7 @@
         navRoutes: 'Routes & Rates',
         navBook: 'Book Now',
         heroPill: 'Fresh Island Breeze • Private Car + Local Driver',
-        heroPillNight: 'Island Night Breeze • 24/7 Private Car + Driver',
+        heroPillNight: 'Sunset & Evening Breeze • Private Car + Driver',
         heroKohChang: 'Koh Chang',
         heroPrivateDriver: 'Private Car Driver',
         heroDesc: 'Bright island colors, smooth coastal roads, and clear fixed fares. Choose your route and book in seconds.',
@@ -1161,7 +1172,7 @@
         totalFareLabel: 'Total Fixed Price',
         fareNote: 'Private car, driver & fuel included',
         sendPrompt: 'Book Now Via',
-        modeNightBtn: 'Night',
+        modeNightBtn: 'Sunset',
         modeDayBtn: 'Day'
       },
       th: {
@@ -1171,7 +1182,7 @@
         navRoutes: 'เส้นทาง & ราคา',
         navBook: 'จองรถ',
         heroPill: 'บรรยากาศสดชื่นแนวเกาะ • รถส่วนตัว + คนขับท้องถิ่น',
-        heroPillNight: 'บรรยากาศเกาะช้างยามค่ำคืน • บริการรับ-ส่ง 24 ชม.',
+        heroPillNight: 'บรรยากาศยามเย็นริมเกาะช้าง • รถส่วนตัว + คนขับ',
         heroKohChang: 'เกาะช้าง',
         heroPrivateDriver: 'รถส่วนตัวพร้อมคนขับ',
         heroDesc: 'สีสันสดชื่นริมทะเลเกาะช้าง ราคาชัดเจน จองง่ายได้ทันทีผ่านแชทหรือโทร',
@@ -1244,8 +1255,8 @@
         totalFareLabel: 'ราคาเหมาสุทธิ',
         fareNote: 'รวมรถส่วนตัว คนขับ และค่าน้ำมันแล้ว',
         sendPrompt: 'ส่งจองผ่านช่องทางที่ต้องการ',
-        modeNightBtn: 'กลางคืน',
-        modeDayBtn: 'กลางวัน'
+        modeNightBtn: 'โหมดเย็น',
+        modeDayBtn: 'โหมดกลางวัน'
       }
     };
 
@@ -1377,13 +1388,15 @@
       if (iconClose) iconClose.classList.add('hidden');
     }
 
-    /* Day / Night Theme (Auto after 18:00, plus manual toggle) */
+    /* Day / Evening-Sunset Theme (Starts in Day mode; auto switches after 18:00) */
     function applyThemeMode(night) {
       state.isNight = night;
       document.body.classList.toggle('night-mode', night);
 
       const header = document.getElementById('main-header');
       const brandTitle = document.getElementById('brand-title');
+      const brandAccent = document.getElementById('brand-accent');
+      const brandSub = document.getElementById('brand-sub');
       const desktopNav = document.getElementById('desktop-nav');
       const drawer = document.getElementById('mobile-nav-drawer');
       const mobileToggle = document.getElementById('mobile-menu-toggle');
@@ -1393,37 +1406,41 @@
 
       if (night) {
         header.classList.remove('bg-white/90', 'border-lagoon-100');
-        header.classList.add('bg-abyss-950/90', 'border-lagoon-800/60');
+        header.classList.add('twilight-header-bar');
         brandTitle.classList.replace('text-lagoon-900', 'text-white');
-        desktopNav.classList.replace('text-lagoon-900/80', 'text-sky-100/90');
+        brandAccent.classList.replace('text-lagoon-500', 'text-amber-200');
+        brandSub.classList.replace('text-lagoon-600', 'text-white/90');
+        desktopNav.classList.replace('text-lagoon-900/80', 'text-white');
         drawer.classList.remove('bg-white/95', 'border-lagoon-100');
-        drawer.classList.add('bg-abyss-900/95', 'border-lagoon-800/60');
+        drawer.classList.add('twilight-drawer-panel');
         mobileToggle.classList.remove('bg-lagoon-50', 'border-lagoon-200', 'text-lagoon-900');
-        mobileToggle.classList.add('bg-abyss-800', 'border-lagoon-700', 'text-sky-100');
+        mobileToggle.classList.add('bg-white/20', 'border-white/40', 'text-white');
         desktopThemeBtn.classList.remove('bg-lagoon-50', 'border-lagoon-200', 'text-lagoon-900');
-        desktopThemeBtn.classList.add('bg-abyss-800', 'border-lagoon-700', 'text-amber-300');
+        desktopThemeBtn.classList.add('bg-white/20', 'border-white/40', 'text-amber-200');
         mobileThemeBtn.classList.remove('bg-lagoon-50', 'border-lagoon-200', 'text-lagoon-900');
-        mobileThemeBtn.classList.add('bg-abyss-800', 'border-lagoon-700', 'text-amber-300');
+        mobileThemeBtn.classList.add('bg-white/20', 'border-white/40', 'text-amber-200');
         document.querySelectorAll('.mobile-drawer-link').forEach(a => {
           a.classList.remove('text-lagoon-900', 'hover:bg-lagoon-50');
-          a.classList.add('text-sky-100', 'hover:bg-abyss-800');
+          a.classList.add('text-white', 'hover:bg-white/15');
         });
       } else {
         header.classList.add('bg-white/90', 'border-lagoon-100');
-        header.classList.remove('bg-abyss-950/90', 'border-lagoon-800/60');
+        header.classList.remove('twilight-header-bar');
         brandTitle.classList.replace('text-white', 'text-lagoon-900');
-        desktopNav.classList.replace('text-sky-100/90', 'text-lagoon-900/80');
+        brandAccent.classList.replace('text-amber-200', 'text-lagoon-500');
+        brandSub.classList.replace('text-white/90', 'text-lagoon-600');
+        desktopNav.classList.replace('text-white', 'text-lagoon-900/80');
         drawer.classList.add('bg-white/95', 'border-lagoon-100');
-        drawer.classList.remove('bg-abyss-900/95', 'border-lagoon-800/60');
+        drawer.classList.remove('twilight-drawer-panel');
         mobileToggle.classList.add('bg-lagoon-50', 'border-lagoon-200', 'text-lagoon-900');
-        mobileToggle.classList.remove('bg-abyss-800', 'border-lagoon-700', 'text-sky-100');
+        mobileToggle.classList.remove('bg-white/20', 'border-white/40', 'text-white');
         desktopThemeBtn.classList.add('bg-lagoon-50', 'border-lagoon-200', 'text-lagoon-900');
-        desktopThemeBtn.classList.remove('bg-abyss-800', 'border-lagoon-700', 'text-amber-300');
+        desktopThemeBtn.classList.remove('bg-white/20', 'border-white/40', 'text-amber-200');
         mobileThemeBtn.classList.add('bg-lagoon-50', 'border-lagoon-200', 'text-lagoon-900');
-        mobileThemeBtn.classList.remove('bg-abyss-800', 'border-lagoon-700', 'text-amber-300');
+        mobileThemeBtn.classList.remove('bg-white/20', 'border-white/40', 'text-amber-200');
         document.querySelectorAll('.mobile-drawer-link').forEach(a => {
           a.classList.add('text-lagoon-900', 'hover:bg-lagoon-50');
-          a.classList.remove('text-sky-100', 'hover:bg-abyss-800');
+          a.classList.remove('text-white', 'hover:bg-white/15');
         });
       }
 
@@ -1449,10 +1466,11 @@
       applyThemeMode(!state.isNight);
     }
 
-    function initAutoNightByHour() {
+    function initThemeByTime() {
       const hour = new Date().getHours();
-      const shouldBeNight = hour >= 18 || hour < 6;
-      applyThemeMode(shouldBeNight);
+      // Default to day mode on open; only auto-switch to sunset/evening cover after 18:00
+      const shouldBeEvening = hour >= 18;
+      applyThemeMode(shouldBeEvening);
     }
 
     function setLanguage(lang) {
@@ -1731,7 +1749,7 @@
       }, 2400);
     }
 
-    initAutoNightByHour();
+    initThemeByTime();
     setLanguage('en');
   </script>
 </body>
