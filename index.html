@@ -93,7 +93,7 @@
   </script>
 
   <style>
-    /* Clean base canvas without water ripple layer */
+    /* Base canvas: White in Day, deep midnight blue in Night */
     body {
       background-color: #FFFFFF;
       color: #03254C;
@@ -107,24 +107,33 @@
       color: #E2F1FF;
     }
 
-    /* Yellow Header & Footer Bar */
-    .sunny-yellow-bar {
-      background: linear-gradient(120deg, #FDE047 0%, #FACC15 55%, #EAB308 100%);
-      border-color: rgba(202, 138, 4, 0.35);
+    /* Day Header & Footer (original style) */
+    .day-header-bar {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #CFFAFE;
     }
 
-    .sunny-yellow-drawer {
-      background: linear-gradient(180deg, #FACC15 0%, #EAB308 100%);
-      border-top-color: rgba(161, 98, 7, 0.25);
+    .day-footer-bar {
+      background: linear-gradient(90deg, #FF6B4A 0%, #FF8E53 55%, #F59E0B 100%);
+      color: #FFFFFF;
     }
 
-    /* "Driver" accent text that contrasts sharply on yellow */
-    .driver-accent-on-yellow {
+    /* Night Header & Footer: Soft sunlight pale yellow */
+    body.night-mode .night-yellow-bar {
+      background: linear-gradient(120deg, #FEFCE8 0%, #FEF9C3 55%, #FEF08A 100%) !important;
+      border-color: rgba(250, 204, 21, 0.45) !important;
+      color: #03254C !important;
+    }
+
+    body.night-mode .night-yellow-drawer {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FEF08A 100%) !important;
+      border-top-color: rgba(202, 138, 4, 0.25) !important;
+      color: #03254C !important;
+    }
+
+    .driver-accent-night {
       color: #C2410C;
-    }
-
-    body.night-mode .driver-accent-on-yellow {
-      color: #9A3412;
     }
 
     /* Hero cover image: Day (ภาพปก.png) & Night 18:00-05:59 (ภาพปกกลางคืน.png with fallback) */
@@ -143,12 +152,12 @@
     body.night-mode .ocean-hero-backdrop {
       background-color: #040D1A;
       background-image:
-        linear-gradient(180deg, rgba(4, 13, 26, 0.40) 0%, rgba(7, 25, 51, 0.32) 55%, rgba(4, 13, 26, 0.72) 100%),
+        linear-gradient(180deg, rgba(4, 13, 26, 0.36) 0%, rgba(7, 25, 51, 0.28) 55%, rgba(4, 13, 26, 0.66) 100%),
         url('ภาพปกกลางคืน.png'),
         url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
     }
 
-    /* Lower canvas transitions smoothly between white (day) and deep midnight blue (night) */
+    /* Lower canvas transitions between white (day) and deep midnight blue (night) */
     .white-lower-canvas {
       background-color: #FFFFFF;
       position: relative;
@@ -160,53 +169,62 @@
       background-color: #040D1A;
     }
 
-    /* Night mode card, table & form overrides */
+    /* Night mode: Fresh Pearl-White & Soft Ivory cards, tables, story box & inputs */
     body.night-mode .theme-card {
-      background-color: #09182D !important;
-      border-color: rgba(56, 189, 248, 0.22) !important;
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65) !important;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%) !important;
+      color: #03254C !important;
+      border-color: #BAE6FD !important;
+      box-shadow: 0 16px 34px -12px rgba(56, 189, 248, 0.22) !important;
     }
 
     body.night-mode .theme-story-box {
-      background: linear-gradient(135deg, rgba(9, 24, 45, 0.96) 0%, rgba(7, 20, 38, 0.98) 60%, rgba(16, 37, 68, 0.92) 100%) !important;
-      border-color: rgba(56, 189, 248, 0.25) !important;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF7 55%, #ECFEFF 100%) !important;
+      color: #03254C !important;
+      border-color: #BAE6FD !important;
+      box-shadow: 0 18px 38px -12px rgba(56, 189, 248, 0.24) !important;
     }
 
     body.night-mode .theme-subcard {
-      background-color: rgba(13, 33, 61, 0.85) !important;
-      border-color: rgba(56, 189, 248, 0.18) !important;
+      background-color: #FFFDF8 !important;
+      color: #03254C !important;
+      border-color: #E0F2FE !important;
     }
 
     body.night-mode .theme-heading-dark {
-      color: #F0F9FF !important;
+      color: #03254C !important;
     }
 
     body.night-mode .theme-muted {
-      color: #94B4D4 !important;
+      color: #475569 !important;
+    }
+
+    body.night-mode .theme-muted-on-dark {
+      color: #BAE6FD !important;
     }
 
     body.night-mode .theme-input {
-      background-color: #0D213D !important;
-      border-color: rgba(56, 189, 248, 0.28) !important;
-      color: #F0F9FF !important;
+      background-color: #FFFDF9 !important;
+      border-color: #BAE6FD !important;
+      color: #03254C !important;
     }
 
     body.night-mode .theme-table-head {
-      background-color: #0D213D !important;
-      border-color: rgba(56, 189, 248, 0.22) !important;
-      color: #E0F2FE !important;
+      background: linear-gradient(90deg, #FEF9C3 0%, #ECFEFF 100%) !important;
+      border-color: #BAE6FD !important;
+      color: #03254C !important;
+    }
+
+    body.night-mode .theme-table-body {
+      background-color: #FFFFFF !important;
+      color: #03254C !important;
     }
 
     body.night-mode .theme-table-body > tr {
-      border-color: rgba(56, 189, 248, 0.12) !important;
+      border-color: #E2E8F0 !important;
     }
 
     body.night-mode .theme-table-body > tr:hover {
-      background-color: rgba(14, 165, 233, 0.1) !important;
-    }
-
-    body.night-mode .theme-price {
-      color: #38BDF8 !important;
+      background-color: #F0F9FF !important;
     }
 
     /* Rolling wave divider directly below the hero section */
@@ -278,7 +296,7 @@
       will-change: transform;
     }
 
-    /* Fresh animated headings on the lower canvas */
+    /* Fresh animated headings */
     @keyframes headingWaveFloat {
       0%, 100% { transform: translate3d(0, 0, 0); }
       50% { transform: translate3d(0, -4px, 0); }
@@ -302,7 +320,7 @@
     }
 
     body.night-mode .fresh-section-heading {
-      background: linear-gradient(115deg, #38BDF8 0%, #7DD3FC 45%, #FF8E53 78%, #00B4D8 100%);
+      background: linear-gradient(115deg, #38BDF8 0%, #7DD3FC 48%, #FF8E53 82%, #38BDF8 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -342,8 +360,8 @@
     }
 
     body.night-mode .sea-bottom-bar {
-      background: rgba(4, 13, 26, 0.94);
-      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(255, 253, 247, 0.96);
+      border-top: 1px solid #BAE6FD;
     }
 
     .sea-btn-line {
@@ -381,26 +399,26 @@
     </defs>
   </svg>
 
-  <!-- ==================== YELLOW HEADER WITH MOBILE TOGGLE ==================== -->
-  <header id="main-header" class="sunny-yellow-bar sticky top-0 z-30 backdrop-blur-md border-b shadow-xs transition-all duration-300">
+  <!-- ==================== HEADER WITH CLEAN MOBILE TOGGLE ==================== -->
+  <header id="main-header" class="day-header-bar night-yellow-bar sticky top-0 z-30 shadow-xs transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-2xl bg-lagoon-900 flex items-center justify-center text-amber-300 shadow-sm ring-1 ring-white/50">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-lagoon-300 via-lagoon-400 to-lagoon-600 flex items-center justify-center text-white shadow-sm">
           <i data-lucide="waves" class="w-5 h-5"></i>
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight text-lagoon-900 block leading-none">
-            KohChang<span class="driver-accent-on-yellow">Drive</span>
+            KohChang<span id="brand-accent" class="text-lagoon-500">Drive</span>
           </span>
-          <span data-i18n="brandSub" class="text-[11px] text-lagoon-900/80 font-bold">
-            Private Car <strong class="driver-accent-on-yellow font-extrabold">Driver</strong>
+          <span data-i18n="brandSub" id="brand-sub" class="text-[11px] text-lagoon-600 font-bold">
+            Private Car Driver
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-extrabold text-lagoon-900">
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-bold text-lagoon-900/85">
         <a href="#steps" data-i18n="navSteps" class="hover:text-coral-600 transition">How to Book</a>
         <a href="#story" data-i18n="navStory" class="hover:text-coral-600 transition">Island Story</a>
         <a href="#routes" data-i18n="navRoutes" class="hover:text-coral-600 transition">Routes &amp; Rates</a>
@@ -409,43 +427,43 @@
       <!-- Desktop Controls -->
       <div class="hidden md:flex items-center gap-2.5">
         <button type="button" onclick="toggleDayNight()" id="desktop-theme-btn" aria-label="Toggle Day/Night Mode"
-                class="w-9 h-9 rounded-full bg-white/85 border border-amber-500/40 text-lagoon-900 hover:bg-white flex items-center justify-center transition shadow-2xs">
+                class="w-9 h-9 rounded-full bg-lagoon-50 border border-lagoon-200 text-lagoon-900 hover:bg-lagoon-100 flex items-center justify-center transition">
           <i data-lucide="moon" id="desktop-theme-icon" class="w-4 h-4"></i>
         </button>
 
-        <div class="inline-flex items-center p-1 rounded-full bg-white/80 border border-amber-500/40" role="group" aria-label="Language Switcher">
-          <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-lagoon-900 text-amber-300 shadow-xs transition">
+        <div class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition">
             EN
           </button>
-          <button type="button" id="lang-th-btn" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-lagoon-900 hover:bg-white/70 transition">
+          <button type="button" id="lang-th-btn" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition">
             ไทย
           </button>
         </div>
 
-        <button type="button" onclick="openBookingModal()" data-i18n="navBook" class="px-4 py-2 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-sm font-extrabold shadow-sm transition">
+        <button type="button" onclick="openBookingModal()" data-i18n="navBook" class="px-4 py-2 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-sm font-bold shadow-sm transition">
           Book Now
         </button>
       </div>
 
       <!-- Mobile Hamburger Toggle Button -->
       <button type="button" id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle Menu"
-              class="md:hidden w-10 h-10 rounded-2xl bg-white/85 border border-amber-500/40 text-lagoon-900 flex items-center justify-center hover:bg-white transition shadow-2xs">
+              class="md:hidden w-10 h-10 rounded-2xl bg-lagoon-50 border border-lagoon-200 text-lagoon-900 flex items-center justify-center hover:bg-lagoon-100 transition">
         <i data-lucide="menu" id="icon-menu-open" class="w-5 h-5"></i>
         <i data-lucide="x" id="icon-menu-close" class="w-5 h-5 hidden"></i>
       </button>
     </div>
 
     <!-- Mobile Collapsible Toggle Drawer -->
-    <div id="mobile-nav-drawer" class="sunny-yellow-drawer hidden md:hidden border-t px-4 pt-3 pb-5 space-y-3 shadow-float text-lagoon-900">
-      <div class="grid grid-cols-1 gap-1.5 text-sm font-extrabold">
-        <a href="#steps" onclick="closeMobileMenu()" data-i18n="navSteps" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-white/35 transition">How to Book</a>
-        <a href="#story" onclick="closeMobileMenu()" data-i18n="navStory" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-white/35 transition">Island Story</a>
-        <a href="#routes" onclick="closeMobileMenu()" data-i18n="navRoutes" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-white/35 transition">Routes &amp; Rates</a>
+    <div id="mobile-nav-drawer" class="night-yellow-drawer hidden md:hidden border-t border-lagoon-100 bg-white/95 backdrop-blur-md px-4 pt-3 pb-5 space-y-3 shadow-float text-lagoon-900">
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-bold">
+        <a href="#steps" onclick="closeMobileMenu()" data-i18n="navSteps" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">How to Book</a>
+        <a href="#story" onclick="closeMobileMenu()" data-i18n="navStory" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Island Story</a>
+        <a href="#routes" onclick="closeMobileMenu()" data-i18n="navRoutes" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Routes &amp; Rates</a>
       </div>
 
-      <div class="pt-2 border-t border-amber-900/15 flex items-center justify-between gap-2">
-        <div class="inline-flex items-center p-1 rounded-full bg-white/85 border border-amber-600/30" role="group" aria-label="Mobile Language Switcher">
-          <button type="button" id="m-lang-en-btn" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-900 text-amber-300 shadow-xs transition">
+      <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
+        <div class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200" role="group" aria-label="Mobile Language Switcher">
+          <button type="button" id="m-lang-en-btn" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition">
             English (EN)
           </button>
           <button type="button" id="m-lang-th-btn" onclick="setLanguage('th')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition">
@@ -454,7 +472,7 @@
         </div>
 
         <button type="button" onclick="toggleDayNight()" id="mobile-theme-btn"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 border border-amber-600/30 text-xs font-extrabold text-lagoon-900 transition">
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-lagoon-50 border border-lagoon-200 text-xs font-extrabold text-lagoon-900 transition">
           <i data-lucide="moon" id="mobile-theme-icon" class="w-3.5 h-3.5"></i>
           <span id="mobile-theme-label" data-i18n="modeNightBtn">Night</span>
         </button>
@@ -494,7 +512,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
             <div class="lg:col-span-4">
               <label for="pickup-select" data-i18n="labelFrom" class="theme-muted block text-[11px] font-bold text-slate-500 mb-1 px-1">
-                From (Pick-up)
+                1. From (Pick-up)
               </label>
               <select id="pickup-select" onchange="calculateBooking()" class="theme-input w-full px-3 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs sm:text-sm font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400">
                 <option value="trat_airport">Trat Airport (TDX)</option>
@@ -507,7 +525,7 @@
 
             <div class="lg:col-span-4">
               <label for="dropoff-select" data-i18n="labelTo" class="theme-muted block text-[11px] font-bold text-slate-500 mb-1 px-1">
-                To (Koh Chang)
+                2. To (Koh Chang)
               </label>
               <select id="dropoff-select" onchange="calculateBooking()" class="theme-input w-full px-3 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs sm:text-sm font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400">
                 <option value="white_sand">White Sand Beach</option>
@@ -534,7 +552,7 @@
           </div>
 
           <!-- Interactive Beach Spot Pills -->
-          <div class="mt-3 pt-2.5 border-t border-slate-200/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="mt-3 pt-2.5 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
               <span data-i18n="beachLabel" class="theme-muted text-[11px] font-bold text-slate-500 mr-1">Beach Spot:</span>
               <button type="button" data-spot="white_sand" onclick="selectSpot('white_sand')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-500 text-white transition">
@@ -570,7 +588,7 @@
       </div>
     </section>
 
-    <!-- ==================== LOWER CANVAS (WHITE IN DAY / DEEP MIDNIGHT BLUE AT NIGHT) ==================== -->
+    <!-- ==================== LOWER CANVAS (WHITE IN DAY / DEEP MIDNIGHT BLUE + PEARL CARDS AT NIGHT) ==================== -->
     <section id="steps" class="white-lower-canvas py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-xl mx-auto mb-10">
@@ -580,7 +598,7 @@
           <h2 data-i18n="stepsHeading" class="fresh-section-heading text-2xl sm:text-4xl font-extrabold leading-[1.35]">
             Book Easy, Travel Stress-Free
           </h2>
-          <p data-i18n="stepsSub" class="theme-muted mt-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <p data-i18n="stepsSub" class="theme-muted-on-dark mt-2 text-xs sm:text-sm text-slate-600 font-medium">
             Pick your bags, see fixed pricing, and send your booking in one tap.
           </p>
         </div>
@@ -595,7 +613,7 @@
                 Select pick-up, beach drop-off, passengers, and large or small luggage.
               </p>
             </div>
-            <button type="button" onclick="openBookingModal()" data-i18n="s1Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-500 hover:text-coral-500 transition">
+            <button type="button" onclick="openBookingModal()" data-i18n="s1Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-500 transition">
               Select Route &amp; Bags →
             </button>
           </div>
@@ -608,7 +626,7 @@
                 See upfront car + driver + fuel fare. Pay by bank transfer, PromptPay, or cash.
               </p>
             </div>
-            <a href="#routes" data-i18n="s2Btn" class="mt-5 inline-block text-xs sm:text-sm font-extrabold text-lagoon-500 hover:text-coral-500 transition">
+            <a href="#routes" data-i18n="s2Btn" class="mt-5 inline-block text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-500 transition">
               View Fixed Rates →
             </a>
           </div>
@@ -621,7 +639,7 @@
                 Send via LINE, WhatsApp, Facebook, or Call for smooth door-to-door island travel.
               </p>
             </div>
-            <button type="button" onclick="openBookingModal()" data-i18n="s3Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-500 hover:text-coral-500 transition">
+            <button type="button" onclick="openBookingModal()" data-i18n="s3Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-500 transition">
               Book Your Car →
             </button>
           </div>
@@ -631,7 +649,7 @@
         <div id="story" class="theme-story-box mt-14 bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/60 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-5">
-              <div class="relative max-w-xs mx-auto rounded-3xl overflow-hidden shadow-lagoon border-4 border-white/80 bg-lagoon-100 aspect-[3/4]">
+              <div class="relative max-w-xs mx-auto rounded-3xl overflow-hidden shadow-lagoon border-4 border-white bg-lagoon-100 aspect-[3/4]">
                 <img src="kohchang.png"
                      alt="Koh Chang island scenery and coastal atmosphere"
                      class="vivid-img w-full h-full object-cover" />
@@ -707,11 +725,11 @@
               <h2 data-i18n="routesTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
                 Koh Chang Routes &amp; Rates
               </h2>
-              <p data-i18n="routesSub" class="theme-muted text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+              <p data-i18n="routesSub" class="theme-muted-on-dark text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
                 Fixed price per private car with local driver and fuel.
               </p>
             </div>
-            <button type="button" onclick="openBookingModal()" class="text-xs sm:text-sm font-bold text-lagoon-500 underline underline-offset-4 hover:text-coral-500 inline-flex items-center gap-1">
+            <button type="button" onclick="openBookingModal()" class="text-xs sm:text-sm font-bold text-lagoon-400 underline underline-offset-4 hover:text-coral-500 inline-flex items-center gap-1">
               <span data-i18n="customCalc">Open price calculator</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </button>
@@ -731,9 +749,9 @@
               <tbody class="theme-table-body divide-y divide-slate-100 text-xs sm:text-sm font-medium">
                 <tr class="hover:bg-lagoon-50/50 transition">
                   <td data-i18n="r1" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Trat Airport (TDX) ⇄ Koh Chang</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿1,400</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿1,700</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿2,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,400</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,700</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,200</td>
                   <td class="py-3 px-4 text-right">
                     <button type="button" onclick="openBookingWithRoute('trat_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
                       Book
@@ -742,9 +760,9 @@
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
                   <td data-i18n="r2" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Ao Thammachat Pier ⇄ Koh Chang</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿900</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿1,200</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿1,600</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿900</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,600</td>
                   <td class="py-3 px-4 text-right">
                     <button type="button" onclick="openBookingWithRoute('ao_thammachat', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
                       Book
@@ -753,9 +771,9 @@
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
                   <td data-i18n="r3" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Bangkok / BKK Airport ⇄ Koh Chang</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿4,500</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿5,200</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿6,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,500</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿6,200</td>
                   <td class="py-3 px-4 text-right">
                     <button type="button" onclick="openBookingWithRoute('bkk_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
                       Book
@@ -764,9 +782,9 @@
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
                   <td data-i18n="r4" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Pattaya / U-Tapao ⇄ Koh Chang</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿3,800</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿4,400</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿5,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,800</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,400</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,200</td>
                   <td class="py-3 px-4 text-right">
                     <button type="button" onclick="openBookingWithRoute('pattaya', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
                       Book
@@ -775,9 +793,9 @@
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
                   <td data-i18n="r5" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Private Island Charter (6 Hrs)</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿2,300</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿2,600</td>
-                  <td class="theme-price py-3 px-3 text-center text-lagoon-700 font-bold">฿3,100</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,300</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,600</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,100</td>
                   <td class="py-3 px-4 text-right">
                     <button type="button" onclick="openBookingWithRoute('ao_thammachat', 'island_charter')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
                       Book
@@ -792,17 +810,18 @@
     </section>
   </main>
 
-  <!-- ==================== YELLOW FOOTER WITH CONTRASTING DRIVER ACCENT ==================== -->
-  <footer class="sunny-yellow-bar relative z-10 mt-10 pb-20 sm:pb-16 text-lagoon-900 border-t">
+  <!-- ==================== FOOTER (ORIGINAL DAY STYLE / SOFT SUNLIT YELLOW AT NIGHT) ==================== -->
+  <footer class="day-footer-bar night-yellow-bar relative z-10 mt-10 pb-20 sm:pb-16 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <div class="font-extrabold text-lagoon-900 inline-flex items-center gap-2" data-i18n="footerTag">
-        <span>Koh Chang Private Car <strong class="driver-accent-on-yellow font-extrabold">Driver</strong> • Trat, Thailand</span>
+      <div class="font-bold inline-flex items-center gap-2" data-i18n="footerTag">
+        <span>Koh Chang Private Car Driver • Trat, Thailand</span>
+        <span class="breeze-bubble w-2.5 h-2.5"></span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-4 text-lagoon-900 font-extrabold">
-        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:text-coral-600 transition">LINE</a>
-        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:text-coral-600 transition">WhatsApp</a>
-        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:text-coral-600 transition">Facebook</a>
-        <a href="tel:+66890000000" class="driver-accent-on-yellow hover:underline transition">+66 89 000 0000</a>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
+        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:opacity-80 transition">LINE</a>
+        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:opacity-80 transition">WhatsApp</a>
+        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:opacity-80 transition">Facebook</a>
+        <a href="tel:+66890000000" class="hover:opacity-80 transition">+66 89 000 0000</a>
       </div>
     </div>
   </footer>
@@ -831,16 +850,16 @@
   <!-- ==================== EASY VISUAL BOOKING POP-UP MODAL ==================== -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-lagoon-900/65 backdrop-blur-xs p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="bg-white rounded-3xl shadow-2xl border border-lagoon-100 w-full max-w-xl max-h-[92vh] overflow-y-auto text-lagoon-900">
-      <div class="sticky top-0 z-10 bg-amber-300/95 backdrop-blur-xs px-5 py-3.5 border-b border-amber-400/50 flex items-center justify-between">
+      <div class="sticky top-0 z-10 bg-amber-100/95 backdrop-blur-xs px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
         <div>
           <h3 id="modal-title" data-i18n="modalTitle" class="text-base sm:text-lg font-extrabold text-lagoon-900">
-            Koh Chang Private Car <span class="driver-accent-on-yellow">Driver</span>
+            Koh Chang Private Car Driver
           </h3>
           <p data-i18n="modalSub" class="text-[11px] text-lagoon-900/80 font-semibold">
             Tap route, bags &amp; car photo to see instant fare
           </p>
         </div>
-        <button type="button" onclick="closeBookingModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-lagoon-900 transition shadow-2xs">
+        <button type="button" onclick="closeBookingModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-white hover:bg-slate-50 flex items-center justify-center text-lagoon-900 transition shadow-2xs">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -875,7 +894,6 @@
         <div>
           <span data-i18n="stepGuestsBags" class="block text-[11px] font-extrabold text-slate-600 mb-1.5">3. Tap Guests &amp; Bags</span>
           <div class="grid grid-cols-3 gap-2">
-            <!-- Passengers -->
             <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200/80 text-center">
               <div class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold text-lagoon-900 mb-1">
                 <i data-lucide="users" class="w-3.5 h-3.5 text-lagoon-600"></i>
@@ -888,7 +906,6 @@
               </div>
             </div>
 
-            <!-- Large Bags with Suitcase Icon -->
             <div class="bg-amber-50/70 p-2.5 rounded-2xl border border-amber-200/80 text-center">
               <div class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold text-lagoon-900 mb-1">
                 <i data-lucide="luggage" class="w-4 h-4 text-coral-600"></i>
@@ -901,7 +918,6 @@
               </div>
             </div>
 
-            <!-- Small Bags with Backpack/Briefcase Icon -->
             <div class="bg-lagoon-50/70 p-2.5 rounded-2xl border border-lagoon-200/80 text-center">
               <div class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold text-lagoon-900 mb-1">
                 <i data-lucide="briefcase" class="w-3.5 h-3.5 text-lagoon-600"></i>
@@ -915,7 +931,6 @@
             </div>
           </div>
 
-          <!-- Quick Visual Bag Icon Strip -->
           <div class="mt-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2 text-[11px]">
             <span data-i18n="bagVisualTitle" class="font-bold text-slate-500 shrink-0">Your Bags:</span>
             <div id="bag-icon-preview" class="flex flex-wrap items-center justify-end gap-1.5 text-lagoon-900 font-bold"></div>
@@ -929,7 +944,6 @@
             <span id="fit-suggestion" class="text-[11px] font-extrabold text-lagoon-600 bg-lagoon-50 px-2 py-0.5 rounded-full">Suggested: Sedan</span>
           </div>
           <div class="grid grid-cols-3 gap-2.5">
-            <!-- Sedan Card -->
             <button type="button" id="opt-sedan" onclick="pickVehicle('sedan')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
               <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
                 <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=400&q=75"
@@ -943,7 +957,6 @@
               <div data-i18n="vehSedanCap" class="text-[10px] text-slate-500 mt-0.5">3 pax • 2 large</div>
             </button>
 
-            <!-- SUV Card -->
             <button type="button" id="opt-suv" onclick="pickVehicle('suv')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
               <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
                 <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=400&q=75"
@@ -957,7 +970,6 @@
               <div data-i18n="vehSuvCap" class="text-[10px] text-slate-500 mt-0.5">4 pax • 4 large</div>
             </button>
 
-            <!-- VIP Van Card -->
             <button type="button" id="opt-van" onclick="pickVehicle('van')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
               <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
                 <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=400&q=75"
@@ -1068,7 +1080,8 @@
 
     const translations = {
       en: {
-        brandSub: 'Private Car Driver',
+        brandSubText: 'Private Car',
+        brandDriverWord: 'Driver',
         navSteps: 'How to Book',
         navStory: 'Island Story',
         navRoutes: 'Routes & Rates',
@@ -1154,7 +1167,8 @@
         modeDayBtn: 'Day'
       },
       th: {
-        brandSub: 'รถส่วนตัวพร้อมคนขับ',
+        brandSubText: 'รถส่วนตัวพร้อมคนขับ',
+        brandDriverWord: 'คนขับ',
         navSteps: 'วิธีจอง',
         navStory: 'เรื่องราวบนเกาะ',
         navRoutes: 'เส้นทาง & ราคา',
@@ -1340,7 +1354,27 @@
       island_charter: 900
     };
 
-    /* Mobile Toggle Drawer */
+    function updateBrandTexts() {
+      const dict = translations[state.lang];
+      const accentEl = document.getElementById('brand-accent');
+      const subEl = document.getElementById('brand-sub');
+
+      if (accentEl) {
+        accentEl.textContent = state.isNight ? 'Driver' : 'Drive';
+        accentEl.className = state.isNight ? 'driver-accent-night font-extrabold' : 'text-lagoon-500';
+      }
+
+      if (subEl) {
+        if (state.isNight) {
+          subEl.innerHTML = `${dict.brandSubText} <strong class="driver-accent-night font-extrabold">${dict.brandDriverWord}</strong>`;
+          subEl.className = 'text-[11px] text-lagoon-900/85 font-bold';
+        } else {
+          subEl.textContent = dict.brandSub;
+          subEl.className = 'text-[11px] text-lagoon-600 font-bold';
+        }
+      }
+    }
+
     function toggleMobileMenu() {
       const drawer = document.getElementById('mobile-nav-drawer');
       const toggleBtn = document.getElementById('mobile-menu-toggle');
@@ -1369,7 +1403,6 @@
       if (iconClose) iconClose.classList.add('hidden');
     }
 
-    /* Day / Night Theme: Strictly follows clock (18:00-05:59 Night, 06:00-17:59 Day) + manual toggle */
     function applyThemeMode(night) {
       state.isNight = night;
       document.body.classList.toggle('night-mode', night);
@@ -1390,6 +1423,7 @@
         heroPill.textContent = night ? dict.heroPillNight : dict.heroPill;
       }
 
+      updateBrandTexts();
       lucide.createIcons();
     }
 
@@ -1413,15 +1447,15 @@
       const mThBtn = document.getElementById('m-lang-th-btn');
 
       if (lang === 'en') {
-        enBtn.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-lagoon-900 text-amber-300 shadow-xs transition';
-        thBtn.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold text-lagoon-900 hover:bg-white/70 transition';
-        mEnBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-900 text-amber-300 shadow-xs transition';
+        enBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition';
+        thBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition';
+        mEnBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition';
         mThBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition';
         document.body.classList.remove('font-th');
       } else {
-        thBtn.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-lagoon-900 text-amber-300 shadow-xs transition';
-        enBtn.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold text-lagoon-900 hover:bg-white/70 transition';
-        mThBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-900 text-amber-300 shadow-xs transition';
+        thBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition';
+        enBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition';
+        mThBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition';
         mEnBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition';
         document.body.classList.add('font-th');
       }
