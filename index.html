@@ -88,7 +88,7 @@
   </script>
 
   <style>
-    /* Top ocean photo background + crisp white background from "Book Easy, Travel Stress-Free" downward */
+    /* Clean base canvas */
     body {
       background-color: #FFFFFF;
       color: #03254C;
@@ -96,13 +96,13 @@
       min-height: 100vh;
     }
 
+    /* Hero cover image set to ภาพปก.png with fallback */
     .ocean-hero-backdrop {
       position: relative;
       background-color: #0096C7;
       background-image:
-        linear-gradient(180deg, rgba(0, 150, 199, 0.24) 0%, rgba(0, 180, 216, 0.16) 55%, rgba(0, 119, 182, 0.36) 100%),
-        url('ภาพปก.png'),
-        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85');
+        linear-gradient(180deg, rgba(0, 150, 199, 0.20) 0%, rgba(0, 180, 216, 0.14) 55%, rgba(0, 119, 182, 0.34) 100%),
+        url('ภาพปก.png');
       background-size: cover;
       background-position: center 55%;
     }
@@ -113,7 +113,7 @@
       z-index: 10;
     }
 
-    /* Ambient water ripple & sun shimmer layer over the vibrant color background */
+    /* Ambient water ripple & sun shimmer layer */
     .ocean-ambient-layer {
       position: fixed;
       inset: 0;
@@ -125,7 +125,7 @@
     @keyframes sunGlowShift {
       0%, 100% {
         transform: translate3d(0, 0, 0) scale(1);
-        opacity: 0.7;
+        opacity: 0.72;
       }
       50% {
         transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
@@ -169,7 +169,7 @@
       will-change: transform, opacity;
     }
 
-    /* Rolling waves at the bottom of sections & footer */
+    /* Rolling wave divider directly below the hero section */
     .bottom-waves {
       position: relative;
       width: 100%;
@@ -260,6 +260,26 @@
       will-change: transform, background-position;
     }
 
+    /* Fresh sea-breeze bubble gimmick */
+    @keyframes bubblePulse {
+      0%, 100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+      }
+      50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+      }
+    }
+
+    .breeze-bubble {
+      display: inline-block;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #38BDF8 60%, #0284C7 100%);
+      animation: bubblePulse 2.6s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+
     .vivid-img {
       filter: saturate(1.26) contrast(1.05) brightness(1.04);
     }
@@ -299,6 +319,13 @@
 </head>
 <body class="antialiased selection:bg-lagoon-600 selection:text-white">
 
+  <!-- ==================== SHARED WAVE DEFINITION ==================== -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <path id="wave-shape-1" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+    </defs>
+  </svg>
+
   <!-- ==================== VIBRANT WATER RIPPLES & SUNLIGHT LAYER ==================== -->
   <div class="ocean-ambient-layer" aria-hidden="true">
     <div class="ocean-sun-glow"></div>
@@ -311,7 +338,7 @@
   </div>
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-white/60 shadow-xs">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-lagoon-100 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-lagoon-300 via-lagoon-400 to-lagoon-600 flex items-center justify-center text-white shadow-sm">
@@ -327,6 +354,7 @@
 
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-bold text-lagoon-900/80">
         <a href="#steps" data-i18n="navSteps" class="hover:text-lagoon-600 transition">How to Book</a>
+        <a href="#story" data-i18n="navStory" class="hover:text-lagoon-600 transition">Island Story</a>
         <a href="#routes" data-i18n="navRoutes" class="hover:text-lagoon-600 transition">Routes &amp; Rates</a>
       </nav>
 
@@ -340,13 +368,179 @@
           </button>
         </div>
 
-        <!-- KOH CHANG ISLAND STORY WITH PORTRAIT PHOTO (kohchang.png) -->
+        <button type="button" onclick="openBookingModal()" data-i18n="navBook" class="px-4 py-2 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          Book Now
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ==================== HERO SECTION WITH ภาพปก.png ==================== -->
+    <section class="ocean-hero-backdrop text-white pt-10 sm:pt-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lagoon-900/55 backdrop-blur-xs border border-white/25 text-xs font-bold mb-4">
+            <span class="breeze-bubble w-2.5 h-2.5"></span>
+            <span data-i18n="heroPill">Fresh Island Breeze • Private Car + Local Driver</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight leading-[1.28] drop-shadow-sm">
+            <span class="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span data-i18n="heroKohChang" class="kohchang-gold-title">Koh Chang</span>
+              <span data-i18n="heroPrivateDriver" class="private-driver-pill text-white">Private Car Driver</span>
+            </span>
+          </h1>
+
+          <p data-i18n="heroDesc" class="mt-3 text-sm sm:text-base text-white font-semibold max-w-xl mx-auto drop-shadow-xs">
+            Bright island colors, smooth coastal roads, and clear fixed fares. Choose your route and book in seconds.
+          </p>
+        </div>
+
+        <!-- Quick Route Selector Bar -->
+        <div class="mt-7 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-3xl shadow-float border border-white max-w-4xl mx-auto text-lagoon-900">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+            <div class="lg:col-span-4">
+              <label for="pickup-select" data-i18n="labelFrom" class="block text-[11px] font-bold text-slate-500 mb-1 px-1">
+                From (Pick-up)
+              </label>
+              <select id="pickup-select" onchange="calculateBooking()" class="w-full px-3 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs sm:text-sm font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400">
+                <option value="trat_airport">Trat Airport (TDX)</option>
+                <option value="ao_thammachat">Ao Thammachat Pier</option>
+                <option value="bkk_airport">Bangkok / BKK Airport</option>
+                <option value="pattaya">Pattaya / U-Tapao Airport</option>
+                <option value="chanthaburi">Chanthaburi City</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-4">
+              <label for="dropoff-select" data-i18n="labelTo" class="block text-[11px] font-bold text-slate-500 mb-1 px-1">
+                To (Koh Chang)
+              </label>
+              <select id="dropoff-select" onchange="calculateBooking()" class="w-full px-3 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs sm:text-sm font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400">
+                <option value="white_sand">White Sand Beach</option>
+                <option value="klong_prao">Klong Prao Beach</option>
+                <option value="kai_bae">Kai Bae Beach</option>
+                <option value="lonely_beach">Lonely Beach / Bailan</option>
+                <option value="bang_bao">Bang Bao Village</option>
+                <option value="island_charter">Island Charter (6 Hrs)</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2">
+              <label for="travel-date" data-i18n="labelDate" class="block text-[11px] font-bold text-slate-500 mb-1 px-1">
+                Date
+              </label>
+              <input type="date" id="travel-date" onchange="calculateBooking()" class="w-full px-2.5 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400" />
+            </div>
+
+            <div class="lg:col-span-2">
+              <button type="button" onclick="openBookingModal()" data-i18n="heroCta" class="w-full py-2.5 px-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                Check Price
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Beach Spot Pills -->
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span data-i18n="beachLabel" class="text-[11px] font-bold text-slate-500 mr-1">Beach Spot:</span>
+              <button type="button" data-spot="white_sand" onclick="selectSpot('white_sand')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-500 text-white transition">
+                <span data-i18n="spotWhite">White Sand</span>
+              </button>
+              <button type="button" data-spot="klong_prao" onclick="selectSpot('klong_prao')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
+                <span data-i18n="spotPrao">Klong Prao</span>
+              </button>
+              <button type="button" data-spot="kai_bae" onclick="selectSpot('kai_bae')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
+                <span data-i18n="spotKae">Kai Bae</span>
+              </button>
+              <button type="button" data-spot="bang_bao" onclick="selectSpot('bang_bao')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
+                <span data-i18n="spotBao">Bang Bao</span>
+              </button>
+            </div>
+            <span id="spot-note" class="text-[11px] font-semibold text-lagoon-700">
+              Clear turquoise water &amp; easy resort drop-off
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave Transition Below Hero -->
+      <div class="bottom-waves" aria-hidden="true">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+             viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+          <g class="wave-motion">
+            <use xlink:href="#wave-shape-1" x="48" y="0" fill="rgba(255, 255, 255, 0.35)" />
+            <use xlink:href="#wave-shape-1" x="48" y="3" fill="rgba(255, 255, 255, 0.65)" />
+            <use xlink:href="#wave-shape-1" x="48" y="6" fill="#FFFFFF" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== WHITE SECTION FROM "BOOK EASY, TRAVEL STRESS-FREE" DOWNWARD ==================== -->
+    <section id="steps" class="white-lower-canvas py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span data-i18n="stepsPill" class="inline-block px-3 py-1 rounded-full bg-lagoon-100 text-lagoon-800 text-xs font-extrabold mb-2">
+            Simple &amp; Fast
+          </span>
+          <h2 data-i18n="stepsHeading" class="fresh-section-heading text-2xl sm:text-4xl font-extrabold leading-[1.35]">
+            Book Easy, Travel Stress-Free
+          </h2>
+          <p data-i18n="stepsSub" class="mt-2 text-xs sm:text-sm text-slate-600 font-medium">
+            Pick your bags, see fixed pricing, and send your booking in one tap.
+          </p>
+        </div>
+
+        <!-- 3-Step Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-3xl p-6 border border-lagoon-100 shadow-float flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-lagoon-500 text-white font-extrabold flex items-center justify-center mb-4">1</div>
+              <h3 data-i18n="s1Title" class="text-lg font-extrabold text-lagoon-900 mb-2">Choose Route &amp; Bags</h3>
+              <p data-i18n="s1Desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Select pick-up, beach drop-off, passengers, and large or small luggage.
+              </p>
+            </div>
+            <button type="button" onclick="openBookingModal()" data-i18n="s1Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-600 transition">
+              Select Route &amp; Bags →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-lagoon-100 shadow-float flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-lagoon-500 text-white font-extrabold flex items-center justify-center mb-4">2</div>
+              <h3 data-i18n="s2Title" class="text-lg font-extrabold text-lagoon-900 mb-2">Clear Rate &amp; Easy Pay</h3>
+              <p data-i18n="s2Desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                See upfront car + driver + fuel fare. Pay by bank transfer, PromptPay, or cash.
+              </p>
+            </div>
+            <a href="#routes" data-i18n="s2Btn" class="mt-5 inline-block text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-600 transition">
+              View Fixed Rates →
+            </a>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-lagoon-100 shadow-float flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-lagoon-500 text-white font-extrabold flex items-center justify-center mb-4">3</div>
+              <h3 data-i18n="s3Title" class="text-lg font-extrabold text-lagoon-900 mb-2">Send &amp; Ride With Driver</h3>
+              <p data-i18n="s3Desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Send via LINE, WhatsApp, Facebook, or Call for smooth door-to-door island travel.
+              </p>
+            </div>
+            <button type="button" onclick="openBookingModal()" data-i18n="s3Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-600 transition">
+              Book Your Car →
+            </button>
+          </div>
+        </div>
+
+        <!-- KOH CHANG ISLAND STORY WITH PORTRAIT PHOTO (เกาะช้างภาษาอังกฤษ.png) -->
         <div id="story" class="mt-14 bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/60 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-5">
               <div class="relative max-w-xs mx-auto rounded-3xl overflow-hidden shadow-lagoon border-4 border-white bg-lagoon-100 aspect-[3/4]">
                 <img src="kohchang.png"
-                     onerror="this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=85'"
                      alt="Koh Chang island scenery and coastal atmosphere"
                      class="vivid-img w-full h-full object-cover" />
                 <div class="absolute bottom-3 inset-x-3 bg-lagoon-900/75 backdrop-blur-xs text-white rounded-2xl px-3.5 py-2 flex items-center justify-between text-[11px] font-bold">
@@ -360,9 +554,14 @@
             </div>
 
             <div class="lg:col-span-7 space-y-4">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-lagoon-200 text-lagoon-700 text-xs font-extrabold shadow-2xs">
-                <span class="breeze-bubble w-2.5 h-2.5"></span>
-                <span data-i18n="storyPill">Inside Koh Chang</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-lagoon-200 text-lagoon-700 text-xs font-extrabold shadow-2xs">
+                  <span class="breeze-bubble w-2.5 h-2.5"></span>
+                  <span data-i18n="storyPill">Inside Koh Chang</span>
+                </div>
+                <span data-i18n="islandSeaBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-extrabold">
+                  Island &amp; Sea Transfer
+                </span>
               </div>
 
               <h2 data-i18n="storyTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
@@ -372,6 +571,21 @@
               <p id="story-body" data-i18n="storyDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                 Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.
               </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <div class="bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
+                  <div data-i18n="perk1Title" class="text-xs font-extrabold text-lagoon-900">Coastal Road Views</div>
+                  <p data-i18n="perk1Desc" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Smooth scenic drive past bays, coconut groves &amp; beaches.</p>
+                </div>
+                <div class="bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
+                  <div data-i18n="perk2Title" class="text-xs font-extrabold text-lagoon-900">Pier-to-Resort Ease</div>
+                  <p data-i18n="perk2Desc" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Direct drop-off at your hotel or resort without extra transfers.</p>
+                </div>
+                <div class="bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
+                  <div data-i18n="perk3Title" class="text-xs font-extrabold text-lagoon-900">Flexible Island Stops</div>
+                  <p data-i18n="perk3Desc" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Pause for fresh fruit, viewpoints, or quick beach breaks.</p>
+                </div>
+              </div>
 
               <!-- Interactive Breeze Gimmick Switcher -->
               <div class="pt-1">
@@ -401,7 +615,7 @@
               <h2 data-i18n="routesTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
                 Koh Chang Routes &amp; Rates
               </h2>
-              <p data-i18n="routesSub" class="text-xs sm:text-sm text-lagoon-900/80 font-medium mt-0.5">
+              <p data-i18n="routesSub" class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
                 Fixed price per private car with local driver and fuel.
               </p>
             </div>
@@ -411,7 +625,7 @@
             </button>
           </div>
 
-          <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-white shadow-float overflow-x-auto">
+          <div class="bg-white rounded-3xl border border-lagoon-100 shadow-float overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[540px]">
               <thead>
                 <tr class="bg-lagoon-50 border-b border-lagoon-100 text-xs font-extrabold text-lagoon-900">
@@ -486,28 +700,18 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER WITH OCEAN WAVES ==================== -->
-  <footer class="relative z-10 mt-8 pb-20 sm:pb-16 bg-gradient-to-b from-lagoon-400 via-lagoon-500 to-lagoon-600 text-white">
-    <div class="bottom-waves -mt-1" aria-hidden="true">
-      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-           viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
-        <g class="wave-motion">
-          <use xlink:href="#wave-shape-1" x="48" y="0" fill="rgba(255, 255, 255, 0.25)" />
-          <use xlink:href="#wave-shape-1" x="48" y="3" fill="rgba(255, 255, 255, 0.45)" />
-          <use xlink:href="#wave-shape-1" x="48" y="6" fill="#0096C7" />
-        </g>
-  <!-- ==================== FOOTER WITHOUT BOTTOM WAVE ==================== -->
-  <footer class="relative z-10 mt-10 pb-20 sm:pb-16 bg-gradient-to-r from-lagoon-500 via-lagoon-400 to-lagoon-600 text-white">
+  <!-- ==================== FOOTER WITH SUNSET ORANGE GRADIENT ==================== -->
+  <footer class="relative z-10 mt-10 pb-20 sm:pb-16 bg-gradient-to-r from-[#FF6B4A] via-[#FF8E53] to-[#F59E0B] text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <div class="font-bold text-white/95 inline-flex items-center gap-2" data-i18n="footerTag">
+      <div class="font-bold text-white inline-flex items-center gap-2" data-i18n="footerTag">
         <span>Koh Chang Private Car Driver • Trat, Thailand</span>
         <span class="breeze-bubble w-2.5 h-2.5"></span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-4 text-white/90 font-semibold">
-        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:text-amber-200 transition">LINE</a>
-        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:text-amber-200 transition">WhatsApp</a>
-        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:text-amber-200 transition">Facebook</a>
-        <a href="tel:+66890000000" class="hover:text-amber-200 transition">+66 89 000 0000</a>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-white/95 font-semibold">
+        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:text-amber-100 transition">LINE</a>
+        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:text-amber-100 transition">WhatsApp</a>
+        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:text-amber-100 transition">Facebook</a>
+        <a href="tel:+66890000000" class="hover:text-amber-100 transition">+66 89 000 0000</a>
       </div>
     </div>
   </footer>
@@ -710,7 +914,8 @@
       smallBag: 1,
       vehicle: 'sedan',
       manualPick: false,
-      spot: 'white_sand'
+      spot: 'white_sand',
+      mood: 'breeze'
     };
 
     const translations = {
@@ -733,6 +938,21 @@
         spotPrao: 'Klong Prao',
         spotKae: 'Kai Bae',
         spotBao: 'Bang Bao',
+        portraitBadge: 'Koh Chang Mood',
+        portraitLive: 'Fresh Sea Breeze',
+        storyPill: 'Inside Koh Chang',
+        islandSeaBadge: 'Island & Sea Transfer',
+        storyTitle: 'From Quiet Bays to Sunny West Coast Beaches',
+        storyDesc: 'Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.',
+        perk1Title: 'Coastal Road Views',
+        perk1Desc: 'Smooth scenic drive past bays, coconut groves & beaches.',
+        perk2Title: 'Pier-to-Resort Ease',
+        perk2Desc: 'Direct drop-off at your hotel or resort without extra transfers.',
+        perk3Title: 'Flexible Island Stops',
+        perk3Desc: 'Pause for fresh fruit, viewpoints, or quick beach breaks.',
+        moodBreeze: 'Sea Breeze',
+        moodSunset: 'Golden Coast',
+        moodLocal: 'Local Way',
         stepsPill: 'Simple & Fast',
         stepsHeading: 'Book Easy, Travel Stress-Free',
         stepsSub: 'Pick your bags, see fixed pricing, and send your booking in one tap.',
@@ -745,6 +965,14 @@
         s3Title: 'Send & Ride With Driver',
         s3Desc: 'Send via LINE, WhatsApp, Facebook, or Call for smooth door-to-door island travel.',
         s3Btn: 'Book Your Car →',
+        portraitBadge: 'Koh Chang Mood',
+        portraitLive: 'Fresh Sea Breeze',
+        storyPill: 'Inside Koh Chang',
+        storyTitle: 'From Quiet Bays to Sunny West Coast Beaches',
+        storyDesc: 'Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.',
+        moodBreeze: 'Sea Breeze',
+        moodSunset: 'Golden Coast',
+        moodLocal: 'Local Way',
         routesTitle: 'Koh Chang Routes & Rates',
         routesSub: 'Fixed price per private car with local driver and fuel.',
         customCalc: 'Open price calculator',
@@ -797,6 +1025,21 @@
         spotPrao: 'คลองพร้าว',
         spotKae: 'ไก่แบ้',
         spotBao: 'บางเบ้า',
+        portraitBadge: 'บรรยากาศเกาะช้าง',
+        portraitLive: 'ลมทะเลสดชื่น',
+        storyPill: 'เรื่องราวบนเกาะช้าง',
+        islandSeaBadge: 'เดินทางแนวเกาะ & ทะเล',
+        storyTitle: 'จากอ่าวเงียบสงบสู่ชายหาดฝั่งตะวันตกแสนสดใส',
+        storyDesc: 'เกาะช้างมีทั้งภูเขาป่าไม้เขียวชอุ่ม อ่าวสีมรกต และถนนเลียบชายฝั่งที่ผ่านหาดทรายขาว คลองพร้าว ไก่แบ้ และบางเบ้า การเดินทางกับคนขับท้องถิ่นช่วยให้ชมวิวเกาะได้ตั้งแต่ก้าวแรก',
+        perk1Title: 'ชมวิวถนนเลียบอ่าว',
+        perk1Desc: 'ขับสบายผ่านแนวอ่าว สวนมะพร้าว และจุดชมวิวสวย ๆ',
+        perk2Title: 'รับ-ส่งถึงที่พัก',
+        perk2Desc: 'ส่งตรงถึงหน้ารีสอร์ตหรือที่พักบนเกาะช้างแบบไม่ต้องต่อรถ',
+        perk3Title: 'แวะพักได้ตามจังหวะ',
+        perk3Desc: 'แวะซื้อผลไม้ ถ่ายรูปจุดชมวิว หรือพักผ่อนระหว่างทางได้',
+        moodBreeze: 'ลมทะเลสดชื่น',
+        moodSunset: 'แสงพระอาทิตย์ตก',
+        moodLocal: 'สไตล์คนพื้นที่',
         stepsPill: 'เข้าใจง่าย 3 ขั้นตอน',
         stepsHeading: 'จองง่าย เดินทางสบายใจ',
         stepsSub: 'เลือกกระเป๋า ดูราคาชัดเจน และส่งจองได้ในคลิกเดียว',
@@ -809,6 +1052,14 @@
         s3Title: 'กดส่งจอง & เดินทางเลย',
         s3Desc: 'ส่งรายละเอียดผ่าน LINE, WhatsApp, Facebook หรือกดโทร รับ-ส่งถึงที่พัก',
         s3Btn: 'จองรถเลย →',
+        portraitBadge: 'บรรยากาศเกาะช้าง',
+        portraitLive: 'ลมทะเลสดชื่น',
+        storyPill: 'เสน่ห์เกาะช้าง',
+        storyTitle: 'จากอ่าวเงียบสงบสู่ชายหาดฝั่งตะวันตกแสนสดใส',
+        storyDesc: 'เกาะช้างผสานขุนเขาป่าฝนสีเขียว น้ำทะเลใส และเส้นทางเลียบชายฝั่งผ่านหาดทรายขาว คลองพร้าว ไก่แบ้ และบางเบ้า เดินทางกับคนขับท้องถิ่นช่วยให้ชมวิวได้สบายตั้งแต่ลงเรือหรือเครื่องบิน',
+        moodBreeze: 'ลมทะเลสดชื่น',
+        moodSunset: 'ชายฝั่งยามเย็น',
+        moodLocal: 'สไตล์คนพื้นที่',
         routesTitle: 'เส้นทาง & ราคาเกาะช้าง',
         routesSub: 'ราคาเหมาต่อคัน รวมคนขับท้องถิ่นและค่าน้ำมันแล้ว',
         customCalc: 'เปิดหน้าต่างคำนวณราคา',
@@ -900,6 +1151,21 @@
       }
     };
 
+    const storyMoodTips = {
+      breeze: {
+        en: 'Fresh coastal air & easy stops from piers and resorts around the island.',
+        th: 'ลมทะเลสดชื่น แวะจุดพักและส่งตรงถึงรีสอร์ตทั่วเกาะได้สะดวก'
+      },
+      sunset: {
+        en: 'Warm west-coast afternoon light along Klong Prao and Kai Bae viewpoints.',
+        th: 'แสงแดดอุ่นยามบ่ายริมชายฝั่งตะวันตก แถวคลองพร้าวและจุดชมวิวไก่แบ้'
+      },
+      local: {
+        en: 'Local drivers who know ferry timing, island curves, and quiet bay spots.',
+        th: 'คนขับพื้นที่ที่คุ้นเคยรอบเรือ ทางโค้งบนเกาะ และจุดแวะพักบรรยากาศดี'
+      }
+    };
+
     const placeholders = {
       en: { phName: 'Your Name', phPhone: 'Phone / LINE / WhatsApp' },
       th: { phName: 'ชื่อผู้จอง', phPhone: 'เบอร์โทร / LINE / WhatsApp' }
@@ -974,6 +1240,7 @@
       });
 
       updateSpotNote();
+      updateStoryMoodTip();
       calculateBooking();
     }
 
@@ -999,6 +1266,24 @@
       const noteEl = document.getElementById('spot-note');
       if (noteEl && spotNotes[state.spot]) {
         noteEl.textContent = spotNotes[state.spot][state.lang] || spotNotes[state.spot].en;
+      }
+    }
+
+    function setStoryMood(moodKey) {
+      state.mood = moodKey;
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mood') === moodKey;
+        btn.className = active
+          ? 'mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-2xs transition'
+          : 'mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-50 transition';
+      });
+      updateStoryMoodTip();
+    }
+
+    function updateStoryMoodTip() {
+      const tipEl = document.getElementById('story-gimmick-tip');
+      if (tipEl && storyMoodTips[state.mood]) {
+        tipEl.textContent = storyMoodTips[state.mood][state.lang] || storyMoodTips[state.mood].en;
       }
     }
 
