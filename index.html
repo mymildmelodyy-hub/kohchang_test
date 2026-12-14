@@ -157,19 +157,22 @@
         url('ภาพปกกลางคืน.png');
     }
 
-    /* Fixed background island photo ("sticker" depth as content scrolls past) */
-    .fixed-island-backdrop {
+    /* Full-bleed Parallax section ("เกาะเหลายา.png") */
+    .full-parallax-island {
       position: relative;
+      width: 100%;
+      background-color: #023E8A;
       background-image:
-        linear-gradient(180deg, rgba(3, 37, 76, 0.56) 0%, rgba(0, 119, 182, 0.46) 55%, rgba(3, 37, 76, 0.68) 100%),
+        linear-gradient(180deg, rgba(3, 37, 76, 0.48) 0%, rgba(0, 119, 182, 0.36) 50%, rgba(3, 37, 76, 0.58) 100%),
         url('เกาะเหลายา.png');
       background-size: cover;
-      background-position: center;
+      background-position: center center;
+      background-repeat: no-repeat;
       background-attachment: fixed;
     }
 
     @media (max-width: 768px) {
-      .fixed-island-backdrop {
+      .full-parallax-island {
         background-attachment: scroll;
       }
     }
@@ -438,6 +441,7 @@
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-bold text-lagoon-900/85">
         <a href="#steps" data-i18n="navSteps" class="hover:text-coral-600 transition">How to Book</a>
         <a href="#story" data-i18n="navStory" class="hover:text-coral-600 transition">Island Story</a>
+        <a href="#why-us" data-i18n="navWhyUs" class="hover:text-coral-600 transition">Our Service</a>
         <a href="#routes" data-i18n="navRoutes" class="hover:text-coral-600 transition">Routes &amp; Rates</a>
       </nav>
 
@@ -472,6 +476,7 @@
       <div class="grid grid-cols-1 gap-1.5 text-sm font-bold">
         <a href="#steps" onclick="closeMobileMenu()" data-i18n="navSteps" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">How to Book</a>
         <a href="#story" onclick="closeMobileMenu()" data-i18n="navStory" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Island Story</a>
+        <a href="#why-us" onclick="closeMobileMenu()" data-i18n="navWhyUs" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Our Service</a>
         <a href="#routes" onclick="closeMobileMenu()" data-i18n="navRoutes" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Routes &amp; Rates</a>
       </div>
 
@@ -658,110 +663,226 @@
           </div>
         </div>
 
-        <!-- FIXED-BACKGROUND ISLAND SECTION ("เกาะเหลายา.jpg") + HOW WE WORK & WHY GUESTS RETURN -->
-        <div id="story" class="fixed-island-backdrop mt-14 rounded-3xl border border-lagoon-200/80 shadow-float overflow-hidden text-white">
-          <div class="p-5 sm:p-8 lg:p-10 space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-5">
-                <div class="relative max-w-xs mx-auto rounded-3xl overflow-hidden shadow-lagoon border-4 border-white/90 bg-lagoon-100 aspect-[3/4]">
-                  <img src="เกาะเหลายา.png"
-                       alt="Koh Lao Ya clear turquoise bay and beach"
-                       class="vivid-img w-full h-full object-cover" />
-                  <div class="absolute bottom-3 inset-x-3 bg-lagoon-900/80 backdrop-blur-xs text-white rounded-2xl px-3.5 py-2 flex items-center justify-between text-[11px] font-bold">
-                    <span data-i18n="portraitBadge">Island &amp; Bay View</span>
-                    <span class="inline-flex items-center gap-1.5 text-amber-200">
-                      <span class="breeze-bubble w-2.5 h-2.5"></span>
-                      <span data-i18n="portraitLive">Fixed Parallax View</span>
-                    </span>
-                  </div>
+        <!-- ORIGINAL VERTICAL PORTRAIT ISLAND STORY ("kohchang.png") -->
+        <div id="story" class="theme-story-box mt-14 bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/60 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div class="lg:col-span-5">
+              <div class="relative max-w-xs mx-auto rounded-3xl overflow-hidden shadow-lagoon border-4 border-white bg-lagoon-100 aspect-[3/4]">
+                <img src="kohchang.png"
+                     alt="Koh Chang island scenery and coastal atmosphere"
+                     class="vivid-img w-full h-full object-cover" />
+                <div class="absolute bottom-3 inset-x-3 bg-lagoon-900/75 backdrop-blur-xs text-white rounded-2xl px-3.5 py-2 flex items-center justify-between text-[11px] font-bold">
+                  <span data-i18n="portraitBadge">Koh Chang Mood</span>
+                  <span class="inline-flex items-center gap-1.5 text-amber-200">
+                    <span class="breeze-bubble w-2.5 h-2.5"></span>
+                    <span data-i18n="portraitLive">Fresh Sea Breeze</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="theme-subcard inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-lagoon-200 text-lagoon-600 text-xs font-extrabold shadow-2xs">
+                  <span class="breeze-bubble w-2.5 h-2.5"></span>
+                  <span data-i18n="storyPill">Inside Koh Chang</span>
+                </div>
+                <span data-i18n="islandSeaBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-extrabold">
+                  Island &amp; Sea Transfer
+                </span>
+              </div>
+
+              <h2 data-i18n="storyTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
+                From Quiet Bays to Sunny West Coast Beaches
+              </h2>
+
+              <p id="story-body" data-i18n="storyDesc" class="theme-muted text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <div class="theme-subcard bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
+                  <div data-i18n="perk1Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Coastal Road Views</div>
+                  <p data-i18n="perk1Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Smooth scenic drive past bays, coconut groves &amp; beaches.</p>
+                </div>
+                <div class="theme-subcard bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
+                  <div data-i18n="perk2Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Pier-to-Resort Ease</div>
+                  <p data-i18n="perk2Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Direct drop-off at your hotel or resort without extra transfers.</p>
+                </div>
+                <div class="theme-subcard bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
+                  <div data-i18n="perk3Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Flexible Island Stops</div>
+                  <p data-i18n="perk3Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Pause for fresh fruit, viewpoints, or quick beach breaks.</p>
                 </div>
               </div>
 
-              <div class="lg:col-span-7 space-y-4 bg-lagoon-900/55 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-white/20">
+              <div class="pt-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 text-lagoon-700 text-xs font-extrabold shadow-2xs">
-                    <span class="breeze-bubble w-2.5 h-2.5"></span>
-                    <span data-i18n="storyPill">How We Serve You</span>
-                  </div>
-                  <span data-i18n="islandSeaBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-200 text-lagoon-900 text-[11px] font-extrabold">
-                    Reliable Door-to-Door Care
-                  </span>
+                  <button type="button" data-mood="breeze" onclick="setStoryMood('breeze')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-2xs transition">
+                    <span data-i18n="moodBreeze">Sea Breeze</span>
+                  </button>
+                  <button type="button" data-mood="sunset" onclick="setStoryMood('sunset')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-50 transition">
+                    <span data-i18n="moodSunset">Golden Coast</span>
+                  </button>
+                  <button type="button" data-mood="local" onclick="setStoryMood('local')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-50 transition">
+                    <span data-i18n="moodLocal">Local Way</span>
+                  </button>
                 </div>
-
-                <h2 data-i18n="storyTitle" class="text-2xl sm:text-3xl font-extrabold leading-[1.35] text-amber-200">
-                  Clear Meet-and-Greet, Tidy Bags &amp; Repeatable Comfort
-                </h2>
-
-                <p id="story-body" data-i18n="storyDesc" class="text-xs sm:text-sm text-white/95 leading-relaxed font-medium">
-                  From airport exit gates with name signs to loading large suitcases neatly in SUV or VIP van trunks, our local team focuses on calm timing, clean interiors, and honest rates—so guests return trip after trip from Bangkok, Pattaya, Trat Airport, and Koh Chang piers.
+                <p id="story-gimmick-tip" class="theme-subcard mt-2.5 text-xs font-bold text-lagoon-600 bg-lagoon-50/90 border border-lagoon-100 rounded-2xl px-3.5 py-2.5">
+                  Fresh coastal air &amp; easy stops from piers and resorts around the island.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-3 shadow-2xs">
-                    <div data-i18n="perk1Title" class="text-xs font-extrabold">Name Sign at Exit</div>
-                    <p data-i18n="perk1Desc" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Easy meeting point right after arrival &amp; baggage claim.</p>
-                  </div>
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-3 shadow-2xs">
-                    <div data-i18n="perk2Title" class="text-xs font-extrabold">Neat Bag Loading</div>
-                    <p data-i18n="perk2Desc" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Drivers assist with luggage so cabin &amp; trunk stay tidy.</p>
-                  </div>
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-3 shadow-2xs">
-                    <div data-i18n="perk3Title" class="text-xs font-extrabold">Why Guests Return</div>
-                    <p data-i18n="perk3Desc" class="text-[11px] text-slate-600 mt-0.5 leading-snug">Right car size, comfy seats &amp; zero surprise fare changes.</p>
-                  </div>
-                </div>
+    <!-- ==================== NEW FULL-WIDTH PARALLAX SECTION ("เกาะเหลายา.png") ==================== -->
+    <section id="parallax-island" class="full-parallax-island py-20 sm:py-28 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <div class="max-w-2xl mx-auto bg-lagoon-950/55 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-9 shadow-float space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-extrabold text-amber-200">
+            <span class="breeze-bubble w-2.5 h-2.5"></span>
+            <span data-i18n="parallaxBadge">Koh Lao Ya &amp; Koh Chang Coastline</span>
+          </div>
 
-                <!-- Real Service Highlights Strip from Attached Photos -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-2 shadow-2xs">
-                    <div class="h-16 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                      <img src="932200518_122119273407327180_2501102777949931946_n.jpg" alt="Airport exit name sign meet and greet" class="w-full h-full object-cover" />
-                    </div>
-                    <div data-i18n="galSign" class="text-[10px] font-extrabold leading-tight">Exit Gate Sign</div>
-                  </div>
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-2 shadow-2xs">
-                    <div class="h-16 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                      <img src="906713484_122117479869327180_1452972519505537703_n.jpg" alt="Driver loading passenger suitcases" class="w-full h-full object-cover" />
-                    </div>
-                    <div data-i18n="galLuggage" class="text-[10px] font-extrabold leading-tight">Luggage Care</div>
-                  </div>
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-2 shadow-2xs">
-                    <div class="h-16 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                      <img src="902143124_122117243847327180_1494424357766162512_n.jpg" alt="SUV private transfer vehicle" class="w-full h-full object-cover" />
-                    </div>
-                    <div data-i18n="galFleet" class="text-[10px] font-extrabold leading-tight">SUV / Sedan / Van</div>
-                  </div>
-                  <div class="bg-white/95 text-lagoon-900 rounded-2xl p-2 shadow-2xs">
-                    <div class="h-16 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                      <img src="ที่นั่งรถตู้.jpg" alt="Comfortable VIP van leather seats" class="w-full h-full object-cover" />
-                    </div>
-                    <div data-i18n="galCabin" class="text-[10px] font-extrabold leading-tight">Comfy Cabin</div>
-                  </div>
-                </div>
+          <h2 data-i18n="parallaxTitle" class="text-2xl sm:text-4xl font-extrabold leading-[1.3] text-white drop-shadow-xs">
+            Crystal Waters, Island Horizons &amp; Smooth Transfers
+          </h2>
 
-                <div class="pt-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-mood="breeze" onclick="setStoryMood('breeze')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-2xs transition">
-                      <span data-i18n="moodBreeze">How We Work</span>
-                    </button>
-                    <button type="button" data-mood="sunset" onclick="setStoryMood('sunset')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-900 hover:bg-amber-50 transition">
-                      <span data-i18n="moodSunset">Luggage &amp; Fleet</span>
-                    </button>
-                    <button type="button" data-mood="local" onclick="setStoryMood('local')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-900 hover:bg-amber-50 transition">
-                      <span data-i18n="moodLocal">Why Return</span>
-                    </button>
-                  </div>
-                  <p id="story-gimmick-tip" class="mt-2.5 text-xs font-bold text-lagoon-900 bg-white/95 rounded-2xl px-3.5 py-2.5 shadow-2xs">
-                    We confirm flight/pier details in advance, hold a clear name sign at exit, and drive straight to your destination.
-                  </p>
-                </div>
+          <p data-i18n="parallaxDesc" class="text-xs sm:text-sm text-white/95 leading-relaxed font-medium">
+            Whether you are arriving for a relaxed beach escape near Koh Chang or connecting to island boat trips, our drivers keep your journey effortless from pick-up to drop-off.
+          </p>
+
+          <div class="pt-2">
+            <button type="button" onclick="openBookingModal()" data-i18n="parallaxCta"
+                    class="px-6 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-extrabold shadow-lg transition">
+              Plan Your Island Transfer →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEW SECTION: HOW WE WORK & WHY GUESTS RETURN ==================== -->
+    <section id="why-us" class="white-lower-canvas py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="text-center max-w-2xl mx-auto">
+          <span data-i18n="whyPill" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-lagoon-900 text-xs font-extrabold mb-2">
+            How We Work &amp; Why Guests Return
+          </span>
+          <h2 data-i18n="whyHeading" class="fresh-section-heading text-2xl sm:text-4xl font-extrabold leading-[1.35]">
+            Care From the Exit Gate to Every Kilometer
+          </h2>
+          <p data-i18n="whySub" class="theme-muted-on-dark mt-2 text-xs sm:text-sm text-slate-600 font-medium">
+            Clear signage at meeting points, neat luggage handling, and comfortable vehicles travelers trust again and again.
+          </p>
+        </div>
+
+        <!-- Dedicated Cards for Each Service Photo (Uncrowded) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+            <div class="h-52 bg-slate-100 overflow-hidden">
+              <img src="932200518_122119273407327180_2501102777949931946_n.jpg"
+                   alt="Driver holding passenger name sign at airport exit gate"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 data-i18n="work1Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">1. Clear Name Sign Meet &amp; Greet</h3>
+                <p data-i18n="work1Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
+                  We coordinate arrival details ahead of time and hold a clear name sign at the exit meeting point so guests spot us right away.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+            <div class="h-52 bg-slate-100 overflow-hidden">
+              <img src="906713484_122117479869327180_1452972519505537703_n.jpg"
+                   alt="Driver helping load suitcases into SUV trunk"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 data-i18n="work2Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">2. Helpful Luggage &amp; Trunk Care</h3>
+                <p data-i18n="work2Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
+                  From large suitcases to carry-on bags, our driver assists with loading and arranges space neatly so everyone travels comfortably.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+            <div class="h-52 bg-slate-100 overflow-hidden">
+              <img src="932969670_122119060623327180_5205154513851830772_n.jpg"
+                   alt="Large luggage packed neatly inside transfer vehicle"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 data-i18n="work3Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">3. Why Guests Come Back</h3>
+                <p data-i18n="work3Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
+                  Upfront fixed fares, punctual drivers, and reliable cars between airports, cities, piers, and Koh Chang keep guests booking with us again.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Fleet & Cabin Showcase Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
+            <div class="h-44 bg-slate-100 overflow-hidden">
+              <img src="902143124_122117243847327180_1494424357766162512_n.jpg"
+                   alt="Black SUV private transfer vehicle"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4">
+              <h4 data-i18n="fleetSuvTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">SUV Transfer</h4>
+              <p data-i18n="fleetSuvDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Great ground clearance and room for families &amp; luggage.</p>
+            </div>
+          </div>
+
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
+            <div class="h-44 bg-slate-100 overflow-hidden">
+              <img src="903843881_122117243757327180_2221102627050389996_n.jpg"
+                   alt="Silver sedan private transfer vehicle"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4">
+              <h4 data-i18n="fleetSedanTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Sedan Transfer</h4>
+              <p data-i18n="fleetSedanDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Smooth, quiet ride for solo travelers, couples, or light bags.</p>
+            </div>
+          </div>
+
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
+            <div class="h-44 bg-slate-100 overflow-hidden">
+              <img src="ที่นั่งรถตู้.jpg"
+                   alt="VIP van reclining leather passenger seats"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4">
+              <h4 data-i18n="fleetSeatTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">VIP Reclining Seats</h4>
+              <p data-i18n="fleetSeatDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Plush leather seating for relaxed long-distance trips.</p>
+            </div>
+          </div>
+
+          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
+            <div class="h-44 bg-slate-100 overflow-hidden">
+              <img src="ภายในรถตู้.jpg"
+                   alt="VIP van interior and rear luggage space"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4">
+              <h4 data-i18n="fleetCabinTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Spacious VIP Van</h4>
+              <p data-i18n="fleetCabinDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Built for groups and multi-bag island holidays.</p>
+            </div>
+          </div>
+        </div>
+
         <!-- POPULAR ROUTES & RATES TABLE -->
-        <div id="routes" class="mt-14">
+        <div id="routes" class="pt-4">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
             <div>
               <h2 data-i18n="routesTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
@@ -1253,7 +1374,7 @@ My ref. she will holding a sign with your name there</textarea>
   </div>
 
 
-  ```html
+
   <!-- ==================== CLIENT SCRIPT ==================== -->
   <script>
     lucide.createIcons();
@@ -1276,7 +1397,7 @@ My ref. she will holding a sign with your name there</textarea>
       vehicle: 'suv',
       manualPick: true,
       spot: 'white_sand',
-      mood: 'how_we_work',
+      mood: 'breeze',
       selectedPlaceLabel: 'Bkk City (Default Map Link)',
       selectedMapLink: DEFAULT_MAP_LINK
     };
@@ -1344,7 +1465,8 @@ My ref. she will holding a sign with your name there</textarea>
         brandSubText: 'Private Car',
         brandDriverWord: 'Driver',
         navSteps: 'How to Book',
-        navStory: 'How We Work',
+        navStory: 'Island Story',
+        navWhyUs: 'Our Service',
         navRoutes: 'Routes & Rates',
         navBook: 'Book Now',
         heroPill: 'Fresh Island Breeze • Private Car + Local Driver',
@@ -1362,25 +1484,42 @@ My ref. she will holding a sign with your name there</textarea>
         spotPrao: 'Klong Prao',
         spotKae: 'Kai Bae',
         spotBao: 'Bang Bao',
-        portraitBadge: 'Island & Bay View',
-        portraitLive: 'Fixed Parallax View',
-        storyPill: 'How We Serve You',
-        islandSeaBadge: 'Reliable Door-to-Door Care',
-        storyTitle: 'Clear Meet-and-Greet, Tidy Bags & Repeatable Comfort',
-        storyDesc: 'From airport exit gates with name signs to loading large suitcases neatly in SUV or VIP van trunks, our local team focuses on calm timing, clean interiors, and honest rates—so guests return trip after trip from Bangkok, Pattaya, Trat Airport, and Koh Chang piers.',
-        perk1Title: 'Name Sign at Exit',
-        perk1Desc: 'Easy meeting point right after arrival & baggage claim.',
-        perk2Title: 'Neat Bag Loading',
-        perk2Desc: 'Drivers assist with luggage so cabin & trunk stay tidy.',
-        perk3Title: 'Why Guests Return',
-        perk3Desc: 'Right car size, comfy seats & zero surprise fare changes.',
-        galSign: 'Exit Gate Sign',
-        galLuggage: 'Luggage Care',
-        galFleet: 'SUV / Sedan / Van',
-        galCabin: 'Comfy Cabin',
-        moodHowWork: 'How We Work',
-        moodFleetBags: 'Luggage & Fleet',
-        moodWhyReturn: 'Why Return',
+        portraitBadge: 'Koh Chang Mood',
+        portraitLive: 'Fresh Sea Breeze',
+        storyPill: 'Inside Koh Chang',
+        islandSeaBadge: 'Island & Sea Transfer',
+        storyTitle: 'From Quiet Bays to Sunny West Coast Beaches',
+        storyDesc: 'Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.',
+        perk1Title: 'Coastal Road Views',
+        perk1Desc: 'Smooth scenic drive past bays, coconut groves & beaches.',
+        perk2Title: 'Pier-to-Resort Ease',
+        perk2Desc: 'Direct drop-off at your hotel or resort without extra transfers.',
+        perk3Title: 'Flexible Island Stops',
+        perk3Desc: 'Pause for fresh fruit, viewpoints, or quick beach breaks.',
+        moodBreeze: 'Sea Breeze',
+        moodSunset: 'Golden Coast',
+        moodLocal: 'Local Way',
+        parallaxBadge: 'Koh Lao Ya & Koh Chang Coastline',
+        parallaxTitle: 'Crystal Waters, Island Horizons & Smooth Transfers',
+        parallaxDesc: 'Whether you are arriving for a relaxed beach escape near Koh Chang or connecting to island boat trips, our drivers keep your journey effortless from pick-up to drop-off.',
+        parallaxCta: 'Plan Your Island Transfer →',
+        whyPill: 'How We Work & Why Guests Return',
+        whyHeading: 'Care From the Exit Gate to Every Kilometer',
+        whySub: 'Clear signage at meeting points, neat luggage handling, and comfortable vehicles travelers trust again and again.',
+        work1Title: '1. Clear Name Sign Meet & Greet',
+        work1Desc: 'We coordinate arrival details ahead of time and hold a clear name sign at the exit meeting point so guests spot us right away.',
+        work2Title: '2. Helpful Luggage & Trunk Care',
+        work2Desc: 'From large suitcases to carry-on bags, our driver assists with loading and arranges space neatly so everyone travels comfortably.',
+        work3Title: '3. Why Guests Come Back',
+        work3Desc: 'Upfront fixed fares, punctual drivers, and reliable cars between airports, cities, piers, and Koh Chang keep guests booking with us again.',
+        fleetSuvTitle: 'SUV Transfer',
+        fleetSuvDesc: 'Great ground clearance and room for families & luggage.',
+        fleetSedanTitle: 'Sedan Transfer',
+        fleetSedanDesc: 'Smooth, quiet ride for solo travelers, couples, or light bags.',
+        fleetSeatTitle: 'VIP Reclining Seats',
+        fleetSeatDesc: 'Plush leather seating for relaxed long-distance trips.',
+        fleetCabinTitle: 'Spacious VIP Van',
+        fleetCabinDesc: 'Built for groups and multi-bag island holidays.',
         stepsPill: 'Simple & Fast',
         stepsHeading: 'Book Easy, Travel Stress-Free',
         stepsSub: 'Pick your bags, see fixed pricing, and send your booking in one tap.',
@@ -1454,7 +1593,8 @@ My ref. she will holding a sign with your name there</textarea>
         brandSubText: 'รถส่วนตัวพร้อมคนขับ',
         brandDriverWord: 'คนขับ',
         navSteps: 'วิธีจอง',
-        navStory: 'การทำงานของเรา',
+        navStory: 'เรื่องราวบนเกาะ',
+        navWhyUs: 'งานบริการของเรา',
         navRoutes: 'เส้นทาง & ราคา',
         navBook: 'จองรถ',
         heroPill: 'บรรยากาศสดชื่นแนวเกาะ • รถส่วนตัว + คนขับท้องถิ่น',
@@ -1472,25 +1612,42 @@ My ref. she will holding a sign with your name there</textarea>
         spotPrao: 'คลองพร้าว',
         spotKae: 'ไก่แบ้',
         spotBao: 'บางเบ้า',
-        portraitBadge: 'บรรยากาศอ่าว & ทะเล',
-        portraitLive: 'พื้นหลังเลื่อนมีมิติ',
-        storyPill: 'การทำงานของเรา',
-        islandSeaBadge: 'ดูแลรับ-ส่งถึงที่หมาย',
-        storyTitle: 'ถือป้ายรอรับตรงจุด จัดกระเป๋าเป็นระเบียบ นั่งสบายจนกลับมาใช้ซ้ำ',
-        storyDesc: 'ตั้งแต่ถือป้ายชื่อรอที่จุดทางออกสนามบินไปจนถึงช่วยยกและจัดกระเป๋าใบใหญ่–เล็กในรถ SUV หรือรถตู้ VIP อย่างเป็นระเบียบ ทีมคนขับท้องถิ่นใส่ใจเวลา ความสะอาด และราคาชัดเจน เพื่อให้ลูกค้ากลับมาใช้บริการซ้ำทุกทริป',
-        perk1Title: 'ถือป้ายรอจุดนัดพบ',
-        perk1Desc: 'นัดพบง่ายทันทีหลังรับกระเป๋า ไม่ต้องเดินหาให้เสียเวลา',
-        perk2Title: 'จัดสัมภาระเป็นสัดส่วน',
-        perk2Desc: 'คนขับช่วยยกและจัดกระเป๋าเรียบร้อย พื้นที่นั่งสะอาดสบาย',
-        perk3Title: 'ทำไมลูกค้ากลับมาซ้ำ',
-        perk3Desc: 'เลือกรถเหมาะกับจำนวนคนและกระเป๋า เบาะนุ่ม ราคาตรงไปตรงมา',
-        galSign: 'ป้ายรอรับจุดออก',
-        galLuggage: 'ช่วยจัดกระเป๋า',
-        galFleet: 'SUV / เก๋ง / รถตู้',
-        galCabin: 'เบาะนั่งสบาย',
-        moodHowWork: 'การทำงานของเรา',
-        moodFleetBags: 'รถ & การจัดกระเป๋า',
-        moodWhyReturn: 'ทำไมลูกค้ากลับมาซ้ำ',
+        portraitBadge: 'บรรยากาศเกาะช้าง',
+        portraitLive: 'ลมทะเลสดชื่น',
+        storyPill: 'เรื่องราวบนเกาะช้าง',
+        islandSeaBadge: 'เดินทางแนวเกาะ & ทะเล',
+        storyTitle: 'จากอ่าวเงียบสงบสู่ชายหาดฝั่งตะวันตกแสนสดใส',
+        storyDesc: 'เกาะช้างมีทั้งภูเขาป่าไม้เขียวชอุ่ม อ่าวสีมรกต และถนนเลียบชายฝั่งที่ผ่านหาดทรายขาว คลองพร้าว ไก่แบ้ และบางเบ้า การเดินทางกับคนขับท้องถิ่นช่วยให้ชมวิวเกาะได้ตั้งแต่ก้าวแรก',
+        perk1Title: 'ชมวิวถนนเลียบอ่าว',
+        perk1Desc: 'ขับสบายผ่านแนวอ่าว สวนมะพร้าว และจุดชมวิวสวย ๆ',
+        perk2Title: 'รับ-ส่งถึงที่พัก',
+        perk2Desc: 'ส่งตรงถึงหน้ารีสอร์ตหรือที่พักบนเกาะช้างแบบไม่ต้องต่อรถ',
+        perk3Title: 'แวะพักได้ตามจังหวะ',
+        perk3Desc: 'แวะซื้อผลไม้ ถ่ายรูปจุดชมวิว หรือพักผ่อนระหว่างทางได้',
+        moodBreeze: 'ลมทะเลสดชื่น',
+        moodSunset: 'แสงพระอาทิตย์ตก',
+        moodLocal: 'สไตล์คนพื้นที่',
+        parallaxBadge: 'หมู่เกาะเหลายา & ทะเลตราด',
+        parallaxTitle: 'น้ำทะเลสีคราม วิวเกาะสวย และการเดินทางที่ไร้กังวล',
+        parallaxDesc: 'ไม่ว่าจะเดินทางมาพักผ่อนริมหาดบนเกาะช้าง หรือต่อเรือเที่ยวเกาะใกล้เคียง ทีมคนขับของเราพร้อมดูแลรับ-ส่งถึงที่หมายอย่างราบรื่น',
+        parallaxCta: 'วางแผนจองรถรับ-ส่ง →',
+        whyPill: 'การทำงานของเรา & ทำไมลูกค้ากลับมาซ้ำ',
+        whyHeading: 'ใส่ใจตั้งแต่จุดนัดพบจนถึงทุกกิโลเมตร',
+        whySub: 'ถือป้ายรอรับชัดเจน ช่วยยกและจัดสัมภาระเป็นระเบียบ พร้อมรถหลายขนาดที่ลูกค้าไว้วางใจกลับมาใช้บริการซ้ำ',
+        work1Title: '1. ถือป้ายชื่อรอรับตรงจุดนัดพบ',
+        work1Desc: 'ยืนยันรอบเที่ยวบินและเวลาล่วงหน้า พร้อมถือป้ายชื่อชัดเจนที่ประตูทางออกเพื่อให้ลูกค้าหาเจอได้ทันที',
+        work2Title: '2. ช่วยยกและจัดกระเป๋าเป็นระเบียบ',
+        work2Desc: 'คนขับช่วยดูแลยกสัมภาระทั้งกระเป๋าเดินทางใบใหญ่และกระเป๋าถือ จัดวางในห้องเก็บของอย่างเรียบร้อย',
+        work3Title: '3. ทำไมลูกค้าถึงกลับมาใช้บริการซ้ำ',
+        work3Desc: 'ราคาเหมาชัดเจนไม่มีบวกเพิ่ม คนขับสุภาพตรงเวลา และรถสภาพดีทั้งเส้นทางในเมือง สนามบิน และเกาะช้าง',
+        fleetSuvTitle: 'รถ SUV พร้อมคนขับ',
+        fleetSuvDesc: 'ช่วงล่างนุ่มนวล พื้นที่กว้างเหมาะกับครอบครัวและสัมภาระ',
+        fleetSedanTitle: 'รถเก๋งส่วนตัว',
+        fleetSedanDesc: 'เดินทางคล่องตัว เงียบสบาย เหมาะสำหรับ 1–3 ท่าน',
+        fleetSeatTitle: 'เบาะ VIP นั่งสบาย',
+        fleetSeatDesc: 'เบาะหนังปรับเอนนุ่มสบายตลอดการเดินทางระยะไกล',
+        fleetCabinTitle: 'รถตู้ VIP กว้างขวาง',
+        fleetCabinDesc: 'รองรับผู้โดยสารหลายคนพร้อมกระเป๋าเดินทางหลายใบ',
         stepsPill: 'เข้าใจง่าย 3 ขั้นตอน',
         stepsHeading: 'จองง่าย เดินทางสบายใจ',
         stepsSub: 'เลือกกระเป๋า ดูราคาชัดเจน และส่งจองได้ในคลิกเดียว',
@@ -1619,17 +1776,17 @@ My ref. she will holding a sign with your name there</textarea>
     };
 
     const storyMoodTips = {
-      how_we_work: {
-        en: 'We confirm flight/pier details in advance, hold a clear name sign at exit, and drive straight to your destination.',
-        th: 'ยืนยันรอบเที่ยวบิน/เรือล่วงหน้า ถือป้ายชื่อรอจุดนัดพบ และรับ-ส่งตรงถึงที่หมายแบบไม่ต้องต่อรถ'
+      breeze: {
+        en: 'Fresh coastal air & easy stops from piers and resorts around the island.',
+        th: 'ลมทะเลสดชื่น แวะจุดพักและส่งตรงถึงรีสอร์ตทั่วเกาะได้สะดวก'
       },
-      fleet_bags: {
-        en: 'Sedan, SUV, and VIP van options with drivers who load large and small bags neatly with room to spare.',
-        th: 'มีทั้งรถเก๋ง รถ SUV และรถตู้ VIP คนขับช่วยยกและจัดกระเป๋าใหญ่–เล็กเป็นระเบียบ นั่งสบายตลอดทาง'
+      sunset: {
+        en: 'Warm west-coast afternoon light along Klong Prao and Kai Bae viewpoints.',
+        th: 'แสงแดดอุ่นยามบ่ายริมชายฝั่งตะวันตก แถวคลองพร้าวและจุดชมวิวไก่แบ้'
       },
-      why_return: {
-        en: 'Transparent fixed pricing, polite local drivers, and smooth island & mainland trips keep travelers coming back.',
-        th: 'ราคาชัดเจนตรงไปตรงมา คนขับสุภาพรู้เส้นทาง และดูแลตลอดทริปทั้งในเมืองและบนเกาะ ทำให้ลูกค้ากลับมาใช้ซ้ำ'
+      local: {
+        en: 'Local drivers who know ferry timing, island curves, and quiet bay spots.',
+        th: 'คนขับพื้นที่ที่คุ้นเคยรอบเรือ ทางโค้งบนเกาะ และจุดแวะพักบรรยากาศดี'
       }
     };
 
@@ -1681,7 +1838,6 @@ My ref. she will holding a sign with your name there</textarea>
         return;
       }
 
-      // If user pastes or types a Google Maps / map URL directly, use it immediately without needing list selection
       if (isMapLinkText(q)) {
         state.selectedMapLink = q;
         state.selectedPlaceLabel = q;
@@ -1691,7 +1847,6 @@ My ref. she will holding a sign with your name there</textarea>
         return;
       }
 
-      // Also allow typing any free-text location name and immediately reflect it in summary
       if (dropoffInput) {
         dropoffInput.value = q;
       }
@@ -2020,7 +2175,7 @@ My ref. she will holding a sign with your name there</textarea>
         const active = btn.getAttribute('data-mood') === moodKey;
         btn.className = active
           ? 'mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-2xs transition'
-          : 'mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-900 hover:bg-amber-50 transition';
+          : 'mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-50 transition';
       });
       updateStoryMoodTip();
     }
