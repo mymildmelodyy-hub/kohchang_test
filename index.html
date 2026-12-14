@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO Meta Tags -->
-  <title>Koh Chang Private Car Driver | Fresh Island Transfer Service</title>
-  <meta name="description" content="Book a private car with local driver in Koh Chang, Thailand. Clear fixed rates from Trat Airport, Ao Thammachat Pier, Bangkok &amp; Pattaya. Instant booking via LINE, WhatsApp, Facebook or Phone." />
-  <meta name="keywords" content="Koh Chang private car driver, Koh Chang private car with driver, Koh Chang transfer, Trat Airport to Koh Chang, รถเช่าพร้อมคนขับ เกาะช้าง, รถส่วนตัวพร้อมคนขับ เกาะช้าง" />
+  <title>Koh Chang Private Car Driver | Taxi koh chang (Mr.jang taxi)</title>
+  <meta name="description" content="Book a private car with local driver for Koh Chang, Trat Airport, Pattaya, Bangkok, BKK Airport &amp; Hua Hin with Mr.Jang taxi. Clear fixed rates via LINE, WhatsApp, Facebook or Call." />
+  <meta name="keywords" content="Koh Chang private car driver, Taxi koh chang, Mr.Jang taxi, Koh Chang taxi fare, Trat Airport to Koh Chang, Bangkok to Koh Chang, Pattaya to Koh Chang" />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Koh Chang Private Car Driver | Fresh Island Transfer" />
-  <meta property="og:description" content="Private car with local driver in Koh Chang. Pick route, passengers &amp; bags for instant fixed pricing." />
+  <meta property="og:title" content="Koh Chang Private Car Driver | Taxi koh chang (Mr.jang taxi)" />
+  <meta property="og:description" content="Private car with local driver in Koh Chang, Pattaya, Bangkok &amp; Hua Hin. Pick route, passengers, bags &amp; vehicle for instant fixed pricing." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&w=1200&q=80" />
 
   <!-- JSON-LD Structured Data for Local SEO -->
@@ -21,17 +21,24 @@
   {
     "@context": "https://schema.org",
     "@type": "TaxiService",
-    "name": "KohChangDrive - Koh Chang Private Car Driver",
-    "description": "Private car and local driver transfer service in Koh Chang, Trat, Thailand.",
-    "areaServed": {
-      "@type": "Place",
-      "name": "Koh Chang, Trat, Thailand"
-    },
+    "name": "Taxi koh chang (Mr.jang taxi)",
+    "description": "Private car and local driver transfer service covering Koh Chang, Trat Airport, Pattaya, Bangkok, BKK Airport and Hua Hin.",
+    "areaServed": [
+      { "@type": "Place", "name": "Koh Chang, Trat, Thailand" },
+      { "@type": "Place", "name": "Bangkok, Thailand" },
+      { "@type": "Place", "name": "Pattaya, Chonburi, Thailand" },
+      { "@type": "Place", "name": "Hua Hin, Prachuap Khiri Khan, Thailand" }
+    ],
     "provider": {
       "@type": "LocalBusiness",
-      "name": "KohChangDrive",
-      "telephone": "+66-89-000-0000",
-      "priceRange": "฿900 - ฿6,200",
+      "name": "Taxi koh chang (Mr.jang taxi)",
+      "telephone": "+66-84-078-4405",
+      "priceRange": "฿1,100 - ฿5,600",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61589815400906",
+        "https://line.me/ti/p/_XlxJ66isx",
+        "https://wa.me/66840784405"
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Ko Chang",
@@ -157,18 +164,25 @@
         url('ภาพปกกลางคืน.png');
     }
 
-    /* Full-bleed Parallax section ("เกาะเหลายา.png") */
+    /* Full-bleed Parallax section ("เกาะเหลายา.png" / "เกาะเหลายาสอง.png") */
     .full-parallax-island {
       position: relative;
       width: 100%;
       background-color: #023E8A;
       background-image:
-        linear-gradient(180deg, rgba(3, 37, 76, 0.48) 0%, rgba(0, 119, 182, 0.36) 50%, rgba(3, 37, 76, 0.58) 100%),
+        linear-gradient(180deg, rgba(3, 37, 76, 0.44) 0%, rgba(0, 119, 182, 0.30) 50%, rgba(3, 37, 76, 0.54) 100%),
         url('เกาะเหลายา.png');
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
       background-attachment: fixed;
+      transition: background-image 0.45s ease;
+    }
+
+    .full-parallax-island.alt-bay {
+      background-image:
+        linear-gradient(180deg, rgba(3, 37, 76, 0.44) 0%, rgba(0, 119, 182, 0.30) 50%, rgba(3, 37, 76, 0.54) 100%),
+        url('เกาะเหลายาสอง.png');
     }
 
     @media (max-width: 768px) {
@@ -347,7 +361,7 @@
       color: transparent;
     }
 
-    /* Fresh sea-breeze bubble gimmick */
+    /* Fresh sea-breeze bubble gimmick + rising foam bubbles */
     @keyframes bubblePulse {
       0%, 100% {
         transform: scale(0.95);
@@ -359,12 +373,36 @@
       }
     }
 
+    @keyframes seaFoamRise {
+      0% {
+        transform: translate3d(0, 12px, 0) scale(0.75);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(8px, -22px, 0) scale(1.15);
+        opacity: 0;
+      }
+    }
+
     .breeze-bubble {
       display: inline-block;
       border-radius: 9999px;
       background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #38BDF8 60%, #0284C7 100%);
       animation: bubblePulse 2.6s ease-in-out infinite;
       will-change: transform, box-shadow;
+    }
+
+    .foam-bubble {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(186, 230, 253, 0.65) 65%, rgba(56, 189, 248, 0.25) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      animation: seaFoamRise 3.8s ease-in-out infinite;
+      will-change: transform, opacity;
     }
 
     .vivid-img {
@@ -410,7 +448,6 @@
     }
   </style>
 
-
   </head>
 <body class="antialiased selection:bg-lagoon-600 selection:text-white">
 
@@ -430,19 +467,20 @@
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight text-lagoon-900 block leading-none">
-            KohChang<span id="brand-accent" class="text-lagoon-500">Drive</span>
+            Mr.Jang<span id="brand-accent" class="text-lagoon-500">Taxi</span>
           </span>
           <span data-i18n="brandSub" id="brand-sub" class="text-[11px] text-lagoon-600 font-bold">
-            Private Car Driver
+            Taxi koh chang
           </span>
         </div>
       </a>
 
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-bold text-lagoon-900/85">
-        <a href="#steps" data-i18n="navSteps" class="hover:text-coral-600 transition">How to Book</a>
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-bold text-lagoon-900/85">
         <a href="#story" data-i18n="navStory" class="hover:text-coral-600 transition">Island Story</a>
-        <a href="#why-us" data-i18n="navWhyUs" class="hover:text-coral-600 transition">Our Service</a>
-        <a href="#routes" data-i18n="navRoutes" class="hover:text-coral-600 transition">Routes &amp; Rates</a>
+        <a href="#beaches" data-i18n="navBeaches" class="hover:text-coral-600 transition">Beaches &amp; Isles</a>
+        <a href="#why-us" data-i18n="navWhyUs" class="hover:text-coral-600 transition">How We Work</a>
+        <a href="#routes" data-i18n="navRoutes" class="hover:text-coral-600 transition">Rates</a>
+        <a href="#official-page" data-i18n="navPage" class="hover:text-coral-600 transition">Page</a>
       </nav>
 
       <div class="hidden md:flex items-center gap-2.5">
@@ -474,10 +512,11 @@
 
     <div id="mobile-nav-drawer" class="night-yellow-drawer hidden md:hidden border-t border-lagoon-100 bg-white/95 backdrop-blur-md px-4 pt-3 pb-5 space-y-3 shadow-float text-lagoon-900">
       <div class="grid grid-cols-1 gap-1.5 text-sm font-bold">
-        <a href="#steps" onclick="closeMobileMenu()" data-i18n="navSteps" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">How to Book</a>
         <a href="#story" onclick="closeMobileMenu()" data-i18n="navStory" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Island Story</a>
-        <a href="#why-us" onclick="closeMobileMenu()" data-i18n="navWhyUs" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Our Service</a>
-        <a href="#routes" onclick="closeMobileMenu()" data-i18n="navRoutes" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Routes &amp; Rates</a>
+        <a href="#beaches" onclick="closeMobileMenu()" data-i18n="navBeaches" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Beaches &amp; Isles</a>
+        <a href="#why-us" onclick="closeMobileMenu()" data-i18n="navWhyUs" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">How We Work</a>
+        <a href="#routes" onclick="closeMobileMenu()" data-i18n="navRoutes" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Rates</a>
+        <a href="#official-page" onclick="closeMobileMenu()" data-i18n="navPage" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Page</a>
       </div>
 
       <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
@@ -511,7 +550,7 @@
         <div class="text-center max-w-2xl mx-auto">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lagoon-900/55 backdrop-blur-xs border border-white/25 text-xs font-bold mb-4">
             <span class="breeze-bubble w-2.5 h-2.5"></span>
-            <span id="hero-pill-text" data-i18n="heroPill">Fresh Island Breeze • Private Car + Local Driver</span>
+            <span id="hero-pill-text" data-i18n="heroPill">Mr.Jang taxi • Private Car + Local Driver</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight leading-[1.28] drop-shadow-sm">
@@ -522,7 +561,7 @@
           </h1>
 
           <p data-i18n="heroDesc" class="mt-3 text-sm sm:text-base text-white font-semibold max-w-xl mx-auto drop-shadow-xs">
-            Bright island colors, smooth coastal roads, and clear fixed fares. Choose your route and book in seconds.
+            Reliable, comfortable &amp; clear fixed fares across Koh Chang, Trat Airport, Pattaya, Bangkok &amp; Hua Hin.
           </p>
         </div>
 
@@ -531,28 +570,29 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
             <div class="lg:col-span-4">
               <label for="pickup-select" data-i18n="labelFrom" class="theme-muted block text-[11px] font-bold text-slate-500 mb-1 px-1">
-                1. From (Pick-up)
+                1. Route / From
               </label>
               <select id="pickup-select" onchange="calculateBooking()" class="theme-input w-full px-3 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs sm:text-sm font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400">
-                <option value="trat_airport">Trat Airport (TDX)</option>
-                <option value="ao_thammachat">Ao Thammachat Pier</option>
-                <option value="bkk_airport">Bangkok / BKK Airport</option>
-                <option value="pattaya">Pattaya / U-Tapao Airport</option>
-                <option value="chanthaburi">Chanthaburi City</option>
+                <option value="koh_chang_trat">Koh Chang ⇄ Trat Airport</option>
+                <option value="koh_chang_pattaya">Koh Chang ⇄ Pattaya</option>
+                <option value="koh_chang_bkk_airport">Koh Chang ⇄ BKK Airport</option>
+                <option value="koh_chang_bkk_city">Koh Chang ⇄ BKK City</option>
+                <option value="pattaya_bkk_airport">Pattaya ⇄ BKK Airport</option>
+                <option value="huahin_bkk_airport">Hua Hin ⇄ BKK Airport</option>
               </select>
             </div>
 
             <div class="lg:col-span-4">
               <label for="dropoff-select" data-i18n="labelTo" class="theme-muted block text-[11px] font-bold text-slate-500 mb-1 px-1">
-                2. To (Koh Chang)
+                2. Koh Chang Beach / Zone
               </label>
               <select id="dropoff-select" onchange="calculateBooking()" class="theme-input w-full px-3 py-2.5 rounded-2xl bg-lagoon-50/70 border border-slate-200 text-xs sm:text-sm font-bold text-lagoon-900 focus:outline-none focus:border-lagoon-400">
-                <option value="white_sand">White Sand Beach</option>
-                <option value="klong_prao">Klong Prao Beach</option>
-                <option value="kai_bae">Kai Bae Beach</option>
-                <option value="lonely_beach">Lonely Beach / Bailan</option>
-                <option value="bang_bao">Bang Bao Village</option>
-                <option value="island_charter">Island Charter (6 Hrs)</option>
+                <option value="white_sand">White Sand Beach (หาดทรายขาว)</option>
+                <option value="klong_prao">Klong Prao Beach (หาดคลองพร้าว)</option>
+                <option value="klong_son">Klong Son Bay (หาดคลองสน)</option>
+                <option value="kai_bae">Kai Bae Beach (หาดไก่แบ้)</option>
+                <option value="had_yao">Had Yao Bay (หาดยาว)</option>
+                <option value="koh_ngam">Koh Ngam / Nearby Isles (เกาะง่าม)</option>
               </select>
             </div>
 
@@ -579,11 +619,11 @@
               <button type="button" data-spot="klong_prao" onclick="selectSpot('klong_prao')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
                 <span data-i18n="spotPrao">Klong Prao</span>
               </button>
+              <button type="button" data-spot="klong_son" onclick="selectSpot('klong_son')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
+                <span data-i18n="spotSon">Klong Son</span>
+              </button>
               <button type="button" data-spot="kai_bae" onclick="selectSpot('kai_bae')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
                 <span data-i18n="spotKae">Kai Bae</span>
-              </button>
-              <button type="button" data-spot="bang_bao" onclick="selectSpot('bang_bao')" class="spot-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
-                <span data-i18n="spotBao">Bang Bao</span>
               </button>
             </div>
             <span id="spot-note" class="text-[11px] font-semibold text-lagoon-600">
@@ -606,65 +646,12 @@
       </div>
     </section>
 
-    <!-- ==================== LOWER CANVAS ==================== -->
-    <section id="steps" class="white-lower-canvas py-12 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-xl mx-auto mb-10">
-          <span data-i18n="stepsPill" class="inline-block px-3 py-1 rounded-full bg-lagoon-100 text-lagoon-800 text-xs font-extrabold mb-2">
-            Simple &amp; Fast
-          </span>
-          <h2 data-i18n="stepsHeading" class="fresh-section-heading text-2xl sm:text-4xl font-extrabold leading-[1.35]">
-            Book Easy, Travel Stress-Free
-          </h2>
-          <p data-i18n="stepsSub" class="theme-muted-on-dark mt-2 text-xs sm:text-sm text-slate-600 font-medium">
-            Pick your bags, see fixed pricing, and send your booking in one tap.
-          </p>
-        </div>
+    <!-- ==================== LOWER CANVAS: ISLAND STORY + BEACHES & ISLES GALLERY ==================== -->
+    <section id="story" class="white-lower-canvas py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
 
-        <!-- 3-Step Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="theme-card bg-white rounded-3xl p-6 border border-lagoon-100 shadow-float flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-2xl bg-lagoon-500 text-white font-extrabold flex items-center justify-center mb-4">1</div>
-              <h3 data-i18n="s1Title" class="theme-heading-dark text-lg font-extrabold text-lagoon-900 mb-2">Choose Route &amp; Bags</h3>
-              <p data-i18n="s1Desc" class="theme-muted text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Select pick-up, beach drop-off, passengers, and large or small luggage.
-              </p>
-            </div>
-            <button type="button" onclick="openBookingModal()" data-i18n="s1Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-500 transition">
-              Select Route &amp; Bags →
-            </button>
-          </div>
-
-          <div class="theme-card bg-white rounded-3xl p-6 border border-lagoon-100 shadow-float flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-2xl bg-lagoon-500 text-white font-extrabold flex items-center justify-center mb-4">2</div>
-              <h3 data-i18n="s2Title" class="theme-heading-dark text-lg font-extrabold text-lagoon-900 mb-2">Clear Rate &amp; Easy Pay</h3>
-              <p data-i18n="s2Desc" class="theme-muted text-xs sm:text-sm text-slate-600 leading-relaxed">
-                See upfront car + driver + fuel fare. Pay by bank transfer, PromptPay, or cash.
-              </p>
-            </div>
-            <a href="#routes" data-i18n="s2Btn" class="mt-5 inline-block text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-500 transition">
-              View Fixed Rates →
-            </a>
-          </div>
-
-          <div class="theme-card bg-white rounded-3xl p-6 border border-lagoon-100 shadow-float flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-2xl bg-lagoon-500 text-white font-extrabold flex items-center justify-center mb-4">3</div>
-              <h3 data-i18n="s3Title" class="theme-heading-dark text-lg font-extrabold text-lagoon-900 mb-2">Send &amp; Ride With Driver</h3>
-              <p data-i18n="s3Desc" class="theme-muted text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Send via LINE, WhatsApp, Facebook, or Call for smooth door-to-door island travel.
-              </p>
-            </div>
-            <button type="button" onclick="openBookingModal()" data-i18n="s3Btn" class="mt-5 text-left text-xs sm:text-sm font-extrabold text-lagoon-600 hover:text-coral-500 transition">
-              Book Your Car →
-            </button>
-          </div>
-        </div>
-
-        <!-- ORIGINAL VERTICAL PORTRAIT ISLAND STORY ("kohchang.png") -->
-        <div id="story" class="theme-story-box mt-14 bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/60 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
+        <!-- Original Vertical Portrait Island Story ("kohchang.png") -->
+        <div class="theme-story-box bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/60 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-5">
               <div class="relative max-w-xs mx-auto rounded-3xl overflow-hidden shadow-lagoon border-4 border-white bg-lagoon-100 aspect-[3/4]">
@@ -697,21 +684,21 @@
               </h2>
 
               <p id="story-body" data-i18n="storyDesc" class="theme-muted text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.
+                Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Klong Son. Riding with a local driver lets you relax from arrival all the way to your resort.
               </p>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                 <div class="theme-subcard bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
                   <div data-i18n="perk1Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Coastal Road Views</div>
-                  <p data-i18n="perk1Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Smooth scenic drive past bays, coconut groves &amp; beaches.</p>
+                  <p data-i18n="perk1Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Smooth scenic drive past bays, palms &amp; beaches.</p>
                 </div>
                 <div class="theme-subcard bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
-                  <div data-i18n="perk2Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Pier-to-Resort Ease</div>
-                  <p data-i18n="perk2Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Direct drop-off at your hotel or resort without extra transfers.</p>
+                  <div data-i18n="perk2Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Door-to-Resort Ease</div>
+                  <p data-i18n="perk2Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Direct drop-off at your hotel or resort around the island.</p>
                 </div>
                 <div class="theme-subcard bg-white/95 rounded-2xl border border-lagoon-100 p-3 shadow-2xs">
-                  <div data-i18n="perk3Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Flexible Island Stops</div>
-                  <p data-i18n="perk3Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Pause for fresh fruit, viewpoints, or quick beach breaks.</p>
+                  <div data-i18n="perk3Title" class="theme-heading-dark text-xs font-extrabold text-lagoon-900">Gas &amp; Toll Included</div>
+                  <p data-i18n="perk3Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5 leading-snug">Transparent fixed fares with fuel and expressway tolls included.</p>
                 </div>
               </div>
 
@@ -721,7 +708,7 @@
                     <span data-i18n="moodBreeze">Sea Breeze</span>
                   </button>
                   <button type="button" data-mood="sunset" onclick="setStoryMood('sunset')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-50 transition">
-                    <span data-i18n="moodSunset">Golden Coast</span>
+                    <span data-i18n="moodSunset">Sunset Coast</span>
                   </button>
                   <button type="button" data-mood="local" onclick="setStoryMood('local')" class="mood-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-50 transition">
                     <span data-i18n="moodLocal">Local Way</span>
@@ -734,13 +721,214 @@
             </div>
           </div>
         </div>
+
+        <!-- ==================== FRESH BEACHES & ISLES GALLERY (.png + BUBBLE ACCENTS) ==================== -->
+        <div id="beaches" class="relative pt-2">
+          <span class="foam-bubble w-5 h-5 top-2 right-12" style="animation-delay: 0s;"></span>
+          <span class="foam-bubble w-3.5 h-3.5 top-10 right-24" style="animation-delay: 1.4s;"></span>
+          <span class="foam-bubble w-4 h-4 top-4 left-10" style="animation-delay: 0.8s;"></span>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lagoon-100 text-lagoon-800 text-xs font-extrabold mb-2">
+                <span class="breeze-bubble w-2 h-2"></span>
+                <span data-i18n="beachesPill">Koh Chang Beaches &amp; Isles</span>
+              </div>
+              <h2 data-i18n="beachesHeading" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
+                Bright Bays, White Sands &amp; Island Views
+              </h2>
+              <p data-i18n="beachesSub" class="theme-muted-on-dark text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+                Tap any beach spot to select it for your trip or switch between bright daytime bays and golden sunset beaches.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="filter-bright-btn" onclick="setBeachGalleryTab('bright')"
+                      class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-2xs transition">
+                <span data-i18n="tabBrightSea">Bright Sea &amp; Bays</span>
+              </button>
+              <button type="button" id="filter-sunset-btn" onclick="setBeachGalleryTab('sunset')"
+                      class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition">
+                <span data-i18n="tabSunsetBeach">Sunset &amp; Golden</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="beach-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: White Sand Beach -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <span class="foam-bubble w-3 h-3 top-3 right-3 z-10" style="animation-delay: 0.4s;"></span>
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดทรายขาว.png" alt="White Sand Beach Koh Chang" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bWhiteTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">White Sand Beach</h3>
+                  <p data-i18n="bWhiteDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Soft sand, clear water &amp; lively beachfront resorts.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('white_sand')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Koh Ngam -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <span class="foam-bubble w-3.5 h-3.5 top-3 right-3 z-10" style="animation-delay: 1.2s;"></span>
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="เกาะง่าม.png" alt="Koh Ngam turquoise bay and pier" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bNgamTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Koh Ngam Bay</h3>
+                  <p data-i18n="bNgamDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Emerald bay water framed by palm trees &amp; green hills.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('koh_ngam')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Klong Son -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดคลองสน.png" alt="Klong Son coastal view Koh Chang" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bSonTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Klong Son Coast</h3>
+                  <p data-i18n="bSonDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Peaceful northern coastline with calm ocean views.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('klong_son')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 4: Klong Son Panorama -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดคลองสนสอง.png" alt="Klong Son aerial bay view" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bSon2Title" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Klong Son Bay</h3>
+                  <p data-i18n="bSon2Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Sweeping turquoise curve and easy coastal drive.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('klong_son')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 5: Had Yao -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดยาว.png" alt="Had Yao emerald cove and mountains" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bYaoTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Had Yao Cove</h3>
+                  <p data-i18n="bYaoDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Clear shallow reef and lush mountain backdrop.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('had_yao')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 6: Had Yao Wide -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดยาวสอง.png" alt="Had Yao scenic bay panorama" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bYao2Title" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Had Yao Horizon</h3>
+                  <p data-i18n="bYao2Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Fresh sea air and quiet scenic coastal stretch.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('had_yao')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 7: Kai Bae -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดไก่แบ้.png" alt="Kai Bae beach and islets view" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bKaeTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Kai Bae Beach</h3>
+                  <p data-i18n="bKaeDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Sunny bay views looking out toward small offshore islands.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('kai_bae')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 8: Koh Lao Ya Two -->
+            <div data-gallery-group="bright" class="theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="เกาะเหลายาสอง.png" alt="Koh Lao Ya aerial island view" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bLaoYa2Title" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Koh Lao Ya View</h3>
+                  <p data-i18n="bLaoYa2Desc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Crisp turquoise waters and tropical island escape.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('koh_ngam')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 9 (Sunset Tab): Klong Prao Sunset -->
+            <div data-gallery-group="sunset" class="hidden theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดคลองพร้าว.png" alt="Klong Prao beach sunset sky" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bPraoSunsetTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Klong Prao Sunset</h3>
+                  <p data-i18n="bPraoSunsetDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Warm golden-orange twilight along a long sandy bay.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('klong_prao')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 10 (Sunset Tab): Kai Bae Sunset Paddle -->
+            <div data-gallery-group="sunset" class="hidden theme-card relative bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-44 bg-slate-100 overflow-hidden">
+                <img src="หาดไก่แบ้สอง.png" alt="Kai Bae golden sunset paddleboard view" class="vivid-img w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 data-i18n="bKaeSunsetTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Kai Bae Golden Hour</h3>
+                  <p data-i18n="bKaeSunsetDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Soft pink and gold reflections over calm evening water.</p>
+                </div>
+                <button type="button" onclick="selectSpotAndOpenModal('kai_bae')" data-i18n="btnSelectSpot" class="text-left text-[11px] font-extrabold text-lagoon-600 hover:text-coral-500 transition">
+                  Select Drop-off →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ==================== NEW FULL-WIDTH PARALLAX SECTION ("เกาะเหลายา.png") ==================== -->
+    <!-- ==================== FULL-WIDTH PARALLAX SECTION ("เกาะเหลายา.png") ==================== -->
     <section id="parallax-island" class="full-parallax-island py-20 sm:py-28 text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        <div class="max-w-2xl mx-auto bg-lagoon-950/55 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-9 shadow-float space-y-4">
+        <div class="relative max-w-2xl mx-auto bg-lagoon-950/55 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-9 shadow-float space-y-4">
+          <span class="foam-bubble w-4 h-4 -top-2 right-8" style="animation-delay: 0.3s;"></span>
+          <span class="foam-bubble w-2.5 h-2.5 top-6 left-6" style="animation-delay: 1.7s;"></span>
+
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-extrabold text-amber-200">
             <span class="breeze-bubble w-2.5 h-2.5"></span>
             <span data-i18n="parallaxBadge">Koh Lao Ya &amp; Koh Chang Coastline</span>
@@ -751,224 +939,433 @@
           </h2>
 
           <p data-i18n="parallaxDesc" class="text-xs sm:text-sm text-white/95 leading-relaxed font-medium">
-            Whether you are arriving for a relaxed beach escape near Koh Chang or connecting to island boat trips, our drivers keep your journey effortless from pick-up to drop-off.
+            Gas and expressway tolls are already included—so you can relax from the airport, pier, city, or resort without fare surprises.
           </p>
 
-          <div class="pt-2">
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
             <button type="button" onclick="openBookingModal()" data-i18n="parallaxCta"
-                    class="px-6 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-extrabold shadow-lg transition">
-              Plan Your Island Transfer →
+                    class="px-5 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-extrabold shadow-lg transition">
+              Book Private Car →
+            </button>
+            <button type="button" onclick="toggleParallaxBay()" data-i18n="btnSwitchBay"
+                    class="px-4 py-3 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white text-xs sm:text-sm font-bold transition">
+              Switch Bay View
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== NEW SECTION: HOW WE WORK & WHY GUESTS RETURN ==================== -->
+    <!-- ==================== HOW WE WORK, FLEET & OFFICIAL PAGE ==================== -->
     <section id="why-us" class="white-lower-canvas py-14 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <div class="text-center max-w-2xl mx-auto">
-          <span data-i18n="whyPill" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-lagoon-900 text-xs font-extrabold mb-2">
-            How We Work &amp; Why Guests Return
-          </span>
-          <h2 data-i18n="whyHeading" class="fresh-section-heading text-2xl sm:text-4xl font-extrabold leading-[1.35]">
-            Care From the Exit Gate to Every Kilometer
-          </h2>
-          <p data-i18n="whySub" class="theme-muted-on-dark mt-2 text-xs sm:text-sm text-slate-600 font-medium">
-            Clear signage at meeting points, neat luggage handling, and comfortable vehicles travelers trust again and again.
-          </p>
-        </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
 
-        <!-- Dedicated Cards for Each Service Photo (Uncrowded) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
-            <div class="h-52 bg-slate-100 overflow-hidden">
-              <img src="932200518_122119273407327180_2501102777949931946_n.jpg"
-                   alt="Driver holding passenger name sign at airport exit gate"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
-              <div>
-                <h3 data-i18n="work1Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">1. Clear Name Sign Meet &amp; Greet</h3>
-                <p data-i18n="work1Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
-                  We coordinate arrival details ahead of time and hold a clear name sign at the exit meeting point so guests spot us right away.
-                </p>
+        <!-- Standard Process & Why Guests Return -->
+        <div class="space-y-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <span data-i18n="whyPill" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-lagoon-900 text-xs font-extrabold mb-2">
+              Standard Process &amp; Care
+            </span>
+            <h2 data-i18n="whyHeading" class="fresh-section-heading text-2xl sm:text-4xl font-extrabold leading-[1.35]">
+              How We Work After Your Trip Is Confirmed
+            </h2>
+            <p data-i18n="whySub" class="theme-muted-on-dark mt-2 text-xs sm:text-sm text-slate-600 font-medium">
+              Clear updates before pick-up, name sign meet-and-greet, and helpful luggage care every trip.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-52 bg-slate-100 overflow-hidden">
+                <img src="932200518_122119273407327180_2501102777949931946_n.jpg"
+                     alt="Driver holding passenger name sign at airport exit gate"
+                     class="w-full h-full object-cover" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-lagoon-50 text-lagoon-700 text-[10px] font-extrabold mb-1">1–2 Days Before</span>
+                  <h3 data-i18n="work1Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">1. Re-Confirm Deal &amp; Name Sign</h3>
+                  <p data-i18n="work1Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
+                    We double-check your booking 1–2 days before travel and prepare your name sign plate at the exit gate when needed.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
-            <div class="h-52 bg-slate-100 overflow-hidden">
-              <img src="906713484_122117479869327180_1452972519505537703_n.jpg"
-                   alt="Driver helping load suitcases into SUV trunk"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
-              <div>
-                <h3 data-i18n="work2Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">2. Helpful Luggage &amp; Trunk Care</h3>
-                <p data-i18n="work2Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
-                  From large suitcases to carry-on bags, our driver assists with loading and arranges space neatly so everyone travels comfortably.
-                </p>
+            <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-52 bg-slate-100 overflow-hidden">
+                <img src="906713484_122117479869327180_1452972519505537703_n.jpg"
+                     alt="Driver helping load suitcases into vehicle trunk"
+                     class="w-full h-full object-cover" />
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-lagoon-900 text-[10px] font-extrabold mb-1">1 Day Before</span>
+                  <h3 data-i18n="work2Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">2. Driver &amp; Car Update + Bag Care</h3>
+                  <p data-i18n="work2Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
+                    Receive your driver's name, car model, and license plate 1 day prior—plus hands-on help loading luggage neatly.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
-            <div class="h-52 bg-slate-100 overflow-hidden">
-              <img src="932969670_122119060623327180_5205154513851830772_n.jpg"
-                   alt="Large luggage packed neatly inside transfer vehicle"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
-              <div>
-                <h3 data-i18n="work3Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">3. Why Guests Come Back</h3>
-                <p data-i18n="work3Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
-                  Upfront fixed fares, punctual drivers, and reliable cars between airports, cities, piers, and Koh Chang keep guests booking with us again.
-                </p>
+            <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float flex flex-col">
+              <div class="h-52 bg-slate-100 overflow-hidden">
+                <img src="932969670_122119060623327180_5205154513851830772_n.jpg"
+                     alt="Large luggage packed neatly inside transfer vehicle"
+                     class="w-full h-full object-cover" />
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fleet & Cabin Showcase Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
-            <div class="h-44 bg-slate-100 overflow-hidden">
-              <img src="902143124_122117243847327180_1494424357766162512_n.jpg"
-                   alt="Black SUV private transfer vehicle"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-4">
-              <h4 data-i18n="fleetSuvTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">SUV Transfer</h4>
-              <p data-i18n="fleetSuvDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Great ground clearance and room for families &amp; luggage.</p>
-            </div>
-          </div>
-
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
-            <div class="h-44 bg-slate-100 overflow-hidden">
-              <img src="903843881_122117243757327180_2221102627050389996_n.jpg"
-                   alt="Silver sedan private transfer vehicle"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-4">
-              <h4 data-i18n="fleetSedanTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Sedan Transfer</h4>
-              <p data-i18n="fleetSedanDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Smooth, quiet ride for solo travelers, couples, or light bags.</p>
-            </div>
-          </div>
-
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
-            <div class="h-44 bg-slate-100 overflow-hidden">
-              <img src="ที่นั่งรถตู้.jpg"
-                   alt="VIP van reclining leather passenger seats"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-4">
-              <h4 data-i18n="fleetSeatTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">VIP Reclining Seats</h4>
-              <p data-i18n="fleetSeatDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Plush leather seating for relaxed long-distance trips.</p>
-            </div>
-          </div>
-
-          <div class="theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float">
-            <div class="h-44 bg-slate-100 overflow-hidden">
-              <img src="ภายในรถตู้.jpg"
-                   alt="VIP van interior and rear luggage space"
-                   class="w-full h-full object-cover" />
-            </div>
-            <div class="p-4">
-              <h4 data-i18n="fleetCabinTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Spacious VIP Van</h4>
-              <p data-i18n="fleetCabinDesc" class="theme-muted text-[11px] text-slate-600 mt-1">Built for groups and multi-bag island holidays.</p>
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-lagoon-50 text-lagoon-700 text-[10px] font-extrabold mb-1">30 Mins Before</span>
+                  <h3 data-i18n="work3Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">3. 30-Min Arrival Photo Update</h3>
+                  <p data-i18n="work3Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
+                    We send a live photo once our driver arrives at your hotel or pick-up point 30 minutes early—so you travel stress-free.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- POPULAR ROUTES & RATES TABLE -->
-        <div id="routes" class="pt-4">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <!-- Complete Fleet Showcase (Every Vehicle Photo) -->
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 data-i18n="routesTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
-                Koh Chang Routes &amp; Rates
-              </h2>
-              <p data-i18n="routesSub" class="theme-muted-on-dark text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
-                Fixed price per private car with local driver and fuel.
+              <h3 data-i18n="fleetSectionTitle" class="fresh-section-heading text-xl sm:text-3xl font-extrabold leading-[1.35]">
+                Our Private Fleet &amp; VIP Cabins
+              </h3>
+              <p data-i18n="fleetSectionSub" class="theme-muted-on-dark text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+                Tap any vehicle card to calculate your exact route fare in the booking pop-up.
               </p>
             </div>
-            <button type="button" onclick="openBookingModal()" class="text-xs sm:text-sm font-bold text-lagoon-400 underline underline-offset-4 hover:text-coral-500 inline-flex items-center gap-1">
+            <span data-i18n="camryMpvNote" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-lagoon-900 text-[11px] font-extrabold">
+              MPV &amp; Comfort Sedan (Camry) are the same price!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- 1. Standard Sedan (Altis) -->
+            <div onclick="openBookingWithVehicle('sedan')" class="cursor-pointer theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float hover:border-lagoon-400 transition">
+              <div class="h-48 bg-slate-100 overflow-hidden">
+                <img src="Sedan.jpg" alt="Standard Sedan Altis private car" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h4 data-i18n="fSedanTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Standard Sedan (Altis)</h4>
+                  <p data-i18n="fSedanDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">1–3 pax • Great value private transfer</p>
+                </div>
+                <span class="text-xs font-extrabold text-lagoon-600 shrink-0">Select →</span>
+              </div>
+            </div>
+
+            <!-- 2. Comfort Sedan (Camry) -->
+            <div onclick="openBookingWithVehicle('comfort_sedan')" class="cursor-pointer theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float hover:border-lagoon-400 transition">
+              <div class="h-48 bg-slate-100 overflow-hidden">
+                <img src="Comfort sedan.jpg" alt="Comfort Sedan Camry private car" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h4 data-i18n="fCamryTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Comfort Sedan (Camry)</h4>
+                  <p data-i18n="fCamryDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Extra legroom • Same rate as MPV</p>
+                </div>
+                <span class="text-xs font-extrabold text-lagoon-600 shrink-0">Select →</span>
+              </div>
+            </div>
+
+            <!-- 3. MPV -->
+            <div onclick="openBookingWithVehicle('mpv')" class="cursor-pointer theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float hover:border-lagoon-400 transition">
+              <div class="h-48 bg-slate-100 overflow-hidden">
+                <img src="MPV.jpg" alt="MPV family private transfer car" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h4 data-i18n="fMpvTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">MPV (Innova / Veloz)</h4>
+                  <p data-i18n="fMpvDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Up to 4 pax • Flexible luggage space</p>
+                </div>
+                <span class="text-xs font-extrabold text-lagoon-600 shrink-0">Select →</span>
+              </div>
+            </div>
+
+            <!-- 4. SUV -->
+            <div onclick="openBookingWithVehicle('suv')" class="cursor-pointer theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float hover:border-lagoon-400 transition">
+              <div class="h-48 bg-slate-100 overflow-hidden">
+                <img src="SUV.jpg" alt="SUV Fortuner private transfer" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h4 data-i18n="fSuvTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">SUV (Fortuner)</h4>
+                  <p data-i18n="fSuvDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">1–4 pax • 4 large suitcases comfortably</p>
+                </div>
+                <span class="text-xs font-extrabold text-lagoon-600 shrink-0">Select →</span>
+              </div>
+            </div>
+
+            <!-- 5. Mini Van VIP 8-9 Seat -->
+            <div onclick="openBookingWithVehicle('van_vip')" class="cursor-pointer theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float hover:border-lagoon-400 transition">
+              <div class="h-48 bg-slate-100 overflow-hidden">
+                <img src="Van(mini van) vip 8 seat.jpg" alt="Mini Van VIP 8-9 captain seats" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h4 data-i18n="fVanVipTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">VIP Mini Van (8–9 Seat)</h4>
+                  <p data-i18n="fVanVipDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Captain seats / Commuter Gen6 VIP</p>
+                </div>
+                <span class="text-xs font-extrabold text-lagoon-600 shrink-0">Select →</span>
+              </div>
+            </div>
+
+            <!-- 6. VIP Van Cabin & Interior -->
+            <div onclick="openBookingWithVehicle('van_normal')" class="cursor-pointer theme-card bg-white rounded-3xl overflow-hidden border border-lagoon-100 shadow-float hover:border-lagoon-400 transition">
+              <div class="h-48 bg-slate-100 overflow-hidden grid grid-cols-2 gap-0.5">
+                <img src="ที่นั่งรถตู้.jpg" alt="VIP van reclining seats" class="w-full h-full object-cover" />
+                <img src="ภายในรถตู้.jpg" alt="VIP van rear cabin and luggage area" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 flex items-center justify-between gap-2">
+                <div>
+                  <h4 data-i18n="fVanCabinTitle" class="theme-heading-dark text-sm font-extrabold text-lagoon-900">Mini Van (8–10 Normal Seat)</h4>
+                  <p data-i18n="fVanCabinDesc" class="theme-muted text-[11px] text-slate-600 mt-0.5">Spacious group cabin &amp; rear luggage bay</p>
+                </div>
+                <span class="text-xs font-extrabold text-lagoon-600 shrink-0">Select →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== COMPREHENSIVE FARES & OFFICIAL FARE POSTERS ==================== -->
+        <div id="routes" class="space-y-6 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 data-i18n="routesTitle" class="fresh-section-heading text-2xl sm:text-3xl font-extrabold leading-[1.35]">
+                Mr.Jang Taxi Official Fare Rates
+              </h2>
+              <p data-i18n="routesSub" class="theme-muted-on-dark text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+                Gas &amp; expressway toll fees are already included. Better value than 13GO!
+              </p>
+            </div>
+            <button type="button" onclick="openBookingModal()" class="text-xs sm:text-sm font-bold text-lagoon-500 underline underline-offset-4 hover:text-coral-500 inline-flex items-center gap-1">
               <span data-i18n="customCalc">Open price calculator</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <div class="theme-card bg-white rounded-3xl border border-lagoon-100 shadow-float overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[540px]">
+          <!-- Interactive Fare Category Switcher -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="rate-tab-cars" onclick="setRateTab('cars')"
+                    class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition">
+              <span data-i18n="rateTabCars">Koh Chang Cars (Sedan / MPV / SUV)</span>
+            </button>
+            <button type="button" id="rate-tab-vans" onclick="setRateTab('vans')"
+                    class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-900 border border-lagoon-200 hover:bg-lagoon-100 transition">
+              <span data-i18n="rateTabVans">Koh Chang Mini Vans (8–10 Seat)</span>
+            </button>
+            <button type="button" id="rate-tab-airport" onclick="setRateTab('airport')"
+                    class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-900 border border-lagoon-200 hover:bg-lagoon-100 transition">
+              <span data-i18n="rateTabAirport">Pattaya &amp; Hua Hin ⇄ BKK Airport</span>
+            </button>
+          </div>
+
+          <!-- Table 1: Koh Chang Cars -->
+          <div id="table-panel-cars" class="theme-card bg-white rounded-3xl border border-lagoon-100 shadow-float overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[560px]">
               <thead>
                 <tr class="theme-table-head bg-lagoon-50 border-b border-lagoon-100 text-xs font-extrabold text-lagoon-900">
                   <th data-i18n="thRoute" class="py-3.5 px-4">Route</th>
-                  <th data-i18n="thSedan" class="py-3.5 px-3 text-center">Sedan (1–3)</th>
-                  <th data-i18n="thSuv" class="py-3.5 px-3 text-center">SUV (1–4)</th>
-                  <th data-i18n="thVan" class="py-3.5 px-3 text-center">VIP Van (5–10)</th>
+                  <th class="py-3.5 px-3 text-center">Sedan</th>
+                  <th class="py-3.5 px-3 text-center">MPV / Camry</th>
+                  <th class="py-3.5 px-3 text-center">SUV</th>
                   <th data-i18n="thAction" class="py-3.5 px-4 text-right">Book</th>
                 </tr>
               </thead>
               <tbody class="theme-table-body divide-y divide-slate-100 text-xs sm:text-sm font-medium">
                 <tr class="hover:bg-lagoon-50/50 transition">
-                  <td data-i18n="r1" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Trat Airport (TDX) ⇄ Koh Chang</td>
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Koh Chang ⇄ Trat Airport</td>
                   <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,400</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,700</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,200</td>
-                  <td class="py-3 px-4 text-right">
-                    <button type="button" onclick="openBookingWithRoute('trat_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
-                      Book
-                    </button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-lagoon-50/50 transition">
-                  <td data-i18n="r2" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Ao Thammachat Pier ⇄ Koh Chang</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿900</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,200</td>
                   <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,600</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,800</td>
                   <td class="py-3 px-4 text-right">
-                    <button type="button" onclick="openBookingWithRoute('ao_thammachat', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
-                      Book
-                    </button>
+                    <button type="button" onclick="openBookingWithRoute('koh_chang_trat', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
                   </td>
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
-                  <td data-i18n="r3" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Bangkok / BKK Airport ⇄ Koh Chang</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,500</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,200</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿6,200</td>
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Koh Chang ⇄ Pattaya</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,700</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,000</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,300</td>
                   <td class="py-3 px-4 text-right">
-                    <button type="button" onclick="openBookingWithRoute('bkk_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
-                      Book
-                    </button>
+                    <button type="button" onclick="openBookingWithRoute('koh_chang_pattaya', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
                   </td>
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
-                  <td data-i18n="r4" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Pattaya / U-Tapao ⇄ Koh Chang</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,800</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,400</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,200</td>
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Koh Chang ⇄ BKK Airport</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,400</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,700</td>
                   <td class="py-3 px-4 text-right">
-                    <button type="button" onclick="openBookingWithRoute('pattaya', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
-                      Book
-                    </button>
+                    <button type="button" onclick="openBookingWithRoute('koh_chang_bkk_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
                   </td>
                 </tr>
                 <tr class="hover:bg-lagoon-50/50 transition">
-                  <td data-i18n="r5" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Private Island Charter (6 Hrs)</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,300</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,600</td>
-                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,100</td>
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Koh Chang ⇄ BKK City</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,400</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,600</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,900</td>
                   <td class="py-3 px-4 text-right">
-                    <button type="button" onclick="openBookingWithRoute('ao_thammachat', 'island_charter')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">
-                      Book
-                    </button>
+                    <button type="button" onclick="openBookingWithRoute('koh_chang_bkk_city', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
+
+          <!-- Table 2: Koh Chang Mini Vans -->
+          <div id="table-panel-vans" class="hidden theme-card bg-white rounded-3xl border border-lagoon-100 shadow-float overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[580px]">
+              <thead>
+                <tr class="theme-table-head bg-lagoon-50 border-b border-lagoon-100 text-xs font-extrabold text-lagoon-900">
+                  <th class="py-3.5 px-4">Mini Van Type (to/from Koh Chang)</th>
+                  <th class="py-3.5 px-3 text-center">Pattaya</th>
+                  <th class="py-3.5 px-3 text-center">BKK Airport</th>
+                  <th class="py-3.5 px-3 text-center">BKK City</th>
+                  <th data-i18n="thAction" class="py-3.5 px-4 text-right">Book</th>
+                </tr>
+              </thead>
+              <tbody class="theme-table-body divide-y divide-slate-100 text-xs sm:text-sm font-medium">
+                <tr class="hover:bg-lagoon-50/50 transition">
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">8–10 Normal Seat</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,800</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,300</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,600</td>
+                  <td class="py-3 px-4 text-right">
+                    <button type="button" onclick="openBookingWithVehicle('van_normal')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-lagoon-50/50 transition">
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">8–9 Captain Seat (Modify)</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,300</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,800</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,100</td>
+                  <td class="py-3 px-4 text-right">
+                    <button type="button" onclick="openBookingWithVehicle('van_captain')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-lagoon-50/50 transition">
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Toyota Commuter Gen6 (VIP Seat)</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,800</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,300</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,600</td>
+                  <td class="py-3 px-4 text-right">
+                    <button type="button" onclick="openBookingWithVehicle('van_vip')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table 3: Pattaya & Hua Hin to BKK Airport -->
+          <div id="table-panel-airport" class="hidden theme-card bg-white rounded-3xl border border-lagoon-100 shadow-float overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="theme-table-head bg-lagoon-50 border-b border-lagoon-100 text-xs font-extrabold text-lagoon-900">
+                  <th data-i18n="thRoute" class="py-3.5 px-4">Route</th>
+                  <th class="py-3.5 px-3 text-center">Altis</th>
+                  <th class="py-3.5 px-3 text-center">Camry</th>
+                  <th class="py-3.5 px-3 text-center">SUV</th>
+                  <th data-i18n="thAction" class="py-3.5 px-4 text-right">Book</th>
+                </tr>
+              </thead>
+              <tbody class="theme-table-body divide-y divide-slate-100 text-xs sm:text-sm font-medium">
+                <tr class="hover:bg-lagoon-50/50 transition">
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Pattaya ⇄ BKK Airport</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,100</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,200</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,300</td>
+                  <td class="py-3 px-4 text-right">
+                    <button type="button" onclick="openBookingWithRoute('pattaya_bkk_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-lagoon-50/50 transition">
+                  <td class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Hua Hin ⇄ BKK Airport</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿1,800</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,000</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿2,200</td>
+                  <td class="py-3 px-4 text-right">
+                    <button type="button" onclick="openBookingWithRoute('huahin_bkk_airport', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Seasonal & Inclusive Terms Callout -->
+          <div class="theme-subcard bg-amber-50/90 border border-amber-200 rounded-2xl p-4 text-xs text-lagoon-900 space-y-1">
+            <div class="font-extrabold">📌 Important Fare Notes:</div>
+            <p class="font-semibold">• +100 THB / person applies on top of listed Koh Chang rates during High Season (1 Oct 2026 – 31 May 2027) and mini van rates above.</p>
+            <p class="font-semibold">• MPV and Comfort Sedan (Camry) are the exact same price • Gas and toll fees are already included.</p>
+            <p class="text-slate-600">• Monsoon weather can be unpredictable—for airport transfers, please allow extra travel time.</p>
+          </div>
+
+          <!-- Official Multi-Language Fare Posters Side-by-Side -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+            <div class="theme-card bg-white rounded-3xl p-3 border border-lagoon-100 shadow-float">
+              <img src="881056311_122116321689327180_7661518076827909399_n.jpg"
+                   alt="Koh Chang Taxi fare rate poster English"
+                   class="w-full rounded-2xl object-contain" />
+            </div>
+            <div class="theme-card bg-white rounded-3xl p-3 border border-lagoon-100 shadow-float">
+              <img src="913113526_122117644551327180_8316783237743561139_n.jpg"
+                   alt="Koh Chang Taxi Tarif German and French poster"
+                   class="w-full rounded-2xl object-contain" />
+            </div>
+          </div>
         </div>
+
+        <!-- ==================== OFFICIAL FACEBOOK PAGE & DIRECT CONTACT CARD ==================== -->
+        <div id="official-page" class="theme-story-box bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/70 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden border-2 border-white shadow-lagoon bg-white">
+                <img src="ภาพถ่ายหน้าจอ 2569-12-14 เวลา 15.47.30.png"
+                     alt="Taxi koh chang Mr.jang taxi official Facebook page"
+                     class="w-full h-auto object-cover" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lagoon-100 text-lagoon-800 text-xs font-extrabold">
+                <span class="breeze-bubble w-2 h-2"></span>
+                <span>Official Verified Page</span>
+              </div>
+
+              <h3 class="fresh-section-heading text-2xl font-extrabold leading-[1.3]">
+                Taxi koh chang (Mr.jang taxi)
+              </h3>
+
+              <p class="theme-muted text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                "All of the things you needs in Koh Chang is here!! Many years of experience providing reliable private taxi transfers."
+              </p>
+
+              <div class="grid grid-cols-1 gap-2">
+                <a href="https://www.facebook.com/profile.php?id=61589815400906" target="_blank" rel="noopener"
+                   class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs sm:text-sm font-extrabold shadow-xs transition">
+                  <i data-lucide="facebook" class="w-4 h-4"></i>
+                  <span>Visit Facebook Page</span>
+                </a>
+                <a href="https://line.me/ti/p/_XlxJ66isx" target="_blank" rel="noopener"
+                   class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-extrabold shadow-xs transition">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                  <span>Chat on LINE</span>
+                </a>
+                <a href="https://wa.me/66840784405" target="_blank" rel="noopener"
+                   class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-extrabold shadow-xs transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>WhatsApp: +66 84 078 4405</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
@@ -978,14 +1375,14 @@
   <footer class="day-footer-bar night-yellow-bar relative z-10 mt-10 pb-20 sm:pb-16 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="font-bold inline-flex items-center gap-2 text-lagoon-900" data-i18n="footerTag">
-        <span>Koh Chang Private Car Driver • Trat, Thailand</span>
+        <span>Taxi koh chang (Mr.jang taxi) • Koh Chang, Trat, Thailand</span>
         <span class="breeze-bubble w-2.5 h-2.5"></span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 font-bold text-lagoon-900">
-        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">LINE</a>
-        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">WhatsApp</a>
-        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">Facebook</a>
-        <a href="tel:+66890000000" class="text-coral-600 hover:underline transition">+66 89 000 0000</a>
+        <a href="https://line.me/ti/p/_XlxJ66isx" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">LINE</a>
+        <a id="footer-wa-link" href="https://wa.me/66840784405" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">WhatsApp</a>
+        <a href="https://www.facebook.com/profile.php?id=61589815400906" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">Facebook</a>
+        <a href="tel:+66840784405" class="text-coral-600 hover:underline transition">+66 84 078 4405</a>
       </div>
     </div>
   </footer>
@@ -993,17 +1390,17 @@
   <!-- ==================== FULL-WIDTH STICKY BOTTOM CONTACT BAR ==================== -->
   <div class="fixed bottom-0 inset-x-0 z-40 sea-bottom-bar shadow-float">
     <div class="max-w-6xl mx-auto p-1.5 sm:p-2 grid grid-cols-3 gap-1.5 sm:gap-2.5">
-      <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" onclick="copySummaryToClipboard()"
+      <a href="https://line.me/ti/p/_XlxJ66isx" target="_blank" rel="noopener" onclick="copySummaryToClipboard()"
          class="sea-btn-line rounded-2xl flex items-center justify-center gap-2 py-3 px-2 text-xs sm:text-sm font-extrabold shadow-xs transition active:scale-[0.99]">
         <i data-lucide="message-square" class="w-4 h-4 shrink-0"></i>
         <span>LINE</span>
       </a>
-      <a id="float-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener"
+      <a id="float-wa-link" href="https://wa.me/66840784405" target="_blank" rel="noopener"
          class="sea-btn-wa rounded-2xl flex items-center justify-center gap-2 py-3 px-2 text-xs sm:text-sm font-extrabold shadow-xs transition active:scale-[0.99]">
         <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
         <span>WhatsApp</span>
       </a>
-      <a href="tel:+66890000000"
+      <a href="tel:+66840784405"
          class="sea-btn-call rounded-2xl flex items-center justify-center gap-2 py-3 px-2 text-xs sm:text-sm font-extrabold shadow-xs transition active:scale-[0.99]">
         <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
         <span data-i18n="callShort">Call</span>
@@ -1017,10 +1414,10 @@
       <div class="sticky top-0 z-20 bg-amber-100/95 backdrop-blur-xs px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
         <div>
           <h3 id="modal-title" data-i18n="modalTitle" class="text-base sm:text-lg font-extrabold text-lagoon-900">
-            Koh Chang Private Car Driver
+            Mr.Jang taxi • Price Calculator &amp; Booking
           </h3>
           <p data-i18n="modalSub" class="text-[11px] text-lagoon-900/80 font-semibold">
-            Fill details, search or paste Google Maps link, copy summary or open voucher
+            Select route, guests, bags, car model &amp; paste Google Maps link
           </p>
         </div>
         <button type="button" onclick="closeBookingModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-white hover:bg-slate-50 flex items-center justify-center text-lagoon-900 transition shadow-2xs">
@@ -1029,34 +1426,42 @@
       </div>
 
       <div class="p-4 sm:p-5 space-y-4">
-        <!-- 1. Route Dropdowns -->
+        <!-- 1. Route & Destination Dropdowns -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label for="modal-pickup" data-i18n="labelFrom" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. From (Pick-up)</label>
+            <label for="modal-pickup" data-i18n="labelFrom" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. Route / From</label>
             <select id="modal-pickup" onchange="syncFromModal('pickup')" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-lagoon-900 bg-lagoon-50/60 focus:outline-none focus:border-lagoon-500">
-              <option value="trat_airport">Trat Airport (TDX)</option>
-              <option value="ao_thammachat">Ao Thammachat Pier</option>
-              <option value="bkk_airport">Bangkok / BKK Airport</option>
-              <option value="pattaya">Pattaya / U-Tapao Airport</option>
-              <option value="chanthaburi">Chanthaburi City</option>
+              <option value="koh_chang_trat">Koh Chang ⇄ Trat Airport</option>
+              <option value="koh_chang_pattaya">Koh Chang ⇄ Pattaya</option>
+              <option value="koh_chang_bkk_airport">Koh Chang ⇄ BKK Airport</option>
+              <option value="koh_chang_bkk_city">Koh Chang ⇄ BKK City</option>
+              <option value="pattaya_bkk_airport">Pattaya ⇄ BKK Airport</option>
+              <option value="huahin_bkk_airport">Hua Hin ⇄ BKK Airport</option>
             </select>
           </div>
           <div>
-            <label for="modal-dropoff" data-i18n="labelTo" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. To (Koh Chang)</label>
+            <label for="modal-dropoff" data-i18n="labelTo" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. Koh Chang Beach / Zone</label>
             <select id="modal-dropoff" onchange="syncFromModal('dropoff')" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-lagoon-900 bg-lagoon-50/60 focus:outline-none focus:border-lagoon-500">
-              <option value="white_sand">White Sand Beach</option>
-              <option value="klong_prao">Klong Prao Beach</option>
-              <option value="kai_bae">Kai Bae Beach</option>
-              <option value="lonely_beach">Lonely Beach / Bailan</option>
-              <option value="bang_bao">Bang Bao Village</option>
-              <option value="island_charter">Island Charter (6 Hrs)</option>
+              <option value="white_sand">White Sand Beach (หาดทรายขาว)</option>
+              <option value="klong_prao">Klong Prao Beach (หาดคลองพร้าว)</option>
+              <option value="klong_son">Klong Son Bay (หาดคลองสน)</option>
+              <option value="kai_bae">Kai Bae Beach (หาดไก่แบ้)</option>
+              <option value="had_yao">Had Yao Bay (หาดยาว)</option>
+              <option value="koh_ngam">Koh Ngam / Nearby Isles (เกาะง่าม)</option>
             </select>
           </div>
         </div>
 
-        <!-- 2. Passengers + Visual Bag Icons -->
+        <!-- 2. Passengers + Visual Bag Icons + High Season Toggle -->
         <div>
-          <span data-i18n="stepGuestsBags" class="block text-[11px] font-extrabold text-slate-600 mb-1.5">3. Tap Guests &amp; Bags</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span data-i18n="stepGuestsBags" class="text-[11px] font-extrabold text-slate-600">3. Tap Guests &amp; Bags</span>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-coral-600 cursor-pointer bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+              <input type="checkbox" id="high-season-toggle" checked onchange="calculateBooking()" class="rounded text-coral-500 focus:ring-0" />
+              <span data-i18n="lblHighSeason">+100 THB/pax (High Season / Van Note)</span>
+            </label>
+          </div>
+
           <div class="grid grid-cols-3 gap-2">
             <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200/80 text-center">
               <div class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold text-lagoon-900 mb-1">
@@ -1101,50 +1506,95 @@
           </div>
         </div>
 
-        <!-- 3. Visual Vehicle Cards with Your Real Fleet Photos -->
+        <!-- 3. All 7 Vehicle & Seat Configurations with Real Photos -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span data-i18n="labelVehicle" class="text-[11px] font-extrabold text-slate-600">4. Tap Car Photo to Choose</span>
+            <span data-i18n="labelVehicle" class="text-[11px] font-extrabold text-slate-600">4. Tap Car Photo to Choose Model</span>
             <span id="fit-suggestion" class="text-[11px] font-extrabold text-lagoon-600 bg-lagoon-50 px-2 py-0.5 rounded-full">Suggested: Sedan</span>
           </div>
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <!-- Sedan (Altis) -->
             <button type="button" id="opt-sedan" onclick="pickVehicle('sedan')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
-              <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                <img src="903843881_122117243757327180_2221102627050389996_n.jpg"
-                     alt="Sedan private car"
-                     class="w-full h-full object-cover" />
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="Sedan.jpg" alt="Sedan Altis" class="w-full h-full object-cover" />
               </div>
-              <div class="flex items-center justify-between">
-                <span data-i18n="vehSedan" class="text-xs font-extrabold text-lagoon-900">Sedan</span>
-                <span id="price-sedan" class="text-[11px] font-extrabold text-lagoon-600">฿1,400</span>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">Sedan</span>
+                <span id="price-sedan" class="text-[10px] font-extrabold text-lagoon-600">฿1,400</span>
               </div>
-              <div data-i18n="vehSedanCap" class="text-[10px] text-slate-500 mt-0.5">3 pax • 2 large</div>
+              <div class="text-[9px] text-slate-500">Altis • 1–3 pax</div>
             </button>
 
+            <!-- Comfort Sedan (Camry) -->
+            <button type="button" id="opt-comfort_sedan" onclick="pickVehicle('comfort_sedan')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="Comfort sedan.jpg" alt="Comfort Sedan Camry" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">Camry</span>
+                <span id="price-comfort_sedan" class="text-[10px] font-extrabold text-lagoon-600">฿1,600</span>
+              </div>
+              <div class="text-[9px] text-slate-500">Comfort • Same as MPV</div>
+            </button>
+
+            <!-- MPV -->
+            <button type="button" id="opt-mpv" onclick="pickVehicle('mpv')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="MPV.jpg" alt="MPV" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">MPV</span>
+                <span id="price-mpv" class="text-[10px] font-extrabold text-lagoon-600">฿1,600</span>
+              </div>
+              <div class="text-[9px] text-slate-500">1–4 pax • 3 large</div>
+            </button>
+
+            <!-- SUV -->
             <button type="button" id="opt-suv" onclick="pickVehicle('suv')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
-              <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                <img src="902143124_122117243847327180_1494424357766162512_n.jpg"
-                     alt="SUV private car"
-                     class="w-full h-full object-cover" />
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="SUV.jpg" alt="SUV" class="w-full h-full object-cover" />
               </div>
-              <div class="flex items-center justify-between">
-                <span data-i18n="vehSuv" class="text-xs font-extrabold text-lagoon-900">SUV</span>
-                <span id="price-suv" class="text-[11px] font-extrabold text-lagoon-600">฿1,700</span>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">SUV</span>
+                <span id="price-suv" class="text-[10px] font-extrabold text-lagoon-600">฿1,800</span>
               </div>
-              <div data-i18n="vehSuvCap" class="text-[10px] text-slate-500 mt-0.5">4 pax • 4 large</div>
+              <div class="text-[9px] text-slate-500">1–4 pax • 4 large</div>
             </button>
 
-            <button type="button" id="opt-van" onclick="pickVehicle('van')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
-              <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                <img src="932057477_122118403233327180_4784600080129383694_n.jpg"
-                     alt="VIP Van private transfer"
-                     class="w-full h-full object-cover" />
+            <!-- Mini Van 8-10 Normal Seat -->
+            <button type="button" id="opt-van_normal" onclick="pickVehicle('van_normal')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="ภายในรถตู้.jpg" alt="Mini Van Normal Seat" class="w-full h-full object-cover" />
               </div>
-              <div class="flex items-center justify-between">
-                <span data-i18n="vehVan" class="text-xs font-extrabold text-lagoon-900">VIP Van</span>
-                <span id="price-van" class="text-[11px] font-extrabold text-lagoon-600">฿2,200</span>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">Van Normal</span>
+                <span id="price-van_normal" class="text-[10px] font-extrabold text-lagoon-600">฿3,800</span>
               </div>
-              <div data-i18n="vehVanCap" class="text-[10px] text-slate-500 mt-0.5">10 pax • 8 large</div>
+              <div class="text-[9px] text-slate-500">8–10 Normal seat</div>
+            </button>
+
+            <!-- Mini Van 8-9 Captain Seat -->
+            <button type="button" id="opt-van_captain" onclick="pickVehicle('van_captain')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="ที่นั่งรถตู้.jpg" alt="Mini Van Captain Seat" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">Van Captain</span>
+                <span id="price-van_captain" class="text-[10px] font-extrabold text-lagoon-600">฿4,300</span>
+              </div>
+              <div class="text-[9px] text-slate-500">8–9 Captain seat</div>
+            </button>
+
+            <!-- Commuter Gen6 VIP Seat -->
+            <button type="button" id="opt-van_vip" onclick="pickVehicle('van_vip')" class="col-span-2 p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
+              <div class="w-full h-14 rounded-xl overflow-hidden bg-slate-100 mb-1">
+                <img src="Van(mini van) vip 8 seat.jpg" alt="Toyota Commuter Gen6 VIP Seat" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-extrabold text-lagoon-900">Commuter Gen6 VIP</span>
+                <span id="price-van_vip" class="text-[10px] font-extrabold text-lagoon-600">฿4,800</span>
+              </div>
+              <div class="text-[9px] text-slate-500">New year model • VIP 8–9 seat</div>
             </button>
           </div>
           <p id="size-hint" class="hidden mt-1.5 text-[11px] text-amber-700 font-semibold">
@@ -1264,9 +1714,9 @@ My ref. she will holding a sign with your name there</textarea>
           <div class="flex items-center justify-between">
             <div>
               <span data-i18n="totalFareLabel" class="text-xs font-extrabold text-lagoon-900 block">Total Fixed Price</span>
-              <span data-i18n="fareNote" class="text-[11px] text-lagoon-700 font-medium">Private car, driver &amp; fuel included</span>
+              <span data-i18n="fareNote" class="text-[11px] text-lagoon-700 font-medium">Gas, toll fees, private car &amp; driver included</span>
             </div>
-            <div id="modal-total-price" class="text-2xl font-extrabold text-lagoon-900">฿3,400</div>
+            <div id="modal-total-price" class="text-2xl font-extrabold text-lagoon-900">฿3,500</div>
           </div>
 
           <pre id="modal-summary-preview" class="pt-2.5 border-t border-lagoon-200/80 font-sans whitespace-pre-wrap text-[11px] leading-relaxed text-slate-800 font-semibold bg-white/80 p-3 rounded-xl"></pre>
@@ -1292,22 +1742,22 @@ My ref. she will holding a sign with your name there</textarea>
             Book Now Via
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" onclick="copySummaryToClipboard()"
+            <a href="https://line.me/ti/p/_XlxJ66isx" target="_blank" rel="noopener" onclick="copySummaryToClipboard()"
                class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold shadow-xs transition">
               <i data-lucide="message-square" class="w-4 h-4"></i>
               <span>LINE</span>
             </a>
-            <a id="modal-wa-link" href="#" target="_blank" rel="noopener"
+            <a id="modal-wa-link" href="https://wa.me/66840784405" target="_blank" rel="noopener"
                class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-xs transition">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>WhatsApp</span>
             </a>
-            <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" onclick="copySummaryToClipboard()"
+            <a href="https://www.facebook.com/profile.php?id=61589815400906" target="_blank" rel="noopener" onclick="copySummaryToClipboard()"
                class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white text-xs font-bold shadow-xs transition">
               <i data-lucide="facebook" class="w-4 h-4"></i>
               <span>Facebook</span>
             </a>
-            <a href="tel:+66890000000"
+            <a href="tel:+66840784405"
                class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold shadow-xs transition">
               <i data-lucide="phone-call" class="w-4 h-4"></i>
               <span data-i18n="callShort">Call</span>
@@ -1374,7 +1824,7 @@ My ref. she will holding a sign with your name there</textarea>
   </div>
 
 
-
+  ```html
   <!-- ==================== CLIENT SCRIPT ==================== -->
   <script>
     lucide.createIcons();
@@ -1395,9 +1845,12 @@ My ref. she will holding a sign with your name there</textarea>
       largeBag: 1,
       smallBag: 1,
       vehicle: 'suv',
-      manualPick: true,
+      manualPick: false,
       spot: 'white_sand',
       mood: 'breeze',
+      galleryTab: 'bright',
+      rateTab: 'cars',
+      altBay: false,
       selectedPlaceLabel: 'Bkk City (Default Map Link)',
       selectedMapLink: DEFAULT_MAP_LINK
     };
@@ -1424,11 +1877,6 @@ My ref. she will holding a sign with your name there</textarea>
         url: 'https://www.google.com/maps/search/?api=1&query=Trat+Airport+Thailand'
       },
       {
-        name: 'Ao Thammachat Pier',
-        sub: 'Koh Chang Ferry Pier, Trat',
-        url: 'https://www.google.com/maps/search/?api=1&query=Ao+Thammachat+Pier+Trat'
-      },
-      {
         name: 'White Sand Beach, Koh Chang',
         sub: 'West Coast Beach • Koh Chang',
         url: 'https://www.google.com/maps/search/?api=1&query=White+Sand+Beach+Koh+Chang'
@@ -1439,14 +1887,14 @@ My ref. she will holding a sign with your name there</textarea>
         url: 'https://www.google.com/maps/search/?api=1&query=Klong+Prao+Beach+Koh+Chang'
       },
       {
+        name: 'Klong Son Bay, Koh Chang',
+        sub: 'Northern Coast • Koh Chang',
+        url: 'https://www.google.com/maps/search/?api=1&query=Klong+Son+Koh+Chang'
+      },
+      {
         name: 'Kai Bae Beach, Koh Chang',
         sub: 'Beach & Viewpoint • Koh Chang',
         url: 'https://www.google.com/maps/search/?api=1&query=Kai+Bae+Beach+Koh+Chang'
-      },
-      {
-        name: 'Bang Bao Fishing Village, Koh Chang',
-        sub: 'South Pier Village • Koh Chang',
-        url: 'https://www.google.com/maps/search/?api=1&query=Bang+Bao+Village+Koh+Chang'
       },
       {
         name: 'Pattaya Beach / Central Pattaya',
@@ -1454,102 +1902,121 @@ My ref. she will holding a sign with your name there</textarea>
         url: 'https://www.google.com/maps/search/?api=1&query=Central+Pattaya+Chonburi'
       },
       {
-        name: 'U-Tapao Rayong-Pattaya Airport (UTP)',
-        sub: 'Eastern Airport',
-        url: 'https://www.google.com/maps/search/?api=1&query=U-Tapao+International+Airport'
+        name: 'Hua Hin',
+        sub: 'Prachuap Khiri Khan',
+        url: 'https://www.google.com/maps/search/?api=1&query=Hua+Hin+Thailand'
       }
     ];
 
     const translations = {
       en: {
-        brandSubText: 'Private Car',
-        brandDriverWord: 'Driver',
-        navSteps: 'How to Book',
+        brandSubText: 'Taxi koh',
+        brandDriverWord: 'chang',
         navStory: 'Island Story',
-        navWhyUs: 'Our Service',
-        navRoutes: 'Routes & Rates',
+        navBeaches: 'Beaches & Isles',
+        navWhyUs: 'How We Work',
+        navRoutes: 'Rates',
+        navPage: 'Page',
         navBook: 'Book Now',
-        heroPill: 'Fresh Island Breeze • Private Car + Local Driver',
-        heroPillNight: 'Island Night Breeze • Private Car + Local Driver',
+        heroPill: 'Mr.Jang taxi • Private Car + Local Driver',
+        heroPillNight: 'Mr.Jang taxi Night • Private Car + Local Driver',
         heroKohChang: 'Koh Chang',
         heroPrivateDriver: 'Private Car Driver',
-        heroDesc: 'Bright island colors, smooth coastal roads, and clear fixed fares. Choose your route and book in seconds.',
+        heroDesc: 'Reliable, comfortable & clear fixed fares across Koh Chang, Trat Airport, Pattaya, Bangkok & Hua Hin.',
         callShort: 'Call',
-        labelFrom: '1. From (Pick-up)',
-        labelTo: '2. To (Koh Chang)',
+        labelFrom: '1. Route / From',
+        labelTo: '2. Koh Chang Beach / Zone',
         labelDate: 'Date',
         heroCta: 'Check Price',
         beachLabel: 'Beach Spot:',
         spotWhite: 'White Sand',
         spotPrao: 'Klong Prao',
+        spotSon: 'Klong Son',
         spotKae: 'Kai Bae',
-        spotBao: 'Bang Bao',
         portraitBadge: 'Koh Chang Mood',
         portraitLive: 'Fresh Sea Breeze',
         storyPill: 'Inside Koh Chang',
         islandSeaBadge: 'Island & Sea Transfer',
         storyTitle: 'From Quiet Bays to Sunny West Coast Beaches',
-        storyDesc: 'Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Bang Bao. Riding with a local driver lets you take in the island views from the moment you step off the ferry or flight.',
+        storyDesc: 'Koh Chang blends lush rainforest hills, emerald coves, and easy coastal roads winding past White Sand, Klong Prao, Kai Bae, and Klong Son. Riding with a local driver lets you relax from arrival all the way to your resort.',
         perk1Title: 'Coastal Road Views',
-        perk1Desc: 'Smooth scenic drive past bays, coconut groves & beaches.',
-        perk2Title: 'Pier-to-Resort Ease',
-        perk2Desc: 'Direct drop-off at your hotel or resort without extra transfers.',
-        perk3Title: 'Flexible Island Stops',
-        perk3Desc: 'Pause for fresh fruit, viewpoints, or quick beach breaks.',
+        perk1Desc: 'Smooth scenic drive past bays, palms & beaches.',
+        perk2Title: 'Door-to-Resort Ease',
+        perk2Desc: 'Direct drop-off at your hotel or resort around the island.',
+        perk3Title: 'Gas & Toll Included',
+        perk3Desc: 'Transparent fixed fares with fuel and expressway tolls included.',
         moodBreeze: 'Sea Breeze',
-        moodSunset: 'Golden Coast',
+        moodSunset: 'Sunset Coast',
         moodLocal: 'Local Way',
+        beachesPill: 'Koh Chang Beaches & Isles',
+        beachesHeading: 'Bright Bays, White Sands & Island Views',
+        beachesSub: 'Tap any beach spot to select it for your trip or switch between bright daytime bays and golden sunset beaches.',
+        tabBrightSea: 'Bright Sea & Bays',
+        tabSunsetBeach: 'Sunset & Golden',
+        bWhiteTitle: 'White Sand Beach',
+        bWhiteDesc: 'Soft sand, clear water & lively beachfront resorts.',
+        bNgamTitle: 'Koh Ngam Bay',
+        bNgamDesc: 'Emerald bay water framed by palm trees & green hills.',
+        bSonTitle: 'Klong Son Coast',
+        bSonDesc: 'Peaceful northern coastline with calm ocean views.',
+        bSon2Title: 'Klong Son Bay',
+        bSon2Desc: 'Sweeping turquoise curve and easy coastal drive.',
+        bYaoTitle: 'Had Yao Cove',
+        bYaoDesc: 'Clear shallow reef and lush mountain backdrop.',
+        bYao2Title: 'Had Yao Horizon',
+        bYao2Desc: 'Fresh sea air and quiet scenic coastal stretch.',
+        bKaeTitle: 'Kai Bae Beach',
+        bKaeDesc: 'Sunny bay views looking out toward small offshore islands.',
+        bLaoYa2Title: 'Koh Lao Ya View',
+        bLaoYa2Desc: 'Crisp turquoise waters and tropical island escape.',
+        bPraoSunsetTitle: 'Klong Prao Sunset',
+        bPraoSunsetDesc: 'Warm golden-orange twilight along a long sandy bay.',
+        bKaeSunsetTitle: 'Kai Bae Golden Hour',
+        bKaeSunsetDesc: 'Soft pink and gold reflections over calm evening water.',
+        btnSelectSpot: 'Select Drop-off →',
         parallaxBadge: 'Koh Lao Ya & Koh Chang Coastline',
         parallaxTitle: 'Crystal Waters, Island Horizons & Smooth Transfers',
-        parallaxDesc: 'Whether you are arriving for a relaxed beach escape near Koh Chang or connecting to island boat trips, our drivers keep your journey effortless from pick-up to drop-off.',
-        parallaxCta: 'Plan Your Island Transfer →',
-        whyPill: 'How We Work & Why Guests Return',
-        whyHeading: 'Care From the Exit Gate to Every Kilometer',
-        whySub: 'Clear signage at meeting points, neat luggage handling, and comfortable vehicles travelers trust again and again.',
-        work1Title: '1. Clear Name Sign Meet & Greet',
-        work1Desc: 'We coordinate arrival details ahead of time and hold a clear name sign at the exit meeting point so guests spot us right away.',
-        work2Title: '2. Helpful Luggage & Trunk Care',
-        work2Desc: 'From large suitcases to carry-on bags, our driver assists with loading and arranges space neatly so everyone travels comfortably.',
-        work3Title: '3. Why Guests Come Back',
-        work3Desc: 'Upfront fixed fares, punctual drivers, and reliable cars between airports, cities, piers, and Koh Chang keep guests booking with us again.',
-        fleetSuvTitle: 'SUV Transfer',
-        fleetSuvDesc: 'Great ground clearance and room for families & luggage.',
-        fleetSedanTitle: 'Sedan Transfer',
-        fleetSedanDesc: 'Smooth, quiet ride for solo travelers, couples, or light bags.',
-        fleetSeatTitle: 'VIP Reclining Seats',
-        fleetSeatDesc: 'Plush leather seating for relaxed long-distance trips.',
-        fleetCabinTitle: 'Spacious VIP Van',
-        fleetCabinDesc: 'Built for groups and multi-bag island holidays.',
-        stepsPill: 'Simple & Fast',
-        stepsHeading: 'Book Easy, Travel Stress-Free',
-        stepsSub: 'Pick your bags, see fixed pricing, and send your booking in one tap.',
-        s1Title: 'Choose Route & Bags',
-        s1Desc: 'Select pick-up, beach drop-off, passengers, and large or small luggage.',
-        s1Btn: 'Select Route & Bags →',
-        s2Title: 'Clear Rate & Easy Pay',
-        s2Desc: 'See upfront car + driver + fuel fare. Pay by bank transfer, PromptPay, or cash.',
-        s2Btn: 'View Fixed Rates →',
-        s3Title: 'Send & Ride With Driver',
-        s3Desc: 'Send via LINE, WhatsApp, Facebook, or Call for smooth door-to-door island travel.',
-        s3Btn: 'Book Your Car →',
-        routesTitle: 'Koh Chang Routes & Rates',
-        routesSub: 'Fixed price per private car with local driver and fuel.',
+        parallaxDesc: 'Gas and expressway tolls are already included—so you can relax from the airport, pier, city, or resort without fare surprises.',
+        parallaxCta: 'Book Private Car →',
+        btnSwitchBay: 'Switch Bay View',
+        whyPill: 'Standard Process & Care',
+        whyHeading: 'How We Work After Your Trip Is Confirmed',
+        whySub: 'Clear updates before pick-up, name sign meet-and-greet, and helpful luggage care every trip.',
+        work1Title: '1. Re-Confirm Deal & Name Sign',
+        work1Desc: 'We double-check your booking 1–2 days before travel and prepare your name sign plate at the exit gate when needed.',
+        work2Title: '2. Driver & Car Update + Bag Care',
+        work2Desc: 'Receive your driver name, car model, and license plate 1 day prior—plus hands-on help loading luggage neatly.',
+        work3Title: '3. 30-Min Arrival Photo Update',
+        work3Desc: 'We send a live photo once our driver arrives at your hotel or pick-up point 30 minutes early—so you travel stress-free.',
+        fleetSectionTitle: 'Our Private Fleet & VIP Cabins',
+        fleetSectionSub: 'Tap any vehicle card to calculate your exact route fare in the booking pop-up.',
+        camryMpvNote: 'MPV & Comfort Sedan (Camry) are the same price!',
+        fSedanTitle: 'Standard Sedan (Altis)',
+        fSedanDesc: '1–3 pax • Great value private transfer',
+        fCamryTitle: 'Comfort Sedan (Camry)',
+        fCamryDesc: 'Extra legroom • Same rate as MPV',
+        fMpvTitle: 'MPV (Innova / Veloz)',
+        fMpvDesc: 'Up to 4 pax • Flexible luggage space',
+        fSuvTitle: 'SUV (Fortuner)',
+        fSuvDesc: '1–4 pax • 4 large suitcases comfortably',
+        fVanVipTitle: 'VIP Mini Van (8–9 Seat)',
+        fVanVipDesc: 'Captain seats / Commuter Gen6 VIP',
+        fVanCabinTitle: 'Mini Van (8–10 Normal Seat)',
+        fVanCabinDesc: 'Spacious group cabin & rear luggage bay',
+        routesTitle: 'Mr.Jang Taxi Official Fare Rates',
+        routesSub: 'Gas & expressway toll fees are already included. Better value than 13GO!',
         customCalc: 'Open price calculator',
+        rateTabCars: 'Koh Chang Cars (Sedan / MPV / SUV)',
+        rateTabVans: 'Koh Chang Mini Vans (8–10 Seat)',
+        rateTabAirport: 'Pattaya & Hua Hin ⇄ BKK Airport',
         thRoute: 'Route',
-        thSedan: 'Sedan (1–3)',
-        thSuv: 'SUV (1–4)',
-        thVan: 'VIP Van (5–10)',
         thAction: 'Book',
-        r1: 'Trat Airport (TDX) ⇄ Koh Chang',
-        r2: 'Ao Thammachat Pier ⇄ Koh Chang',
-        r3: 'Bangkok / BKK Airport ⇄ Koh Chang',
-        r4: 'Pattaya / U-Tapao ⇄ Koh Chang',
-        r5: 'Private Island Charter (6 Hrs)',
         btnBook: 'Book',
-        footerTag: 'Koh Chang Private Car Driver • Trat, Thailand',
-        modalTitle: 'Koh Chang Private Car Driver',
-        modalSub: 'Fill details, search or paste Google Maps link, copy summary or open voucher',
+        footerTag: 'Taxi koh chang (Mr.jang taxi) • Koh Chang, Trat, Thailand',
+        modalTitle: 'Mr.Jang taxi • Price Calculator & Booking',
+        modalSub: 'Select route, guests, bags, car model & paste Google Maps link',
         stepGuestsBags: '3. Tap Guests & Bags',
+        lblHighSeason: '+100 THB/pax (High Season / Van Note)',
         bagVisualTitle: 'Your Bags:',
         noBagsText: 'No bags selected',
         detailSectionTitle: '5. Trip & Voucher Details',
@@ -1568,16 +2035,10 @@ My ref. she will holding a sign with your name there</textarea>
         labelPax: 'Passengers',
         labelLargeBag: 'Large Bag',
         labelSmallBag: 'Small Bag',
-        labelVehicle: '4. Tap Car Photo to Choose',
-        vehSedan: 'Sedan',
-        vehSedanCap: '3 pax • 2 large',
-        vehSuv: 'SUV',
-        vehSuvCap: '4 pax • 4 large',
-        vehVan: 'VIP Van',
-        vehVanCap: '10 pax • 8 large',
+        labelVehicle: '4. Tap Car Photo to Choose Model',
         sizeHint: 'Consider a larger vehicle for extra luggage space.',
         totalFareLabel: 'Total Fixed Price',
-        fareNote: 'Private car, driver & fuel included',
+        fareNote: 'Gas, toll fees, private car & driver included',
         sendPrompt: 'Book Now Via',
         btnCopySummary: 'Copy Summary Text',
         btnOpenVoucher: 'Open & Download Voucher',
@@ -1590,94 +2051,113 @@ My ref. she will holding a sign with your name there</textarea>
         modeDayBtn: 'Day'
       },
       th: {
-        brandSubText: 'รถส่วนตัวพร้อมคนขับ',
-        brandDriverWord: 'คนขับ',
-        navSteps: 'วิธีจอง',
+        brandSubText: 'Taxi koh',
+        brandDriverWord: 'chang',
         navStory: 'เรื่องราวบนเกาะ',
-        navWhyUs: 'งานบริการของเรา',
-        navRoutes: 'เส้นทาง & ราคา',
+        navBeaches: 'หาด & หมู่เกาะ',
+        navWhyUs: 'การทำงานของเรา',
+        navRoutes: 'ตารางราคา',
+        navPage: 'เพจทางการ',
         navBook: 'จองรถ',
-        heroPill: 'บรรยากาศสดชื่นแนวเกาะ • รถส่วนตัว + คนขับท้องถิ่น',
-        heroPillNight: 'บรรยากาศเกาะช้างยามค่ำคืน • รถส่วนตัว + คนขับ',
+        heroPill: 'Mr.Jang taxi • รถส่วนตัว + คนขับท้องถิ่น',
+        heroPillNight: 'Mr.Jang taxi ยามค่ำคืน • รถส่วนตัว + คนขับ',
         heroKohChang: 'เกาะช้าง',
         heroPrivateDriver: 'รถส่วนตัวพร้อมคนขับ',
-        heroDesc: 'สีสันสดชื่นริมทะเลเกาะช้าง ราคาชัดเจน จองง่ายได้ทันทีผ่านแชทหรือโทร',
+        heroDesc: 'ราคาชัดเจน คุ้มค่า สะดวกสบาย ทั้งเกาะช้าง สนามบินตราด พัทยา กรุงเทพฯ และหัวหิน',
         callShort: 'โทร',
-        labelFrom: '1. จุดรับ (Pick-up)',
-        labelTo: '2. จุดส่งบนเกาะช้าง',
+        labelFrom: '1. เส้นทาง / จุดรับ',
+        labelTo: '2. โซนชายหาดบนเกาะช้าง',
         labelDate: 'วันที่เดินทาง',
         heroCta: 'เช็กราคา',
         beachLabel: 'จุดชายหาด:',
         spotWhite: 'หาดทรายขาว',
         spotPrao: 'คลองพร้าว',
+        spotSon: 'คลองสน',
         spotKae: 'ไก่แบ้',
-        spotBao: 'บางเบ้า',
         portraitBadge: 'บรรยากาศเกาะช้าง',
         portraitLive: 'ลมทะเลสดชื่น',
         storyPill: 'เรื่องราวบนเกาะช้าง',
         islandSeaBadge: 'เดินทางแนวเกาะ & ทะเล',
         storyTitle: 'จากอ่าวเงียบสงบสู่ชายหาดฝั่งตะวันตกแสนสดใส',
-        storyDesc: 'เกาะช้างมีทั้งภูเขาป่าไม้เขียวชอุ่ม อ่าวสีมรกต และถนนเลียบชายฝั่งที่ผ่านหาดทรายขาว คลองพร้าว ไก่แบ้ และบางเบ้า การเดินทางกับคนขับท้องถิ่นช่วยให้ชมวิวเกาะได้ตั้งแต่ก้าวแรก',
+        storyDesc: 'เกาะช้างมีทั้งภูเขาป่าไม้เขียวชอุ่ม อ่าวสีมรกต และถนนเลียบชายฝั่งที่ผ่านหาดทรายขาว คลองพร้าว ไก่แบ้ และคลองสน การเดินทางกับคนขับท้องถิ่นช่วยให้ชมวิวเกาะและถึงที่พักสบาย ๆ',
         perk1Title: 'ชมวิวถนนเลียบอ่าว',
         perk1Desc: 'ขับสบายผ่านแนวอ่าว สวนมะพร้าว และจุดชมวิวสวย ๆ',
         perk2Title: 'รับ-ส่งถึงที่พัก',
         perk2Desc: 'ส่งตรงถึงหน้ารีสอร์ตหรือที่พักบนเกาะช้างแบบไม่ต้องต่อรถ',
-        perk3Title: 'แวะพักได้ตามจังหวะ',
-        perk3Desc: 'แวะซื้อผลไม้ ถ่ายรูปจุดชมวิว หรือพักผ่อนระหว่างทางได้',
+        perk3Title: 'รวมน้ำมัน & ทางด่วน',
+        perk3Desc: 'ราคาเหมาชัดเจน รวมค่าน้ำมันและค่าทางด่วนเรียบร้อยแล้ว',
         moodBreeze: 'ลมทะเลสดชื่น',
-        moodSunset: 'แสงพระอาทิตย์ตก',
+        moodSunset: 'แสงยามเย็น',
         moodLocal: 'สไตล์คนพื้นที่',
+        beachesPill: 'หาดสวย & เกาะใกล้เคียง',
+        beachesHeading: 'น้ำทะเลสดใส หาดทรายขาว และมุมวิวเกาะ',
+        beachesSub: 'กดเลือกจุดชายหาดที่ต้องการ หรือสลับดูภาพมุมทะเลสดใสกับบรรยากาศแสงยามเย็นได้เลย',
+        tabBrightSea: 'ทะเลสดใส & อ่าวสวย',
+        tabSunsetBeach: 'แสงยามเย็น & ทไวไลท์',
+        bWhiteTitle: 'หาดทรายขาว',
+        bWhiteDesc: 'หาดทรายขาวละเอียด น้ำใส และที่พักริมทะเลคึกคัก',
+        bNgamTitle: 'อ่าวเกาะง่าม',
+        bNgamDesc: 'น้ำสีมรกต โอบล้อมด้วยทิวสน แนวปาล์ม และขุนเขา',
+        bSonTitle: 'ชายฝั่งคลองสน',
+        bSonDesc: 'บรรยากาศสงบสบายฝั่งตอนเหนือของเกาะช้าง',
+        bSon2Title: 'อ่าวคลองสน',
+        bSon2Desc: 'แนวอ่าวโค้งสีฟ้าสดใส เส้นทางขับสบาย',
+        bYaoTitle: 'อ่าวหาดยาว',
+        bYaoDesc: 'น้ำตื้นใสและวิวภูเขาเขียวขจีด้านหลัง',
+        bYao2Title: 'มุมกว้างหาดยาว',
+        bYao2Desc: 'ลมทะเลสดชื่นและแนวชายฝั่งเงียบสงบ',
+        bKaeTitle: 'หาดไก่แบ้',
+        bKaeDesc: 'วิวทะเลสดใส มองเห็นเกาะเล็ก ๆ กลางอ่าว',
+        bLaoYa2Title: 'หมู่เกาะเหลายา',
+        bLaoYa2Desc: 'น้ำทะเลสีฟ้าสดใส บรรยากาศพักผ่อนแนวเกาะ',
+        bPraoSunsetTitle: 'พระอาทิตย์ตกหาดคลองพร้าว',
+        bPraoSunsetDesc: 'ท้องฟ้าโทนส้มทองอบอุ่นยามเย็นริมชายหาดยาว',
+        bKaeSunsetTitle: 'ยามเย็นหาดไก่แบ้',
+        bKaeSunsetDesc: 'แสงชมพูทองสะท้อนผืนน้ำสงบยามค่ำคืนใกล้มาถึง',
+        btnSelectSpot: 'เลือกจุดส่งนี้ →',
         parallaxBadge: 'หมู่เกาะเหลายา & ทะเลตราด',
         parallaxTitle: 'น้ำทะเลสีคราม วิวเกาะสวย และการเดินทางที่ไร้กังวล',
-        parallaxDesc: 'ไม่ว่าจะเดินทางมาพักผ่อนริมหาดบนเกาะช้าง หรือต่อเรือเที่ยวเกาะใกล้เคียง ทีมคนขับของเราพร้อมดูแลรับ-ส่งถึงที่หมายอย่างราบรื่น',
-        parallaxCta: 'วางแผนจองรถรับ-ส่ง →',
-        whyPill: 'การทำงานของเรา & ทำไมลูกค้ากลับมาซ้ำ',
-        whyHeading: 'ใส่ใจตั้งแต่จุดนัดพบจนถึงทุกกิโลเมตร',
-        whySub: 'ถือป้ายรอรับชัดเจน ช่วยยกและจัดสัมภาระเป็นระเบียบ พร้อมรถหลายขนาดที่ลูกค้าไว้วางใจกลับมาใช้บริการซ้ำ',
-        work1Title: '1. ถือป้ายชื่อรอรับตรงจุดนัดพบ',
-        work1Desc: 'ยืนยันรอบเที่ยวบินและเวลาล่วงหน้า พร้อมถือป้ายชื่อชัดเจนที่ประตูทางออกเพื่อให้ลูกค้าหาเจอได้ทันที',
-        work2Title: '2. ช่วยยกและจัดกระเป๋าเป็นระเบียบ',
-        work2Desc: 'คนขับช่วยดูแลยกสัมภาระทั้งกระเป๋าเดินทางใบใหญ่และกระเป๋าถือ จัดวางในห้องเก็บของอย่างเรียบร้อย',
-        work3Title: '3. ทำไมลูกค้าถึงกลับมาใช้บริการซ้ำ',
-        work3Desc: 'ราคาเหมาชัดเจนไม่มีบวกเพิ่ม คนขับสุภาพตรงเวลา และรถสภาพดีทั้งเส้นทางในเมือง สนามบิน และเกาะช้าง',
-        fleetSuvTitle: 'รถ SUV พร้อมคนขับ',
-        fleetSuvDesc: 'ช่วงล่างนุ่มนวล พื้นที่กว้างเหมาะกับครอบครัวและสัมภาระ',
-        fleetSedanTitle: 'รถเก๋งส่วนตัว',
-        fleetSedanDesc: 'เดินทางคล่องตัว เงียบสบาย เหมาะสำหรับ 1–3 ท่าน',
-        fleetSeatTitle: 'เบาะ VIP นั่งสบาย',
-        fleetSeatDesc: 'เบาะหนังปรับเอนนุ่มสบายตลอดการเดินทางระยะไกล',
-        fleetCabinTitle: 'รถตู้ VIP กว้างขวาง',
-        fleetCabinDesc: 'รองรับผู้โดยสารหลายคนพร้อมกระเป๋าเดินทางหลายใบ',
-        stepsPill: 'เข้าใจง่าย 3 ขั้นตอน',
-        stepsHeading: 'จองง่าย เดินทางสบายใจ',
-        stepsSub: 'เลือกกระเป๋า ดูราคาชัดเจน และส่งจองได้ในคลิกเดียว',
-        s1Title: 'เลือกเส้นทาง & กระเป๋า',
-        s1Desc: 'ระบุจุดรับ จุดส่งบนเกาะช้าง จำนวนคน และกระเป๋าใบใหญ่หรือใบเล็ก',
-        s1Btn: 'เลือกเส้นทาง & กระเป๋า →',
-        s2Title: 'ราคาชัด & จ่ายสะดวก',
-        s2Desc: 'แจ้งราคาเหมาสุทธิรวมรถ คนขับ และค่าน้ำมัน โอนธนาคาร พร้อมเพย์ หรือเงินสด',
-        s2Btn: 'ดูตารางราคา →',
-        s3Title: 'กดส่งจอง & เดินทางเลย',
-        s3Desc: 'ส่งรายละเอียดผ่าน LINE, WhatsApp, Facebook หรือกดโทร รับ-ส่งถึงที่พัก',
-        s3Btn: 'จองรถเลย →',
-        routesTitle: 'เส้นทาง & ราคาเกาะช้าง',
-        routesSub: 'ราคาเหมาต่อคัน รวมคนขับท้องถิ่นและค่าน้ำมันแล้ว',
+        parallaxDesc: 'รวมค่าน้ำมันและค่าทางด่วนเรียบร้อยแล้ว รับ-ส่งสบายทั้งจากสนามบิน ท่าเรือ ในเมือง หรือที่พัก',
+        parallaxCta: 'จองรถส่วนตัวเลย →',
+        btnSwitchBay: 'สลับภาพอ่าว',
+        whyPill: 'ขั้นตอนมาตรฐานหลังยืนยันทริป',
+        whyHeading: 'การทำงานของเราหลังยืนยันการเดินทาง',
+        whySub: 'อัปเดตชัดเจนก่อนเดินทาง ถือป้ายชื่อรับตรงจุด และช่วยดูแลสัมภาระอย่างเรียบร้อย',
+        work1Title: '1. เช็กทริปล่วงหน้า 1–2 วัน & ป้ายชื่อ',
+        work1Desc: 'ตรวจสอบรายละเอียดการเดินทางล่วงหน้า 1–2 วัน และเตรียมป้ายชื่อที่จุดนัดพบเมื่อต้องการ',
+        work2Title: '2. แจ้งคนขับ-ทะเบียนล่วงหน้า 1 วัน & จัดกระเป๋า',
+        work2Desc: 'แจ้งชื่อคนขับ รุ่นรถ และทะเบียนล่วงหน้า 1 วัน พร้อมช่วยยกและจัดสัมภาระให้เป็นระเบียบ',
+        work3Title: '3. ส่งรูปอัปเดตเมื่อถึงโรงแรมก่อน 30 นาที',
+        work3Desc: 'ถ่ายรูปส่งยืนยันเมื่อรถถึงโรงแรมหรือจุดรับล่วงหน้า 30 นาที ให้คุณเดินทางสบายใจ',
+        fleetSectionTitle: 'รถส่วนตัว & ห้องโดยสาร VIP ทุกรุ่น',
+        fleetSectionSub: 'กดเลือกรถที่สนใจเพื่อดูราคาตามเส้นทางในหน้าต่างคำนวณราคาได้เลย',
+        camryMpvNote: 'MPV และ Comfort Sedan (Camry) ราคาเท่ากัน!',
+        fSedanTitle: 'รถเก๋ง (Altis)',
+        fSedanDesc: '1–3 ท่าน • ราคาคุ้มค่า เดินทางคล่องตัว',
+        fCamryTitle: 'Comfort Sedan (Camry)',
+        fCamryDesc: 'พื้นที่วางขากว้าง • ราคาเท่ากับ MPV',
+        fMpvTitle: 'MPV (Innova / Veloz)',
+        fMpvDesc: 'สูงสุด 4 ท่าน • วางกระเป๋าได้ยืดหยุ่น',
+        fSuvTitle: 'รถ SUV (Fortuner)',
+        fSuvDesc: '1–4 ท่าน • ใส่กระเป๋าใหญ่ได้สบาย',
+        fVanVipTitle: 'รถตู้ VIP (8–9 ที่นั่ง)',
+        fVanVipDesc: 'เบาะกัปตัน / Commuter Gen6 VIP',
+        fVanCabinTitle: 'รถตู้ (8–10 เบาะปกติ)',
+        fVanCabinDesc: 'ห้องโดยสารกว้างและพื้นที่เก็บของด้านหลัง',
+        routesTitle: 'ตารางราคาทางการ Mr.Jang taxi',
+        routesSub: 'รวมค่าน้ำมันและค่าทางด่วนเรียบร้อยแล้ว คุ้มค่ากว่า 13GO',
         customCalc: 'เปิดหน้าต่างคำนวณราคา',
+        rateTabCars: 'รถเกาะช้าง (Sedan / MPV / SUV)',
+        rateTabVans: 'รถตู้ไปเกาะช้าง (8–10 ที่นั่ง)',
+        rateTabAirport: 'พัทยา & หัวหิน ⇄ สนามบินสุวรรณภูมิ',
         thRoute: 'เส้นทาง',
-        thSedan: 'รถเก๋ง (1–3)',
-        thSuv: 'รถ SUV (1–4)',
-        thVan: 'รถตู้ VIP (5–10)',
         thAction: 'จอง',
-        r1: 'สนามบินตราด (TDX) ⇄ เกาะช้าง',
-        r2: 'ท่าเรืออ่าวธรรมชาติ ⇄ เกาะช้าง',
-        r3: 'กรุงเทพฯ / สนามบินสุวรรณภูมิ ⇄ เกาะช้าง',
-        r4: 'พัทยา / อู่ตะเภา ⇄ เกาะช้าง',
-        r5: 'เหมาเที่ยวเกาะช้าง (6 ชม.)',
         btnBook: 'จอง',
-        footerTag: 'เกาะช้าง รถส่วนตัวพร้อมคนขับ • จ.ตราด',
-        modalTitle: 'จองรถส่วนตัวพร้อมคนขับ เกาะช้าง',
-        modalSub: 'กรอกข้อมูล ค้นหาหรือวางลิงก์ Google Maps ก๊อปข้อความหรือเปิดใบจองได้เลย',
+        footerTag: 'Taxi koh chang (Mr.jang taxi) • เกาะช้าง จ.ตราด',
+        modalTitle: 'Mr.Jang taxi • คำนวณราคา & จองรถ',
+        modalSub: 'เลือกเส้นทาง จำนวนคน กระเป๋า รุ่นรถ และวางลิงก์ Google Maps ได้เลย',
         stepGuestsBags: '3. กดเลือกจำนวนคน & กระเป๋า',
+        lblHighSeason: '+100 บาท/คน (High Season / เรทรถตู้)',
         bagVisualTitle: 'กระเป๋าของคุณ:',
         noBagsText: 'ไม่มีกระเป๋า',
         detailSectionTitle: '5. รายละเอียดการเดินทาง & ใบจอง',
@@ -1697,15 +2177,9 @@ My ref. she will holding a sign with your name there</textarea>
         labelLargeBag: 'กระเป๋าใหญ่',
         labelSmallBag: 'กระเป๋าเล็ก',
         labelVehicle: '4. กดเลือกรูปรถที่ต้องการ',
-        vehSedan: 'รถเก๋ง',
-        vehSedanCap: '3 คน • ใหญ่ 2',
-        vehSuv: 'รถ SUV',
-        vehSuvCap: '4 คน • ใหญ่ 4',
-        vehVan: 'รถตู้ VIP',
-        vehVanCap: '10 คน • ใหญ่ 8',
         sizeHint: 'แนะนำให้เลือกรถขนาดใหญ่ขึ้นเพื่อความสบายในการวางกระเป๋า',
         totalFareLabel: 'ราคาเหมาสุทธิ',
-        fareNote: 'รวมรถส่วนตัว คนขับ และค่าน้ำมันแล้ว',
+        fareNote: 'รวมค่าน้ำมัน ค่าทางด่วน รถส่วนตัว และคนขับแล้ว',
         sendPrompt: 'ส่งจองผ่านช่องทางที่ต้องการ',
         btnCopySummary: 'ก๊อปข้อความสรุป',
         btnOpenVoucher: 'เปิดดู & ดาวน์โหลดใบจอง',
@@ -1719,40 +2193,41 @@ My ref. she will holding a sign with your name there</textarea>
       }
     };
 
-    const placeLabels = {
-      pickup: {
-        en: {
-          trat_airport: 'Trat Airport (TDX)',
-          ao_thammachat: 'Ao Thammachat Pier',
-          bkk_airport: 'Bangkok / BKK Airport',
-          pattaya: 'Pattaya / U-Tapao Airport',
-          chanthaburi: 'Chanthaburi City'
-        },
-        th: {
-          trat_airport: 'สนามบินตราด (TDX)',
-          ao_thammachat: 'ท่าเรืออ่าวธรรมชาติ',
-          bkk_airport: 'กรุงเทพฯ / สนามบินสุวรรณภูมิ',
-          pattaya: 'พัทยา / สนามบินอู่ตะเภา',
-          chanthaburi: 'ตัวเมืองจันทบุรี'
-        }
+    const routeLabels = {
+      en: {
+        koh_chang_trat: 'Koh Chang ⇄ Trat Airport',
+        koh_chang_pattaya: 'Koh Chang ⇄ Pattaya',
+        koh_chang_bkk_airport: 'Koh Chang ⇄ BKK Airport',
+        koh_chang_bkk_city: 'Koh Chang ⇄ BKK City',
+        pattaya_bkk_airport: 'Pattaya ⇄ BKK Airport',
+        huahin_bkk_airport: 'Hua Hin ⇄ BKK Airport'
       },
-      dropoff: {
-        en: {
-          white_sand: 'White Sand Beach',
-          klong_prao: 'Klong Prao Beach',
-          kai_bae: 'Kai Bae Beach',
-          lonely_beach: 'Lonely Beach / Bailan',
-          bang_bao: 'Bang Bao Village',
-          island_charter: 'Island Charter (6 Hrs)'
-        },
-        th: {
-          white_sand: 'หาดทรายขาว',
-          klong_prao: 'หาดคลองพร้าว',
-          kai_bae: 'หาดไก่แบ้',
-          lonely_beach: 'หาดโลนลี่ / ใบลาน',
-          bang_bao: 'หมู่บ้านบางเบ้า',
-          island_charter: 'เหมาเที่ยวเกาะช้าง (6 ชม.)'
-        }
+      th: {
+        koh_chang_trat: 'เกาะช้าง ⇄ สนามบินตราด',
+        koh_chang_pattaya: 'เกาะช้าง ⇄ พัทยา',
+        koh_chang_bkk_airport: 'เกาะช้าง ⇄ สนามบินสุวรรณภูมิ',
+        koh_chang_bkk_city: 'เกาะช้าง ⇄ กรุงเทพฯ',
+        pattaya_bkk_airport: 'พัทยา ⇄ สนามบินสุวรรณภูมิ',
+        huahin_bkk_airport: 'หัวหิน ⇄ สนามบินสุวรรณภูมิ'
+      }
+    };
+
+    const spotLabels = {
+      en: {
+        white_sand: 'White Sand Beach',
+        klong_prao: 'Klong Prao Beach',
+        klong_son: 'Klong Son Bay',
+        kai_bae: 'Kai Bae Beach',
+        had_yao: 'Had Yao Bay',
+        koh_ngam: 'Koh Ngam / Nearby Isles'
+      },
+      th: {
+        white_sand: 'หาดทรายขาว',
+        klong_prao: 'หาดคลองพร้าว',
+        klong_son: 'อ่าวคลองสน',
+        kai_bae: 'หาดไก่แบ้',
+        had_yao: 'อ่าวหาดยาว',
+        koh_ngam: 'เกาะง่าม / เกาะใกล้เคียง'
       }
     };
 
@@ -1762,16 +2237,16 @@ My ref. she will holding a sign with your name there</textarea>
         th: 'น้ำทะเลสีฟ้าใส เดินทางถึงรีสอร์ตสะดวก'
       },
       klong_prao: {
-        en: 'Lush palms & calm coastal resort area',
-        th: 'ร่มรื่นแนวต้นมะพร้าว บรรยากาศสบายริมน้ำ'
+        en: 'Lush palms & calm sunset resort area',
+        th: 'ร่มรื่นแนวต้นมะพร้าว บรรยากาศสบายริมทะเล'
+      },
+      klong_son: {
+        en: 'Calm northern bay & easy coastal transfer',
+        th: 'อ่าวทางเหนือบรรยากาศสงบ เดินทางสะดวก'
       },
       kai_bae: {
-        en: 'Sunny sea views & relaxed island cafes',
-        th: 'วิวทะเลสดใส คาเฟ่และจุดพักผ่อนชิล ๆ'
-      },
-      bang_bao: {
-        en: 'Emerald bay water & charming pier village',
-        th: 'น้ำสีมรกต บรรยากาศหมู่บ้านริมอ่าวบางเบ้า'
+        en: 'Sunny sea views & golden evening horizons',
+        th: 'วิวทะเลสดใสและแสงยามเย็นสวยสบายตา'
       }
     };
 
@@ -1781,36 +2256,50 @@ My ref. she will holding a sign with your name there</textarea>
         th: 'ลมทะเลสดชื่น แวะจุดพักและส่งตรงถึงรีสอร์ตทั่วเกาะได้สะดวก'
       },
       sunset: {
-        en: 'Warm west-coast afternoon light along Klong Prao and Kai Bae viewpoints.',
-        th: 'แสงแดดอุ่นยามบ่ายริมชายฝั่งตะวันตก แถวคลองพร้าวและจุดชมวิวไก่แบ้'
+        en: 'Warm golden-hour skies along Klong Prao and Kai Bae beaches.',
+        th: 'แสงยามเย็นโทนอบอุ่นริมหาดคลองพร้าวและหาดไก่แบ้'
       },
       local: {
-        en: 'Local drivers who know ferry timing, island curves, and quiet bay spots.',
-        th: 'คนขับพื้นที่ที่คุ้นเคยรอบเรือ ทางโค้งบนเกาะ และจุดแวะพักบรรยากาศดี'
+        en: 'Gas & tolls included with local drivers who know ferry timing and routes.',
+        th: 'รวมค่าน้ำมันและทางด่วนแล้ว พร้อมคนขับที่รู้เส้นทางและรอบเรือ'
       }
     };
 
     const vehicles = {
-      sedan: { en: 'Sedan', th: 'รถเก๋ง', maxPax: 3, maxLarge: 2 },
-      suv: { en: 'SUV', th: 'รถ SUV', maxPax: 4, maxLarge: 4 },
-      van: { en: 'VIP Van', th: 'รถตู้ VIP', maxPax: 10, maxLarge: 8 }
+      sedan: { label: 'Sedan (Altis)', maxPax: 3, maxLarge: 2 },
+      comfort_sedan: { label: 'Comfort Sedan (Camry)', maxPax: 3, maxLarge: 3 },
+      mpv: { label: 'MPV', maxPax: 4, maxLarge: 3 },
+      suv: { label: 'SUV', maxPax: 4, maxLarge: 4 },
+      van_normal: { label: 'Mini Van 8-10 Normal Seat', maxPax: 10, maxLarge: 8 },
+      van_captain: { label: 'Mini Van 8-9 Captain Seat', maxPax: 9, maxLarge: 7 },
+      van_vip: { label: 'Commuter Gen6 VIP Seat', maxPax: 9, maxLarge: 8 }
     };
 
-    const baseRates = {
-      trat_airport: { sedan: 1400, suv: 1700, van: 2200 },
-      ao_thammachat: { sedan: 900, suv: 1200, van: 1600 },
-      bkk_airport: { sedan: 4500, suv: 5200, van: 6200 },
-      pattaya: { sedan: 3800, suv: 4400, van: 5200 },
-      chanthaburi: { sedan: 1800, suv: 2100, van: 2700 }
-    };
-
-    const zoneAddon = {
-      white_sand: 0,
-      klong_prao: 100,
-      kai_bae: 150,
-      lonely_beach: 250,
-      bang_bao: 350,
-      island_charter: 900
+    const routeFares = {
+      koh_chang_trat: {
+        sedan: 1400, comfort_sedan: 1600, mpv: 1600, suv: 1800,
+        van_normal: 3800, van_captain: 4300, van_vip: 4800
+      },
+      koh_chang_pattaya: {
+        sedan: 2700, comfort_sedan: 3000, mpv: 3000, suv: 3300,
+        van_normal: 3800, van_captain: 4300, van_vip: 4800
+      },
+      koh_chang_bkk_airport: {
+        sedan: 3200, comfort_sedan: 3400, mpv: 3400, suv: 3700,
+        van_normal: 4300, van_captain: 4800, van_vip: 5300
+      },
+      koh_chang_bkk_city: {
+        sedan: 3400, comfort_sedan: 3600, mpv: 3600, suv: 3900,
+        van_normal: 4600, van_captain: 5100, van_vip: 5600
+      },
+      pattaya_bkk_airport: {
+        sedan: 1100, comfort_sedan: 1200, mpv: 1200, suv: 1300,
+        van_normal: 3800, van_captain: 4300, van_vip: 4800
+      },
+      huahin_bkk_airport: {
+        sedan: 1800, comfort_sedan: 2000, mpv: 2000, suv: 2200,
+        van_normal: 4600, van_captain: 5100, van_vip: 5600
+      }
     };
 
     let nominatimTimer;
@@ -2005,13 +2494,59 @@ My ref. she will holding a sign with your name there</textarea>
       }
     }
 
+    function setBeachGalleryTab(tab) {
+      state.galleryTab = tab;
+      const brightBtn = document.getElementById('filter-bright-btn');
+      const sunsetBtn = document.getElementById('filter-sunset-btn');
+
+      if (brightBtn) {
+        brightBtn.className = tab === 'bright'
+          ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-2xs transition'
+          : 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition';
+      }
+      if (sunsetBtn) {
+        sunsetBtn.className = tab === 'sunset'
+          ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-2xs transition'
+          : 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-800 border border-lagoon-200 hover:bg-lagoon-100 transition';
+      }
+
+      document.querySelectorAll('[data-gallery-group]').forEach(card => {
+        const group = card.getAttribute('data-gallery-group');
+        card.classList.toggle('hidden', group !== tab);
+      });
+    }
+
+    function toggleParallaxBay() {
+      state.altBay = !state.altBay;
+      const sec = document.getElementById('parallax-island');
+      if (sec) sec.classList.toggle('alt-bay', state.altBay);
+      showToast(state.altBay ? 'Koh Lao Ya Panorama 2' : 'Koh Lao Ya Bay 1');
+    }
+
+    function setRateTab(tab) {
+      state.rateTab = tab;
+      const tabs = ['cars', 'vans', 'airport'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`rate-tab-${t}`);
+        const panel = document.getElementById(`table-panel-${t}`);
+        if (btn) {
+          btn.className = t === tab
+            ? 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition'
+            : 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-900 border border-lagoon-200 hover:bg-lagoon-100 transition';
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', t !== tab);
+        }
+      });
+    }
+
     function updateBrandTexts() {
       const dict = translations[state.lang];
       const accentEl = document.getElementById('brand-accent');
       const subEl = document.getElementById('brand-sub');
 
       if (accentEl) {
-        accentEl.textContent = state.isNight ? 'Driver' : 'Drive';
+        accentEl.textContent = state.isNight ? 'Taxi' : 'Taxi';
         accentEl.className = state.isNight ? 'driver-accent-night font-extrabold' : 'text-lagoon-500';
       }
 
@@ -2126,7 +2661,7 @@ My ref. she will holding a sign with your name there</textarea>
         const sel = document.getElementById(id);
         if (!sel) return;
         Array.from(sel.options).forEach(opt => {
-          if (placeLabels.pickup[lang][opt.value]) opt.text = placeLabels.pickup[lang][opt.value];
+          if (routeLabels[lang][opt.value]) opt.text = routeLabels[lang][opt.value];
         });
       });
 
@@ -2134,7 +2669,7 @@ My ref. she will holding a sign with your name there</textarea>
         const sel = document.getElementById(id);
         if (!sel) return;
         Array.from(sel.options).forEach(opt => {
-          if (placeLabels.dropoff[lang][opt.value]) opt.text = placeLabels.dropoff[lang][opt.value];
+          if (spotLabels[lang][opt.value]) opt.text = spotLabels[lang][opt.value];
         });
       });
 
@@ -2160,6 +2695,11 @@ My ref. she will holding a sign with your name there</textarea>
 
       updateSpotNote();
       calculateBooking();
+    }
+
+    function selectSpotAndOpenModal(spotKey) {
+      selectSpot(spotKey);
+      openBookingModal();
     }
 
     function updateSpotNote() {
@@ -2220,13 +2760,19 @@ My ref. she will holding a sign with your name there</textarea>
       const bagUnits = state.largeBag + Math.ceil(state.smallBag * 0.5);
       if (state.pax <= 3 && state.largeBag <= 2 && bagUnits <= 3) return 'sedan';
       if (state.pax <= 4 && state.largeBag <= 4 && bagUnits <= 6) return 'suv';
-      return 'van';
+      return 'van_vip';
     }
 
     function pickVehicle(veh) {
       state.vehicle = veh;
       state.manualPick = true;
       calculateBooking();
+    }
+
+    function openBookingWithVehicle(veh) {
+      state.vehicle = veh;
+      state.manualPick = true;
+      openBookingModal();
     }
 
     function renderBagVisualIcons() {
@@ -2256,10 +2802,13 @@ My ref. she will holding a sign with your name there</textarea>
 
       const pickupEl = document.getElementById('pickup-select');
       const dropoffEl = document.getElementById('dropoff-select');
-      const fromKey = pickupEl ? pickupEl.value : 'trat_airport';
-      const toKey = dropoffEl ? dropoffEl.value : 'white_sand';
+      const routeKey = pickupEl ? pickupEl.value : 'koh_chang_trat';
+      const spotKey = dropoffEl ? dropoffEl.value : 'white_sand';
+      const highSeasonChecked = document.getElementById('high-season-toggle')?.checked;
+      const surcharge = highSeasonChecked ? 100 * state.pax : 0;
+      const fareTable = routeFares[routeKey] || routeFares.koh_chang_trat;
 
-      ['sedan', 'suv', 'van'].forEach(v => {
+      Object.keys(vehicles).forEach(v => {
         const el = document.getElementById(`opt-${v}`);
         if (el) {
           el.className = v === state.vehicle
@@ -2268,14 +2817,14 @@ My ref. she will holding a sign with your name there</textarea>
         }
         const pEl = document.getElementById(`price-${v}`);
         if (pEl) {
-          const vTotal = baseRates[fromKey][v] + zoneAddon[toKey];
+          const vTotal = (fareTable[v] || 0) + surcharge;
           pEl.textContent = `฿${vTotal.toLocaleString()}`;
         }
       });
 
       renderBagVisualIcons();
 
-      const spec = vehicles[state.vehicle];
+      const spec = vehicles[state.vehicle] || vehicles.suv;
       const hint = document.getElementById('size-hint');
       if (hint) {
         if (state.pax > spec.maxPax || state.largeBag > spec.maxLarge) {
@@ -2287,18 +2836,10 @@ My ref. she will holding a sign with your name there</textarea>
 
       const fitEl = document.getElementById('fit-suggestion');
       if (fitEl) {
-        fitEl.textContent = state.lang === 'en'
-          ? `Suggested: ${vehicles[suggested].en}`
-          : `แนะนำ: ${vehicles[suggested].th}`;
+        fitEl.textContent = `Suggested: ${vehicles[suggested].label}`;
       }
 
-      const calcTotal = baseRates[fromKey][state.vehicle] + zoneAddon[toKey];
-      const isDefaultSample =
-        fromKey === 'trat_airport' &&
-        toKey === 'white_sand' &&
-        state.vehicle === 'suv' &&
-        (document.getElementById('guest-name')?.value || '').trim() === 'Mr.Patrick';
-      const numericFare = isDefaultSample ? 3400 : calcTotal;
+      const numericFare = (fareTable[state.vehicle] || 0) + surcharge;
       const priceText = `฿${numericFare.toLocaleString()}`;
 
       const modalTotalEl = document.getElementById('modal-total-price');
@@ -2308,24 +2849,25 @@ My ref. she will holding a sign with your name there</textarea>
       const flightVal = (document.getElementById('flight-no')?.value || '').trim() || 'TG3';
       const driverVal = (document.getElementById('driver-name')?.value || '').trim() || 'Mr.Bandit';
       const carPlateVal = (document.getElementById('car-plate')?.value || '').trim() || 'Innova 2กน 4163';
-      const pickupVal = (document.getElementById('custom-pickup')?.value || '').trim() || (pickupEl?.selectedOptions[0]?.text || 'Bkk airport');
-      const dropoffVal = (document.getElementById('custom-dropoff')?.value || '').trim() || (dropoffEl?.selectedOptions[0]?.text || 'Bkk City');
+      const pickupVal = (document.getElementById('custom-pickup')?.value || '').trim() || (routeLabels.en[routeKey] || 'Koh Chang');
+      const dropoffVal = (document.getElementById('custom-dropoff')?.value || '').trim() || (spotLabels.en[spotKey] || 'White Sand Beach');
       const mapLinkVal = (state.selectedMapLink || DEFAULT_MAP_LINK).trim();
       const priceNoteVal = (document.getElementById('custom-price-note')?.value || '').trim() || 'all inclusive rate/pay cash to driver after the trip';
       const meetingNoteVal = (document.getElementById('meeting-point-input')?.value || '').trim();
       const dateVal = (document.getElementById('modal-date')?.value || '').trim();
       const timeVal = (document.getElementById('modal-time')?.value || '').trim();
+      const seasonTag = highSeasonChecked ? ' (+100 THB/pax included)' : '';
 
       const summary =
         `Mr.Jang taxi🚖\n` +
         `🙏Guests ${guestVal} (${state.pax}pax) • Bags: ${state.largeBag}L/${state.smallBag}S\n` +
         `🛬Flight no.${flightVal}\n` +
         `👨Driver ${driverVal}\n` +
-        `🚖${carPlateVal} (${spec.en})\n` +
+        `🚖${carPlateVal} (${spec.label})\n` +
         `📍Pickup ${pickupVal}\n` +
         `📍${dropoffVal}\n` +
         (mapLinkVal ? `${mapLinkVal}\n` : '') +
-        `💸Price ${numericFare} thb. ${priceNoteVal}\n` +
+        `💸Price ${numericFare} thb${seasonTag}. ${priceNoteVal}\n` +
         (dateVal || timeVal ? `🗓️${dateVal || '-'} ${timeVal || ''}\n` : '') +
         `📌${meetingNoteVal}`;
 
@@ -2336,7 +2878,7 @@ My ref. she will holding a sign with your name there</textarea>
       const voucherBodyEl = document.getElementById('voucher-text-body');
       if (voucherBodyEl) voucherBodyEl.textContent = summary;
 
-      const waUrl = `https://wa.me/66890000000?text=${encodeURIComponent(summary)}`;
+      const waUrl = `https://wa.me/66840784405?text=${encodeURIComponent(summary)}`;
       const modalWa = document.getElementById('modal-wa-link');
       const floatWa = document.getElementById('float-wa-link');
       const footerWa = document.getElementById('footer-wa-link');
@@ -2448,3 +2990,4 @@ My ref. she will holding a sign with your name there</textarea>
   </script>
 </body>
 </html>
+
