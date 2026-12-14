@@ -48,7 +48,7 @@
   <!-- Google Fonts: Plus Jakarta Sans & Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -107,16 +107,17 @@
       color: #E2F1FF;
     }
 
-    /* Day Header & Footer (original style) */
+    /* Day Header & Footer: Fresh sea-blue & crisp white matching daytime page */
     .day-header-bar {
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid #CFFAFE;
     }
 
     .day-footer-bar {
-      background: linear-gradient(90deg, #FF6B4A 0%, #FF8E53 55%, #F59E0B 100%);
-      color: #FFFFFF;
+      background: linear-gradient(120deg, #E0F7FA 0%, #CFFAFE 55%, #BAE6FD 100%);
+      color: #03254C;
+      border-top: 1px solid #A5F3FC;
     }
 
     /* Night Header & Footer: Soft sunlight pale yellow */
@@ -136,25 +137,24 @@
       color: #C2410C;
     }
 
-    /* Hero cover image: Day (ภาพปก.png) & Night 18:00-05:59 (ภาพปกกลางคืน.png with fallback) */
+    /* Single clean cover image per mode (no overlapping fallback photos) */
     .ocean-hero-backdrop {
       position: relative;
       background-color: #0096C7;
       background-image:
-        linear-gradient(180deg, rgba(0, 150, 199, 0.20) 0%, rgba(0, 180, 216, 0.14) 55%, rgba(0, 119, 182, 0.34) 100%),
-        url('ภาพปก.png'),
-        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+        linear-gradient(180deg, rgba(0, 150, 199, 0.18) 0%, rgba(0, 180, 216, 0.12) 55%, rgba(0, 119, 182, 0.30) 100%),
+        url('ภาพปก.png');
       background-size: cover;
       background-position: center 55%;
+      background-repeat: no-repeat;
       transition: background-image 0.5s ease, background-color 0.5s ease;
     }
 
     body.night-mode .ocean-hero-backdrop {
       background-color: #040D1A;
       background-image:
-        linear-gradient(180deg, rgba(4, 13, 26, 0.36) 0%, rgba(7, 25, 51, 0.28) 55%, rgba(4, 13, 26, 0.66) 100%),
-        url('ภาพปกกลางคืน.png'),
-        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+        linear-gradient(180deg, rgba(4, 13, 26, 0.34) 0%, rgba(7, 25, 51, 0.26) 55%, rgba(4, 13, 26, 0.62) 100%),
+        url('ภาพปกกลางคืน.png');
     }
 
     /* Lower canvas transitions between white (day) and deep midnight blue (night) */
@@ -389,7 +389,8 @@
       color: #FFFFFF;
     }
   </style>
-</head>
+
+  </head>
 <body class="antialiased selection:bg-lagoon-600 selection:text-white">
 
   <!-- ==================== SHARED WAVE DEFINITION ==================== -->
@@ -803,18 +804,19 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER (ORIGINAL DAY STYLE / SOFT SUNLIT YELLOW NIGHT) ==================== -->
+
+  <!-- ==================== FOOTER (FRESH SEA-BLUE DAY / SOFT SUNLIT YELLOW NIGHT) ==================== -->
   <footer class="day-footer-bar night-yellow-bar relative z-10 mt-10 pb-20 sm:pb-16 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <div class="font-bold inline-flex items-center gap-2" data-i18n="footerTag">
+      <div class="font-bold inline-flex items-center gap-2 text-lagoon-900" data-i18n="footerTag">
         <span>Koh Chang Private Car Driver • Trat, Thailand</span>
         <span class="breeze-bubble w-2.5 h-2.5"></span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:opacity-80 transition">LINE</a>
-        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:opacity-80 transition">WhatsApp</a>
-        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:opacity-80 transition">Facebook</a>
-        <a href="tel:+66890000000" class="hover:opacity-80 transition">+66 89 000 0000</a>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-bold text-lagoon-900">
+        <a href="https://line.me/ti/p/~kohchangdrive" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">LINE</a>
+        <a id="footer-wa-link" href="https://wa.me/66890000000" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">WhatsApp</a>
+        <a href="https://m.me/kohchangdrive" target="_blank" rel="noopener" class="hover:text-lagoon-600 transition">Facebook</a>
+        <a href="tel:+66890000000" class="text-coral-600 hover:underline transition">+66 89 000 0000</a>
       </div>
     </div>
   </footer>
@@ -839,10 +841,6 @@
       </a>
     </div>
   </div>
-
-
-
-
 
   <!-- ==================== EASY VISUAL BOOKING POP-UP MODAL ==================== -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-lagoon-900/65 backdrop-blur-xs p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -943,7 +941,7 @@
           <div class="grid grid-cols-3 gap-2.5">
             <button type="button" id="opt-sedan" onclick="pickVehicle('sedan')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
               <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=400&q=75"
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=400&amp;q=75"
                      alt="Sedan private car"
                      class="w-full h-full object-cover" />
               </div>
@@ -956,7 +954,7 @@
 
             <button type="button" id="opt-suv" onclick="pickVehicle('suv')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
               <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=400&q=75"
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=400&amp;q=75"
                      alt="SUV private car"
                      class="w-full h-full object-cover" />
               </div>
@@ -969,7 +967,7 @@
 
             <button type="button" id="opt-van" onclick="pickVehicle('van')" class="p-2 rounded-2xl border border-slate-200 bg-white text-left transition overflow-hidden">
               <div class="w-full h-16 sm:h-20 rounded-xl overflow-hidden bg-slate-100 mb-1.5">
-                <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=400&q=75"
+                <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&amp;fit=crop&amp;w=400&amp;q=75"
                      alt="VIP Van private transfer"
                      class="w-full h-full object-cover" />
               </div>
@@ -1164,10 +1162,6 @@ My ref. she will holding a sign with your name there</textarea>
     <i data-lucide="check" class="w-4 h-4 text-lagoon-200"></i>
     <span id="toast-text">Copied</span>
   </div>
-
-
-
-
 
   <!-- ==================== CLIENT SCRIPT ==================== -->
   <script>
