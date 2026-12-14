@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Koh Chang Private Car Driver | Fresh Island Transfer" />
   <meta property="og:description" content="Private car with local driver in Koh Chang. Pick route, passengers &amp; bags for instant fixed pricing." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&w=1200&q=80" />
 
   <!-- JSON-LD Structured Data for Local SEO -->
   <script type="application/ld+json">
@@ -137,7 +137,7 @@
       color: #C2410C;
     }
 
-    /* Single clean cover image per mode (no overlapping fallback photos) */
+    /* Single clean cover image per mode */
     .ocean-hero-backdrop {
       position: relative;
       background-color: #0096C7;
@@ -845,13 +845,13 @@
   <!-- ==================== EASY VISUAL BOOKING POP-UP MODAL ==================== -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-lagoon-900/65 backdrop-blur-xs p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="bg-white rounded-3xl shadow-2xl border border-lagoon-100 w-full max-w-2xl max-h-[92vh] overflow-y-auto text-lagoon-900">
-      <div class="sticky top-0 z-10 bg-amber-100/95 backdrop-blur-xs px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
+      <div class="sticky top-0 z-20 bg-amber-100/95 backdrop-blur-xs px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
         <div>
           <h3 id="modal-title" data-i18n="modalTitle" class="text-base sm:text-lg font-extrabold text-lagoon-900">
             Koh Chang Private Car Driver
           </h3>
           <p data-i18n="modalSub" class="text-[11px] text-lagoon-900/80 font-semibold">
-            Fill details, pick bags &amp; car photo, copy summary or open voucher
+            Fill details, search map location, copy summary or open voucher
           </p>
         </div>
         <button type="button" onclick="closeBookingModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-white hover:bg-slate-50 flex items-center justify-center text-lagoon-900 transition shadow-2xs">
@@ -983,7 +983,7 @@
           </p>
         </div>
 
-        <!-- 5. Detailed Transfer Fields for Formatted Summary & Voucher -->
+        <!-- 5. Detailed Transfer Fields + Smart Location Search (No API Key Needed) -->
         <div class="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
           <div data-i18n="detailSectionTitle" class="text-[11px] font-extrabold text-lagoon-900">
             5. Trip &amp; Voucher Details
@@ -1022,6 +1022,51 @@
             </div>
           </div>
 
+          <!-- Interactive Location Search with Suggested Dropdown + Optional GPS Button -->
+          <div class="relative bg-white p-2.5 rounded-xl border border-lagoon-200/90 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <label for="place-search-input" data-i18n="lblPlaceSearch" class="text-[10px] font-extrabold text-lagoon-800 inline-flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-coral-500"></i>
+                <span>Search Place / Hotel / Pier (Auto-generates Map Link)</span>
+              </label>
+              <button type="button" onclick="useCurrentLocation()"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-lagoon-50 hover:bg-lagoon-100 border border-lagoon-200 text-[10px] font-extrabold text-lagoon-800 transition">
+                <i data-lucide="locate-fixed" class="w-3 h-3 text-lagoon-600"></i>
+                <span data-i18n="btnUseGps">Use My Location</span>
+              </button>
+            </div>
+
+            <div class="relative">
+              <input type="text" id="place-search-input"
+                     autocomplete="off"
+                     onfocus="handlePlaceSearchInput(this.value)"
+                     oninput="handlePlaceSearchInput(this.value)"
+                     data-i18n-placeholder="phPlaceSearch"
+                     placeholder="Type airport, pier, beach or hotel name..."
+                     class="w-full pl-8 pr-8 py-2 rounded-xl border border-slate-200 bg-lagoon-50/40 text-xs font-semibold text-lagoon-900 focus:outline-none focus:border-lagoon-500 focus:bg-white" />
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <button type="button" id="clear-place-btn" onclick="clearPlaceSearch()" aria-label="Clear search"
+                      class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-[10px]">
+                <i data-lucide="x" class="w-3 h-3"></i>
+              </button>
+            </div>
+
+            <!-- Suggested Places List -->
+            <div id="place-suggestions-box" class="hidden max-h-44 overflow-y-auto rounded-xl border border-lagoon-200 bg-white shadow-lg divide-y divide-slate-100 z-30"></div>
+
+            <!-- Selected Map Preview Chip -->
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-600 pt-0.5">
+              <span id="selected-place-badge" class="truncate font-semibold text-lagoon-700">
+                📍 Selected: Bkk City (Default Map Link)
+              </span>
+              <a id="preview-map-anchor" href="https://maps.app.goo.gl/Zyg41MzFWhDbhChm6" target="_blank" rel="noopener"
+                 class="shrink-0 font-extrabold text-coral-600 hover:underline inline-flex items-center gap-0.5">
+                <span data-i18n="btnOpenMap">Open Map</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div>
               <label for="modal-date" data-i18n="labelDate" class="block text-[10px] font-bold text-slate-500 mb-0.5">Date</label>
@@ -1035,11 +1080,6 @@
               <label for="custom-price-note" data-i18n="lblPriceNote" class="block text-[10px] font-bold text-slate-500 mb-0.5">Payment Note</label>
               <input type="text" id="custom-price-note" value="all inclusive rate/pay cash to driver after the trip" oninput="calculateBooking()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-lagoon-900 focus:outline-none focus:border-lagoon-400" />
             </div>
-          </div>
-
-          <div>
-            <label for="map-link-input" data-i18n="lblMapLink" class="block text-[10px] font-bold text-slate-500 mb-0.5">Google Maps Link</label>
-            <input type="text" id="map-link-input" value="https://maps.app.goo.gl/Zyg41MzFWhDbhChm6" oninput="calculateBooking()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-lagoon-900 focus:outline-none focus:border-lagoon-400" />
           </div>
 
           <div>
@@ -1163,6 +1203,8 @@ My ref. she will holding a sign with your name there</textarea>
     <span id="toast-text">Copied</span>
   </div>
 
+
+
   <!-- ==================== CLIENT SCRIPT ==================== -->
   <script>
     lucide.createIcons();
@@ -1174,6 +1216,8 @@ My ref. she will holding a sign with your name there</textarea>
     if (travelDateEl) travelDateEl.valueAsDate = defaultDate;
     if (modalDateEl) modalDateEl.valueAsDate = defaultDate;
 
+    const DEFAULT_MAP_LINK = 'https://maps.app.goo.gl/Zyg41MzFWhDbhChm6';
+
     const state = {
       lang: 'en',
       isNight: false,
@@ -1183,8 +1227,68 @@ My ref. she will holding a sign with your name there</textarea>
       vehicle: 'suv',
       manualPick: true,
       spot: 'white_sand',
-      mood: 'breeze'
+      mood: 'breeze',
+      selectedPlaceLabel: 'Bkk City (Default Map Link)',
+      selectedMapLink: DEFAULT_MAP_LINK
     };
+
+    const popularPlaces = [
+      {
+        name: 'Suvarnabhumi Airport (BKK) - Exit Gate 3',
+        sub: 'Bangkok Airport • Meeting point 2F',
+        url: 'https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok'
+      },
+      {
+        name: 'Don Mueang Airport (DMK)',
+        sub: 'Bangkok International Airport',
+        url: 'https://www.google.com/maps/search/?api=1&query=Don+Mueang+International+Airport+Bangkok'
+      },
+      {
+        name: 'Bangkok City Center (Sukhumvit / Silom)',
+        sub: 'Bangkok Downtown Area',
+        url: DEFAULT_MAP_LINK
+      },
+      {
+        name: 'Trat Airport (TDX)',
+        sub: 'Trat Province Airport',
+        url: 'https://www.google.com/maps/search/?api=1&query=Trat+Airport+Thailand'
+      },
+      {
+        name: 'Ao Thammachat Pier',
+        sub: 'Koh Chang Ferry Pier, Trat',
+        url: 'https://www.google.com/maps/search/?api=1&query=Ao+Thammachat+Pier+Trat'
+      },
+      {
+        name: 'White Sand Beach, Koh Chang',
+        sub: 'West Coast Beach • Koh Chang',
+        url: 'https://www.google.com/maps/search/?api=1&query=White+Sand+Beach+Koh+Chang'
+      },
+      {
+        name: 'Klong Prao Beach, Koh Chang',
+        sub: 'Resort & Beach Area • Koh Chang',
+        url: 'https://www.google.com/maps/search/?api=1&query=Klong+Prao+Beach+Koh+Chang'
+      },
+      {
+        name: 'Kai Bae Beach, Koh Chang',
+        sub: 'Beach & Viewpoint • Koh Chang',
+        url: 'https://www.google.com/maps/search/?api=1&query=Kai+Bae+Beach+Koh+Chang'
+      },
+      {
+        name: 'Bang Bao Fishing Village, Koh Chang',
+        sub: 'South Pier Village • Koh Chang',
+        url: 'https://www.google.com/maps/search/?api=1&query=Bang+Bao+Village+Koh+Chang'
+      },
+      {
+        name: 'Pattaya Beach / Central Pattaya',
+        sub: 'Chonburi Coastal City',
+        url: 'https://www.google.com/maps/search/?api=1&query=Central+Pattaya+Chonburi'
+      },
+      {
+        name: 'U-Tapao Rayong-Pattaya Airport (UTP)',
+        sub: 'Eastern Airport',
+        url: 'https://www.google.com/maps/search/?api=1&query=U-Tapao+International+Airport'
+      }
+    ];
 
     const translations = {
       en: {
@@ -1252,7 +1356,7 @@ My ref. she will holding a sign with your name there</textarea>
         btnBook: 'Book',
         footerTag: 'Koh Chang Private Car Driver • Trat, Thailand',
         modalTitle: 'Koh Chang Private Car Driver',
-        modalSub: 'Fill details, pick bags & car photo, copy summary or open voucher',
+        modalSub: 'Fill details, search map location, copy summary or open voucher',
         stepGuestsBags: '3. Tap Guests & Bags',
         bagVisualTitle: 'Your Bags:',
         noBagsText: 'No bags selected',
@@ -1263,8 +1367,10 @@ My ref. she will holding a sign with your name there</textarea>
         lblCarPlate: 'Car Model & Plate',
         lblCustomPickup: 'Pickup Location',
         lblCustomDropoff: 'Drop-off Location',
+        lblPlaceSearch: 'Search Place / Hotel / Pier (Auto Map Link)',
+        btnUseGps: 'Use My Location',
+        btnOpenMap: 'Open Map',
         lblPriceNote: 'Payment Note',
-        lblMapLink: 'Google Maps Link',
         lblMeetingNote: 'Meeting Point & Sign Note',
         labelTime: 'Pick-up Time',
         labelPax: 'Passengers',
@@ -1356,7 +1462,7 @@ My ref. she will holding a sign with your name there</textarea>
         btnBook: 'จอง',
         footerTag: 'เกาะช้าง รถส่วนตัวพร้อมคนขับ • จ.ตราด',
         modalTitle: 'จองรถส่วนตัวพร้อมคนขับ เกาะช้าง',
-        modalSub: 'กรอกข้อมูล เลือกกระเป๋าและรูปรถ ก๊อปข้อความหรือเปิดใบจองได้เลย',
+        modalSub: 'กรอกข้อมูล ค้นหาจุดแผนที่ ก๊อปข้อความหรือเปิดใบจองได้เลย',
         stepGuestsBags: '3. กดเลือกจำนวนคน & กระเป๋า',
         bagVisualTitle: 'กระเป๋าของคุณ:',
         noBagsText: 'ไม่มีกระเป๋า',
@@ -1367,8 +1473,10 @@ My ref. she will holding a sign with your name there</textarea>
         lblCarPlate: 'รุ่นรถ & ทะเบียน',
         lblCustomPickup: 'จุดรับ',
         lblCustomDropoff: 'จุดส่ง',
+        lblPlaceSearch: 'ค้นหาสถานที่ / โรงแรม / ท่าเรือ (สร้างลิงก์แผนที่อัตโนมัติ)',
+        btnUseGps: 'ใช้ตำแหน่งปัจจุบัน',
+        btnOpenMap: 'เปิดแผนที่',
         lblPriceNote: 'เงื่อนไขราคา / การชำระเงิน',
-        lblMapLink: 'ลิงก์ Google Maps',
         lblMeetingNote: 'จุดนัดพบ & ป้ายชื่อ',
         labelTime: 'เวลารับ',
         labelPax: 'ผู้โดยสาร',
@@ -1491,6 +1599,171 @@ My ref. she will holding a sign with your name there</textarea>
       island_charter: 900
     };
 
+    let nominatimTimer;
+
+    function handlePlaceSearchInput(queryText) {
+      const clearBtn = document.getElementById('clear-place-btn');
+      const box = document.getElementById('place-suggestions-box');
+      const q = (queryText || '').trim();
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', q.length === 0);
+      }
+
+      const localMatches = popularPlaces.filter(item => {
+        if (!q) return true;
+        const low = q.toLowerCase();
+        return item.name.toLowerCase().includes(low) || item.sub.toLowerCase().includes(low);
+      });
+
+      renderPlaceSuggestions(localMatches, q ? 'Searching map...' : 'Popular destinations');
+
+      clearTimeout(nominatimTimer);
+      if (q.length >= 2) {
+        nominatimTimer = setTimeout(() => {
+          fetchMapSuggestions(q, localMatches);
+        }, 320);
+      }
+    }
+
+    function renderPlaceSuggestions(items, headerLabel) {
+      const box = document.getElementById('place-suggestions-box');
+      if (!box) return;
+
+      if (!items || items.length === 0) {
+        box.innerHTML = `<div class="px-3 py-2.5 text-[11px] text-slate-500">No matching place found. Try another keyword.</div>`;
+        box.classList.remove('hidden');
+        return;
+      }
+
+      const safeItems = items.slice(0, 7);
+      let html = `<div class="px-3 py-1.5 bg-lagoon-50 text-[10px] font-extrabold text-lagoon-800 uppercase tracking-wider">${headerLabel}</div>`;
+      safeItems.forEach((p, idx) => {
+        html += `
+          <button type="button" data-place-idx="${idx}" class="place-suggest-item w-full text-left px-3 py-2 hover:bg-amber-50 flex items-start justify-between gap-2 transition">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-lagoon-900 truncate">📍 ${p.name}</div>
+              <div class="text-[10px] text-slate-500 truncate">${p.sub}</div>
+            </div>
+            <span class="shrink-0 text-[10px] font-extrabold text-lagoon-600 bg-lagoon-50 px-2 py-0.5 rounded-full">Select</span>
+          </button>
+        `;
+      });
+
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+
+      box.querySelectorAll('.place-suggest-item').forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          chooseSuggestedPlace(safeItems[i]);
+        });
+      });
+    }
+
+    async function fetchMapSuggestions(q, localMatches) {
+      try {
+        const endpoint = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=th&q=${encodeURIComponent(q)}`;
+        const res = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const remotePlaces = data.map(d => {
+          const shortName = (d.display_name || q).split(',').slice(0, 2).join(',').trim();
+          const lat = d.lat;
+          const lon = d.lon;
+          const mapUrl = lat && lon
+            ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shortName)}`;
+          return {
+            name: shortName,
+            sub: (d.display_name || '').split(',').slice(2, 4).join(',').trim() || 'Thailand',
+            url: mapUrl
+          };
+        });
+
+        renderPlaceSuggestions([...localMatches.slice(0, 3), ...remotePlaces], 'Suggested locations');
+      } catch (err) {
+        // Keep local suggestions silently if offline or rate-limited
+      }
+    }
+
+    function chooseSuggestedPlace(place) {
+      const searchInput = document.getElementById('place-search-input');
+      const dropoffInput = document.getElementById('custom-dropoff');
+      const box = document.getElementById('place-suggestions-box');
+
+      if (searchInput) searchInput.value = place.name;
+      if (dropoffInput) dropoffInput.value = place.name;
+
+      state.selectedPlaceLabel = place.name;
+      state.selectedMapLink = place.url;
+
+      updateMapPreviewUI();
+      if (box) box.classList.add('hidden');
+      calculateBooking();
+      showToast(state.lang === 'en' ? `Selected: ${place.name}` : `เลือกจุดหมาย: ${place.name}`);
+    }
+
+    function clearPlaceSearch() {
+      const searchInput = document.getElementById('place-search-input');
+      const clearBtn = document.getElementById('clear-place-btn');
+      const box = document.getElementById('place-suggestions-box');
+      if (searchInput) searchInput.value = '';
+      if (clearBtn) clearBtn.classList.add('hidden');
+      if (box) box.classList.add('hidden');
+      state.selectedPlaceLabel = 'Bkk City (Default Map Link)';
+      state.selectedMapLink = DEFAULT_MAP_LINK;
+      updateMapPreviewUI();
+      calculateBooking();
+    }
+
+    function useCurrentLocation() {
+      if (!navigator.geolocation) {
+        showToast(state.lang === 'en' ? 'Geolocation is not supported on this device.' : 'อุปกรณ์นี้ไม่รองรับการระบุตำแหน่งค่ะ');
+        return;
+      }
+
+      showToast(state.lang === 'en' ? 'Getting current location...' : 'กำลังดึงตำแหน่งปัจจุบัน...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const gpsLabel = `Current GPS (${lat}, ${lng})`;
+          const gpsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+          const searchInput = document.getElementById('place-search-input');
+          const dropoffInput = document.getElementById('custom-dropoff');
+          const box = document.getElementById('place-suggestions-box');
+
+          if (searchInput) searchInput.value = gpsLabel;
+          if (dropoffInput) dropoffInput.value = gpsLabel;
+          if (box) box.classList.add('hidden');
+
+          state.selectedPlaceLabel = gpsLabel;
+          state.selectedMapLink = gpsUrl;
+          updateMapPreviewUI();
+          calculateBooking();
+          showToast(state.lang === 'en' ? 'Current location pinned!' : 'ปักหมุดตำแหน่งปัจจุบันแล้วค่ะ');
+        },
+        () => {
+          showToast(state.lang === 'en' ? 'Location permission denied or unavailable.' : 'ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่งค่ะ');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function updateMapPreviewUI() {
+      const badge = document.getElementById('selected-place-badge');
+      const anchor = document.getElementById('preview-map-anchor');
+      if (badge) {
+        badge.textContent = `📍 ${state.selectedPlaceLabel}`;
+      }
+      if (anchor) {
+        anchor.href = state.selectedMapLink || DEFAULT_MAP_LINK;
+      }
+    }
+
     function updateBrandTexts() {
       const dict = translations[state.lang];
       const accentEl = document.getElementById('brand-accent');
@@ -1601,6 +1874,11 @@ My ref. she will holding a sign with your name there</textarea>
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
       });
 
       ['pickup-select', 'modal-pickup'].forEach(id => {
@@ -1791,7 +2069,7 @@ My ref. she will holding a sign with your name there</textarea>
       const carPlateVal = (document.getElementById('car-plate')?.value || '').trim() || 'Innova 2กน 4163';
       const pickupVal = (document.getElementById('custom-pickup')?.value || '').trim() || (pickupEl?.selectedOptions[0]?.text || 'Bkk airport');
       const dropoffVal = (document.getElementById('custom-dropoff')?.value || '').trim() || (dropoffEl?.selectedOptions[0]?.text || 'Bkk City');
-      const mapLinkVal = (document.getElementById('map-link-input')?.value || '').trim();
+      const mapLinkVal = (state.selectedMapLink || DEFAULT_MAP_LINK).trim();
       const priceNoteVal = (document.getElementById('custom-price-note')?.value || '').trim() || 'all inclusive rate/pay cash to driver after the trip';
       const meetingNoteVal = (document.getElementById('meeting-point-input')?.value || '').trim();
       const dateVal = (document.getElementById('modal-date')?.value || '').trim();
@@ -1885,6 +2163,7 @@ My ref. she will holding a sign with your name there</textarea>
       if (modalPickup && pickupEl) modalPickup.value = pickupEl.value;
       if (modalDropoff && dropoffEl) modalDropoff.value = dropoffEl.value;
       if (modalDate && travelDateEl) modalDate.value = travelDateEl.value;
+      updateMapPreviewUI();
       calculateBooking();
 
       const modal = document.getElementById('booking-modal');
