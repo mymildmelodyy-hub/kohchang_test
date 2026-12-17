@@ -7,7 +7,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>Koh Chang Private Car Driver | Taxi koh chang (Mr.Jang taxi)</title>
   <meta name="description" content="Private car with local driver for Koh Chang, Trat Airport, Pattaya, Bangkok, BKK Airport &amp; Hua Hin by Taxi koh chang (Mr.Jang taxi). Fixed all-inclusive fares with gas &amp; tolls included." />
-  <meta name="keywords" content="Koh Chang private car driver, Taxi koh chang, Mr.Jang taxi, Koh Chang taxi fare, Trat Airport to Koh Chang, Bangkok to Koh Chang, Pattaya to Koh Chang, รถส่วนตัวพร้อมคนขับ เกาะช้าง" />
+  <meta name="keywords" content="Koh Chang private car driver, Taxi koh chang, Mr.Jang taxi, Koh Chang taxi fare, Trat Airport to Koh Chang, Bangkok to Koh Chang, Pattaya to Koh Chang, Day hire Koh Chang, รถส่วนตัวพร้อมคนขับ เกาะช้าง" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0096C7" />
 
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Taxi koh chang (Mr.Jang taxi)" />
   <meta property="og:title" content="Koh Chang Private Car Driver | Taxi koh chang (Mr.Jang taxi)" />
-  <meta property="og:description" content="Reliable, comfortable private car &amp; VIP mini van transfers across Koh Chang, Trat Airport, Pattaya, Bangkok &amp; Hua Hin. Gas &amp; tolls included." />
+  <meta property="og:description" content="Reliable, comfortable private car &amp; VIP mini van transfers and day hire across Koh Chang, Trat Airport, Pattaya, Bangkok &amp; Hua Hin. Gas &amp; tolls included." />
   <meta property="og:image" content="ภาพปก.png" />
 
   <!-- Preload Hero Cover for Fast First Paint -->
@@ -29,7 +29,7 @@
     "@id": "#taxiservice",
     "name": "Taxi koh chang (Mr.jang taxi)",
     "alternateName": "Mr.Jang taxi",
-    "description": "Private car, SUV, MPV and VIP mini van transfer service with local driver covering Koh Chang, Trat Airport, Pattaya, Bangkok, BKK Airport and Hua Hin.",
+    "description": "Private car, SUV, MPV, VIP mini van transfer and 10-12 hrs day hire service with local driver covering Koh Chang, Trat Airport, Pattaya, Bangkok, BKK Airport and Hua Hin. Gas and tolls included.",
     "areaServed": [
       { "@type": "Place", "name": "Koh Chang, Trat, Thailand" },
       { "@type": "Place", "name": "Trat Airport (TDX), Thailand" },
@@ -109,7 +109,6 @@
   </script>
 
   <style>
-    /* Base canvas: White in Day, deep midnight blue in Night */
     body {
       background-color: #FFFFFF;
       color: #03254C;
@@ -123,7 +122,6 @@
       color: #E2F1FF;
     }
 
-    /* Day Header & Footer: Fresh sea-blue & crisp white */
     .day-header-bar {
       background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
@@ -136,7 +134,6 @@
       border-top: 1px solid #A5F3FC;
     }
 
-    /* Night Header & Footer: Soft sunlight pale yellow */
     body.night-mode .night-yellow-bar {
       background: linear-gradient(120deg, #FEFCE8 0%, #FEF9C3 55%, #FEF08A 100%) !important;
       border-color: rgba(250, 204, 21, 0.45) !important;
@@ -153,7 +150,6 @@
       color: #C2410C;
     }
 
-    /* Hero Cover Image per Day / Night Mode */
     .ocean-hero-backdrop {
       position: relative;
       background-color: #0096C7;
@@ -173,7 +169,6 @@
         url('ภาพปกกลางคืน.png');
     }
 
-    /* Full-width Parallax Island Section ("เกาะเหลายา.png" / "เกาะเหลายาสอง.png") */
     .full-parallax-island {
       position: relative;
       width: 100%;
@@ -200,7 +195,6 @@
       }
     }
 
-    /* Lower canvas transitions between white (day) and deep midnight blue (night) */
     .white-lower-canvas {
       background-color: #FFFFFF;
       position: relative;
@@ -212,7 +206,6 @@
       background-color: #040D1A;
     }
 
-    /* Night mode: Fresh Pearl-White & Soft Ivory cards, tables, story box & inputs */
     body.night-mode .theme-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%) !important;
       color: #03254C !important;
@@ -270,7 +263,6 @@
       background-color: #F0F9FF !important;
     }
 
-    /* Rolling wave divider directly below the hero section */
     .bottom-waves {
       position: relative;
       width: 100%;
@@ -304,7 +296,6 @@
       100% { transform: translate3d(85px, 0, 0); }
     }
 
-    /* Sunlit yellow Koh Chang title with safe descender & Thai vowel spacing */
     @keyframes goldShimmer {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -339,7 +330,6 @@
       will-change: transform;
     }
 
-    /* Fresh animated section headings */
     @keyframes headingWaveFloat {
       0%, 100% { transform: translate3d(0, 0, 0); }
       50% { transform: translate3d(0, -4px, 0); }
@@ -370,7 +360,6 @@
       color: transparent;
     }
 
-    /* Crisp, lightweight sea-water bubbles (select accents only for fast rendering) */
     @keyframes bubblePulse {
       0%, 100% {
         transform: scale(0.94);
@@ -420,7 +409,6 @@
       filter: saturate(1.22) contrast(1.04) brightness(1.03);
     }
 
-    /* Fresh crystal sea-blue sticky bottom bar */
     .sea-bottom-bar {
       background: rgba(236, 254, 255, 0.94);
       backdrop-filter: blur(12px);
@@ -457,10 +445,14 @@
       background: linear-gradient(135deg, #93C5FD 0%, #0369A1 100%);
       color: #FFFFFF;
     }
+
+    /* เร่งการแสดงผลส่วนที่อยู่ใต้หน้าจอแรก */
+    #story, #beaches, #parallax-island, footer {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 650px;
+    }
   </style>
-
-
-  </head>
+</head>
 <body class="antialiased selection:bg-lagoon-600 selection:text-white">
 
   <!-- ==================== SHARED WAVE DEFINITION ==================== -->
@@ -487,7 +479,7 @@
         </div>
       </a>
 
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-bold text-lagoon-900/85">
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-sm font-bold text-lagoon-900/85">
         <a href="#official-page" data-i18n="navPage" class="hover:text-coral-600 transition">Page</a>
         <a href="#why-us" data-i18n="navWhyUs" class="hover:text-coral-600 transition">How We Work</a>
         <a href="#routes" data-i18n="navRoutes" class="hover:text-coral-600 transition">Rates</a>
@@ -495,7 +487,7 @@
         <a href="#beaches" data-i18n="navBeaches" class="hover:text-coral-600 transition">Beaches &amp; Isles</a>
       </nav>
 
-      <div class="hidden md:flex items-center gap-2.5">
+      <div class="hidden md:flex items-center gap-2">
         <button type="button" onclick="toggleDayNight()" id="desktop-theme-btn" aria-label="Toggle Day/Night Mode"
                 class="w-9 h-9 rounded-full bg-lagoon-50 border border-lagoon-200 text-lagoon-900 hover:bg-lagoon-100 flex items-center justify-center transition">
           <i data-lucide="moon" id="desktop-theme-icon" class="w-4 h-4"></i>
@@ -504,6 +496,12 @@
         <div class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200" role="group" aria-label="Language Switcher">
           <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition">
             EN
+          </button>
+          <button type="button" id="lang-fr-btn" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition">
+            FR
+          </button>
+          <button type="button" id="lang-de-btn" onclick="setLanguage('de')" class="px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition">
+            DE
           </button>
           <button type="button" id="lang-th-btn" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition">
             ไทย
@@ -531,13 +529,19 @@
         <a href="#beaches" onclick="closeMobileMenu()" data-i18n="navBeaches" class="px-3.5 py-2.5 rounded-2xl text-lagoon-900 hover:bg-lagoon-50 transition">Beaches &amp; Isles</a>
       </div>
 
-      <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
+      <div class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center p-1 rounded-full bg-lagoon-50 border border-lagoon-200" role="group" aria-label="Mobile Language Switcher">
-          <button type="button" id="m-lang-en-btn" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition">
-            English (EN)
+          <button type="button" id="m-lang-en-btn" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition">
+            EN
           </button>
-          <button type="button" id="m-lang-th-btn" onclick="setLanguage('th')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition">
-            ภาษาไทย
+          <button type="button" id="m-lang-fr-btn" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition">
+            FR
+          </button>
+          <button type="button" id="m-lang-de-btn" onclick="setLanguage('de')" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition">
+            DE
+          </button>
+          <button type="button" id="m-lang-th-btn" onclick="setLanguage('th')" class="px-2.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition">
+            ไทย
           </button>
         </div>
 
@@ -556,7 +560,7 @@
   </header>
 
   <main class="relative z-10">
-    <!-- ==================== HERO SECTION (AUTO BY TIME: 22:00-05:59 NIGHT / 06:00-21:59 DAY) ==================== -->
+    <!-- ==================== HERO SECTION ==================== -->
     <section class="ocean-hero-backdrop text-white pt-10 sm:pt-14">
       <span class="foam-bubble w-5 h-5 top-8 right-10" style="animation-delay: 0.2s;"></span>
       <span class="foam-bubble w-3.5 h-3.5 top-20 left-12" style="animation-delay: 1.5s;"></span>
@@ -576,7 +580,7 @@
           </h1>
 
           <p data-i18n="heroDesc" class="mt-3 text-sm sm:text-base text-white font-semibold max-w-xl mx-auto drop-shadow-xs">
-            Reliable, comfortable &amp; clear fixed fares across Koh Chang, Trat Airport, Pattaya, Bangkok &amp; Hua Hin.
+            Reliable, comfortable &amp; clear fixed fares across Koh Chang, Trat Airport, Pattaya, Bangkok &amp; Hua Hin. Gas &amp; tolls included.
           </p>
         </div>
 
@@ -594,6 +598,7 @@
                 <option value="koh_chang_bkk_city">Koh Chang ⇄ BKK City</option>
                 <option value="pattaya_bkk_airport">Pattaya ⇄ BKK Airport</option>
                 <option value="huahin_bkk_airport">Hua Hin ⇄ BKK Airport</option>
+                <option value="day_hire_10_12h">Day Hire (10–12 hrs)</option>
               </select>
             </div>
 
@@ -665,7 +670,7 @@
     <section id="official-page" class="white-lower-canvas pt-10 pb-12 sm:pt-12 sm:pb-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
 
-        <!-- 1. Official Facebook Page & Direct Contact (Placed High for Trust) -->
+        <!-- 1. Official Facebook Page & Direct Contact -->
         <article class="relative theme-story-box bg-gradient-to-br from-lagoon-50/90 via-white to-amber-50/70 rounded-3xl border border-lagoon-200/80 shadow-float p-5 sm:p-8">
           <span class="foam-bubble w-4 h-4 top-4 right-6" style="animation-delay: 0.5s;"></span>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -690,7 +695,7 @@
               </h2>
 
               <p data-i18n="pageQuote" class="theme-muted text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                "All of the things you needs in Koh Chang is here!! Experienced local drivers, clean cars, and fair fixed prices."
+                "All of the things you needs in Koh Chang is here!! Experienced local drivers, clean cars, and fair fixed prices. Gas &amp; tolls included."
               </p>
 
               <div class="grid grid-cols-1 gap-2">
@@ -714,8 +719,7 @@
           </div>
         </article>
 
-
-        <!-- 2. How We Work & Fleet Showcase (Placed Before Tourist Beaches) -->
+        <!-- 2. How We Work -->
         <div id="why-us" class="space-y-10">
           <div class="text-center max-w-2xl mx-auto">
             <span data-i18n="whyPill" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-lagoon-900 text-xs font-extrabold mb-2">
@@ -739,7 +743,7 @@
               </div>
               <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-lagoon-50 text-lagoon-700 text-[10px] font-extrabold mb-1">1–2 Days Before</span>
+                  <span data-i18n="stepTag1" class="inline-block px-2.5 py-0.5 rounded-full bg-lagoon-50 text-lagoon-700 text-[10px] font-extrabold mb-1">1–2 Days Before</span>
                   <h3 data-i18n="work1Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">1. Re-Confirm Deal &amp; Name Sign</h3>
                   <p data-i18n="work1Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
                     We double-check your booking 1–2 days before travel and prepare your name sign plate at the exit gate when needed.
@@ -757,10 +761,10 @@
               </div>
               <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-lagoon-900 text-[10px] font-extrabold mb-1">1 Day Before</span>
+                  <span data-i18n="stepTag2" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-lagoon-900 text-[10px] font-extrabold mb-1">1 Day Before</span>
                   <h3 data-i18n="work2Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">2. Driver &amp; Car Update + Bag Care</h3>
                   <p data-i18n="work2Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
-                    Receive your driver's name, car model, and license plate 1 day prior—plus hands-on help loading luggage neatly.
+                    Receive your driver name, car model, and license plate 1 day prior—plus hands-on help loading luggage neatly.
                   </p>
                 </div>
               </div>
@@ -775,7 +779,7 @@
               </div>
               <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-lagoon-50 text-lagoon-700 text-[10px] font-extrabold mb-1">30 Mins Before</span>
+                  <span data-i18n="stepTag3" class="inline-block px-2.5 py-0.5 rounded-full bg-lagoon-50 text-lagoon-700 text-[10px] font-extrabold mb-1">30 Mins Before</span>
                   <h3 data-i18n="work3Title" class="theme-heading-dark text-base font-extrabold text-lagoon-900">3. 30-Min Arrival Photo Update</h3>
                   <p data-i18n="work3Desc" class="theme-muted text-xs text-slate-600 leading-relaxed mt-1">
                     We send a live photo once our driver arrives at your hotel or pick-up point 30 minutes early—so you travel stress-free.
@@ -884,7 +888,7 @@
           </div>
         </div>
 
-        <!-- 3. Official Fare Rates & Multi-Language Fare Posters -->
+        <!-- 3. Official Fare Rates (No Poster Images Below Notes) -->
         <div id="routes" class="space-y-6 pt-2">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -913,6 +917,10 @@
             <button type="button" id="rate-tab-airport" onclick="setRateTab('airport')"
                     class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-900 border border-lagoon-200 hover:bg-lagoon-100 transition">
               <span data-i18n="rateTabAirport">Pattaya &amp; Hua Hin ⇄ BKK Airport</span>
+            </button>
+            <button type="button" id="rate-tab-dayhire" onclick="setRateTab('dayhire')"
+                    class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-lagoon-50 text-lagoon-900 border border-lagoon-200 hover:bg-lagoon-100 transition">
+              <span data-i18n="rateTabDayHire">Day Hire (10–12 hrs)</span>
             </button>
           </div>
 
@@ -1045,32 +1053,42 @@
             </table>
           </div>
 
-          <div class="theme-subcard bg-amber-50/90 border border-amber-200 rounded-2xl p-4 text-xs text-lagoon-900 space-y-1">
-            <div class="font-extrabold">📌 Important Fare Notes:</div>
-            <p class="font-semibold">• +100 THB / person applies on top of listed Koh Chang rates during High Season (1 Oct 2026 – 31 May 2027) and mini van rates above.</p>
-            <p class="font-semibold">• MPV and Comfort Sedan (Camry) are the exact same price • Gas and toll fees are already included.</p>
-            <p class="text-slate-600">• Monsoon weather can be unpredictable—for airport transfers, please allow extra travel time.</p>
+          <div id="table-panel-dayhire" class="hidden theme-card bg-white rounded-3xl border border-lagoon-100 shadow-float overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="theme-table-head bg-lagoon-50 border-b border-lagoon-100 text-xs font-extrabold text-lagoon-900">
+                  <th data-i18n="thDayHirePkg" class="py-3.5 px-4">Service Package</th>
+                  <th class="py-3.5 px-3 text-center">Sedan</th>
+                  <th class="py-3.5 px-3 text-center">SUV</th>
+                  <th class="py-3.5 px-3 text-center">Van</th>
+                  <th data-i18n="thAction" class="py-3.5 px-4 text-right">Book</th>
+                </tr>
+              </thead>
+              <tbody class="theme-table-body divide-y divide-slate-100 text-xs sm:text-sm font-medium">
+                <tr class="hover:bg-lagoon-50/50 transition">
+                  <td data-i18n="dayHireRowLabel" class="theme-heading-dark py-3 px-4 font-bold text-lagoon-900">Day Hire (10–12 hrs)</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿3,500</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿4,500</td>
+                  <td class="py-3 px-3 text-center text-lagoon-700 font-bold">฿5,500</td>
+                  <td class="py-3 px-4 text-right">
+                    <button type="button" onclick="openBookingWithRoute('day_hire_10_12h', 'white_sand')" data-i18n="btnBook" class="px-3 py-1.5 rounded-xl bg-lagoon-500 hover:bg-lagoon-600 text-white text-xs font-bold transition">Book</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-            <div class="theme-card bg-white rounded-3xl p-3 border border-lagoon-100 shadow-float">
-              <img src="881056311_122116321689327180_7661518076827909399_n.jpg"
-                   alt="Koh Chang Taxi fare rate poster English"
-                   loading="lazy" decoding="async"
-                   class="w-full rounded-2xl object-contain" />
-            </div>
-            <div class="theme-card bg-white rounded-3xl p-3 border border-lagoon-100 shadow-float">
-              <img src="913113526_122117644551327180_8316783237743561139_n.jpg"
-                   alt="Koh Chang Taxi Tarif German and French poster"
-                   loading="lazy" decoding="async"
-                   class="w-full rounded-2xl object-contain" />
-            </div>
+          <div class="theme-subcard bg-amber-50/90 border border-amber-200 rounded-2xl p-4 text-xs text-lagoon-900 space-y-1">
+            <div data-i18n="fareNotesTitle" class="font-extrabold">📌 Important Fare Notes:</div>
+            <p data-i18n="fareNote1" class="font-semibold">• +100 THB / person applies on top of listed Koh Chang rates during High Season (1 Oct 2026 – 31 May 2027) and mini van rates above.</p>
+            <p data-i18n="fareNote2" class="font-semibold">• MPV and Comfort Sedan (Camry) are the exact same price • Gas and toll fees are already included.</p>
+            <p data-i18n="fareNoteDayHire" class="font-semibold">• Day hire (10–12 hrs): Sedan ฿3,500 / SUV ฿4,500 / Van ฿5,500 (gas &amp; tolls included).</p>
+            <p data-i18n="fareNote3" class="text-slate-600">• Monsoon weather can be unpredictable—for airport transfers, please allow extra travel time.</p>
           </div>
         </div>
 
       </div>
     </section>
-
     <!-- ==================== LOWER SECTION: ISLAND STORY & BEACHES / ISLES GALLERY ==================== -->
     <section id="story" class="white-lower-canvas py-12 sm:py-16 border-t border-lagoon-100/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
@@ -1148,7 +1166,7 @@
           </div>
         </article>
 
-        <!-- Beaches & Isles Gallery (All .png Destination Photos) -->
+        <!-- Beaches & Isles Gallery -->
         <div id="beaches" class="relative pt-2">
           <span class="foam-bubble w-5 h-5 top-1 right-10" style="animation-delay: 0.2s;"></span>
           <span class="foam-bubble w-3.5 h-3.5 top-8 right-24" style="animation-delay: 1.6s;"></span>
@@ -1337,7 +1355,7 @@
       </div>
     </section>
 
-    <!-- ==================== FULL-WIDTH PARALLAX SECTION AT BOTTOM ("เกาะเหลายา.png") ==================== -->
+    <!-- ==================== FULL-WIDTH PARALLAX SECTION AT BOTTOM ==================== -->
     <section id="parallax-island" class="full-parallax-island py-20 sm:py-28 text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
         <div class="relative max-w-2xl mx-auto bg-lagoon-950/55 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-9 shadow-float space-y-4">
@@ -1372,9 +1390,7 @@
     </section>
   </main>
 
-
-  ```html
-  <!-- ==================== FOOTER (FRESH SEA-BLUE DAY / SOFT SUNLIT YELLOW NIGHT) ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="day-footer-bar night-yellow-bar relative z-10 mt-10 pb-20 sm:pb-16 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="font-bold inline-flex items-center gap-2 text-lagoon-900" data-i18n="footerTag">
@@ -1429,7 +1445,6 @@
       </div>
 
       <div class="p-4 sm:p-5 space-y-4">
-        <!-- 1. Route & Destination Dropdowns -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label for="modal-pickup" data-i18n="labelFrom" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. Route / From</label>
@@ -1440,6 +1455,7 @@
               <option value="koh_chang_bkk_city">Koh Chang ⇄ BKK City</option>
               <option value="pattaya_bkk_airport">Pattaya ⇄ BKK Airport</option>
               <option value="huahin_bkk_airport">Hua Hin ⇄ BKK Airport</option>
+              <option value="day_hire_10_12h">Day Hire (10–12 hrs)</option>
             </select>
           </div>
           <div>
@@ -1455,7 +1471,6 @@
           </div>
         </div>
 
-        <!-- 2. Passengers + Visual Bag Icons + High Season Toggle -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <span data-i18n="stepGuestsBags" class="text-[11px] font-extrabold text-slate-600">3. Tap Guests &amp; Bags</span>
@@ -1509,7 +1524,6 @@
           </div>
         </div>
 
-        <!-- 3. All 7 Vehicle & Seat Configurations with Real Photos -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span data-i18n="labelVehicle" class="text-[11px] font-extrabold text-slate-600">4. Tap Car Photo to Choose Model</span>
@@ -1598,7 +1612,6 @@
           </p>
         </div>
 
-        <!-- 5. Detailed Transfer Fields + Search OR Paste Any Google Maps Link Directly -->
         <div class="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
           <div data-i18n="detailSectionTitle" class="text-[11px] font-extrabold text-lagoon-900">
             5. Trip &amp; Voucher Details
@@ -1637,7 +1650,6 @@
             </div>
           </div>
 
-          <!-- Search Place OR Paste Any Google Maps Link Directly -->
           <div class="relative bg-white p-2.5 rounded-xl border border-lagoon-200/90 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <label for="place-search-input" data-i18n="lblPlaceSearch" class="text-[10px] font-extrabold text-lagoon-800 inline-flex items-center gap-1">
@@ -1703,7 +1715,6 @@ My ref. she will holding a sign with your name there</textarea>
           </div>
         </div>
 
-        <!-- Live Formatted Summary Box + Copy & Voucher Actions -->
         <div class="bg-gradient-to-r from-amber-100/80 via-lagoon-50 to-lagoon-100/80 p-3.5 rounded-2xl border border-lagoon-200 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -1730,7 +1741,6 @@ My ref. she will holding a sign with your name there</textarea>
           </div>
         </div>
 
-        <!-- Send Booking Buttons -->
         <div>
           <p data-i18n="sendPrompt" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
             Book Now Via
@@ -1816,8 +1826,7 @@ My ref. she will holding a sign with your name there</textarea>
     <i data-lucide="check" class="w-4 h-4 text-lagoon-200"></i>
     <span id="toast-text">Copied</span>
   </div>
-
-<!-- ==================== CLIENT SCRIPT ==================== -->
+  <!-- ==================== CLIENT SCRIPT ==================== -->
   <script>
     lucide.createIcons();
 
@@ -1914,7 +1923,7 @@ My ref. she will holding a sign with your name there</textarea>
         heroPillNight: 'Mr.Jang taxi Night • Private Car + Local Driver',
         heroKohChang: 'Koh Chang',
         heroPrivateDriver: 'Private Car Driver',
-        heroDesc: 'Reliable, comfortable & clear fixed fares across Koh Chang, Trat Airport, Pattaya, Bangkok & Hua Hin.',
+        heroDesc: 'Reliable, comfortable & clear fixed fares across Koh Chang, Trat Airport, Pattaya, Bangkok & Hua Hin. Gas & tolls included.',
         callShort: 'Call',
         labelFrom: '1. Route / From',
         labelTo: '2. Koh Chang Beach / Zone',
@@ -1926,12 +1935,15 @@ My ref. she will holding a sign with your name there</textarea>
         spotSon: 'Klong Son',
         spotKae: 'Kai Bae',
         pageBadge: 'Official Verified Page',
-        pageQuote: '"All of the things you needs in Koh Chang is here!! Experienced local drivers, clean cars, and fair fixed prices."',
+        pageQuote: '"All of the things you needs in Koh Chang is here!! Experienced local drivers, clean cars, and fair fixed prices. Gas & tolls included."',
         btnFbPage: 'Visit Facebook Page',
         btnLineChat: 'Chat on LINE',
         whyPill: 'Standard Process & Care',
         whyHeading: 'How We Work After Your Trip Is Confirmed',
         whySub: 'Clear updates before pick-up, name sign meet-and-greet, and helpful luggage care every trip.',
+        stepTag1: '1–2 Days Before',
+        stepTag2: '1 Day Before',
+        stepTag3: '30 Mins Before',
         work1Title: '1. Re-Confirm Deal & Name Sign',
         work1Desc: 'We double-check your booking 1–2 days before travel and prepare your name sign plate at the exit gate when needed.',
         work2Title: '2. Driver & Car Update + Bag Care',
@@ -1959,9 +1971,17 @@ My ref. she will holding a sign with your name there</textarea>
         rateTabCars: 'Koh Chang Cars (Sedan / MPV / SUV)',
         rateTabVans: 'Koh Chang Mini Vans (8–10 Seat)',
         rateTabAirport: 'Pattaya & Hua Hin ⇄ BKK Airport',
+        rateTabDayHire: 'Day Hire (10–12 hrs)',
         thRoute: 'Route',
+        thDayHirePkg: 'Service Package',
+        dayHireRowLabel: 'Day Hire (10–12 hrs)',
         thAction: 'Book',
         btnBook: 'Book',
+        fareNotesTitle: '📌 Important Fare Notes:',
+        fareNote1: '• +100 THB / person applies on top of listed Koh Chang rates during High Season (1 Oct 2026 – 31 May 2027) and mini van rates above.',
+        fareNote2: '• MPV and Comfort Sedan (Camry) are the exact same price • Gas and toll fees are already included.',
+        fareNoteDayHire: '• Day hire (10–12 hrs): Sedan ฿3,500 / SUV ฿4,500 / Van ฿5,500 (gas & tolls included).',
+        fareNote3: '• Monsoon weather can be unpredictable—for airport transfers, please allow extra travel time.',
         portraitBadge: 'Koh Chang Mood',
         portraitLive: 'Fresh Sea Breeze',
         storyPill: 'Inside Koh Chang',
@@ -2046,6 +2066,318 @@ My ref. she will holding a sign with your name there</textarea>
         modeNightBtn: 'Night',
         modeDayBtn: 'Day'
       },
+      fr: {
+        brandSubText: 'Taxi koh',
+        brandDriverWord: 'chang',
+        navPage: 'Page',
+        navWhyUs: 'Fonctionnement',
+        navRoutes: 'Tarifs',
+        navStory: 'Histoire de l’île',
+        navBeaches: 'Plages & Îles',
+        navBook: 'Réserver',
+        heroPill: 'Mr.Jang taxi • Voiture Privée + Chauffeur Local',
+        heroPillNight: 'Mr.Jang taxi Nuit • Voiture Privée + Chauffeur',
+        heroKohChang: 'Koh Chang',
+        heroPrivateDriver: 'Chauffeur Privé',
+        heroDesc: 'Transferts fiables et tarifs fixes clairs à Koh Chang, aéroport de Trat, Pattaya, Bangkok et Hua Hin. Carburant et péages inclus.',
+        callShort: 'Appeler',
+        labelFrom: '1. Trajet / Départ',
+        labelTo: '2. Plage / Zone Koh Chang',
+        labelDate: 'Date',
+        heroCta: 'Voir le tarif',
+        beachLabel: 'Plage :',
+        spotWhite: 'White Sand',
+        spotPrao: 'Klong Prao',
+        spotSon: 'Klong Son',
+        spotKae: 'Kai Bae',
+        pageBadge: 'Page Officielle Vérifiée',
+        pageQuote: '"Tout ce dont vous avez besoin à Koh Chang est ici ! Chauffeurs locaux expérimentés, voitures propres et tarifs fixes. Carburant et péages inclus."',
+        btnFbPage: 'Voir la page Facebook',
+        btnLineChat: 'Discuter sur LINE',
+        whyPill: 'Processus & Accompagnement',
+        whyHeading: 'Comment Nous Travaillons Après Confirmation',
+        whySub: 'Mises à jour claires avant le départ, pancarte nominative et aide aux bagages à chaque trajet.',
+        stepTag1: '1–2 Jours Avant',
+        stepTag2: '1 Jour Avant',
+        stepTag3: '30 Min Avant',
+        work1Title: '1. Re-confirmation & Pancarte Nom',
+        work1Desc: 'Nous vérifions votre réservation 1 à 2 jours avant le départ et préparons la pancarte à votre nom si besoin.',
+        work2Title: '2. Infos Chauffeur & Véhicule + Bagages',
+        work2Desc: 'Recevez le nom du chauffeur, le modèle et l’immatriculation 1 jour avant, avec aide au chargement des bagages.',
+        work3Title: '3. Photo d’arrivée 30 Min Avant',
+        work3Desc: 'Nous envoyons une photo en direct dès que le chauffeur arrive à votre hôtel ou point de prise en charge 30 minutes avant.',
+        fleetSectionTitle: 'Notre Flotte Privée & Cabines VIP',
+        fleetSectionSub: 'Touchez un véhicule pour calculer le tarif exact dans la fenêtre de réservation.',
+        camryMpvNote: 'MPV et Comfort Sedan (Camry) au même tarif !',
+        fSedanTitle: 'Berline Standard (Altis)',
+        fSedanDesc: '1–3 passagers • Transfert privé économique',
+        fCamryTitle: 'Berline Confort (Camry)',
+        fCamryDesc: 'Plus d’espace jambes • Même tarif que MPV',
+        fMpvTitle: 'MPV (Innova / Veloz)',
+        fMpvDesc: 'Jusqu’à 4 passagers • Espace bagages modulable',
+        fSuvTitle: 'SUV (Fortuner)',
+        fSuvDesc: '1–4 passagers • 4 grandes valises confortablement',
+        fVanVipTitle: 'Mini Van VIP (8–9 Places)',
+        fVanVipDesc: 'Sièges capitaine / Commuter Gen6 VIP',
+        fVanCabinTitle: 'Mini Van (8–10 Places Standard)',
+        fVanCabinDesc: 'Habitacle spacieux et grand coffre arrière',
+        routesTitle: 'Tarifs Officiels Mr.Jang Taxi',
+        routesSub: 'Carburant et péages d’autoroute déjà inclus. Meilleur rapport qualité/prix que 13GO !',
+        customCalc: 'Ouvrir le calculateur',
+        rateTabCars: 'Voitures Koh Chang (Sedan / MPV / SUV)',
+        rateTabVans: 'Mini Vans Koh Chang (8–10 Places)',
+        rateTabAirport: 'Pattaya & Hua Hin ⇄ Aéroport BKK',
+        rateTabDayHire: 'Journée (10–12 h)',
+        thRoute: 'Trajet',
+        thDayHirePkg: 'Formule',
+        dayHireRowLabel: 'Location à la journée (10–12 h)',
+        thAction: 'Réserver',
+        btnBook: 'Réserver',
+        fareNotesTitle: '📌 Infos tarifs importantes :',
+        fareNote1: '• +100 THB / personne s’applique en plus des tarifs Koh Chang en haute saison (1er oct. 2026 – 31 mai 2027) et sur les mini vans ci-dessus.',
+        fareNote2: '• MPV et Comfort Sedan (Camry) au même tarif • Carburant et péages déjà inclus.',
+        fareNoteDayHire: '• Journée (10–12 h) : Sedan ฿3,500 / SUV ฿4,500 / Van ฿5,500 (carburant et péages inclus).',
+        fareNote3: '• La météo de mousson peut être imprévisible : prévoyez du temps supplémentaire pour les transferts aéroport.',
+        portraitBadge: 'Ambiance Koh Chang',
+        portraitLive: 'Brise Marine Fraîche',
+        storyPill: 'Découvrir Koh Chang',
+        islandSeaBadge: 'Transfert Île & Mer',
+        storyTitle: 'Des Baies Paisibles aux Plages Ensoleillées de l’Ouest',
+        storyDesc: 'Koh Chang réunit collines tropicales, criques émeraude et routes côtières vers White Sand, Klong Prao, Kai Bae et Klong Son. Avec un chauffeur local, profitez du trajet jusqu’à votre hôtel.',
+        perk1Title: 'Vues Côtières',
+        perk1Desc: 'Route panoramique agréable entre baies, palmiers et plages.',
+        perk2Title: 'Dépose Porte-à-Porte',
+        perk2Desc: 'Arrivée directe à votre hôtel ou resort sur l’île.',
+        perk3Title: 'Carburant & Péages Inclus',
+        perk3Desc: 'Tarifs fixes transparents incluant essence et péages.',
+        moodBreeze: 'Brise Marine',
+        moodSunset: 'Coucher de Soleil',
+        moodLocal: 'Esprit Local',
+        beachesPill: 'Plages & Îles de Koh Chang',
+        beachesHeading: 'Baies Lumineuses, Sable Blanc & Vues d’Île',
+        beachesSub: 'Touchez une plage pour la sélectionner ou passez des baies lumineuses aux couchers de soleil dorés.',
+        tabBrightSea: 'Mer Claire & Baies',
+        tabSunsetBeach: 'Coucher de Soleil',
+        bWhiteTitle: 'White Sand Beach',
+        bWhiteDesc: 'Sable fin, eau claire et resorts animés en bord de mer.',
+        bNgamTitle: 'Baie de Koh Ngam',
+        bNgamDesc: 'Eau émeraude entourée de palmiers et collines verdoyantes.',
+        bSonTitle: 'Côte de Klong Son',
+        bSonDesc: 'Littoral nord paisible avec vue mer calme.',
+        bSon2Title: 'Baie de Klong Son',
+        bSon2Desc: 'Courbe turquoise et route côtière agréable.',
+        bYaoTitle: 'Crique de Had Yao',
+        bYaoDesc: 'Eau peu profonde et décor montagneux.',
+        bYao2Title: 'Horizon de Had Yao',
+        bYao2Desc: 'Air marin frais et côte tranquille.',
+        bKaeTitle: 'Plage de Kai Bae',
+        bKaeDesc: 'Vue ensoleillée vers les petits îlots au large.',
+        bLaoYa2Title: 'Vue sur Koh Lao Ya',
+        bLaoYa2Desc: 'Eaux turquoise et escapade insulaire.',
+        bPraoSunsetTitle: 'Coucher de Soleil à Klong Prao',
+        bPraoSunsetDesc: 'Lueur orangée et dorée le long de la plage.',
+        bKaeSunsetTitle: 'Heure Dorée à Kai Bae',
+        bKaeSunsetDesc: 'Reflets roses et dorés sur l’eau calme du soir.',
+        btnSelectSpot: 'Choisir ce lieu →',
+        parallaxBadge: 'Koh Lao Ya & Littoral de Koh Chang',
+        parallaxTitle: 'Eaux Cristallines, Horizons d’Île & Transferts Fluides',
+        parallaxDesc: 'Carburant et péages déjà inclus depuis l’aéroport, l’embarcadère, la ville ou votre hôtel sans surprise.',
+        parallaxCta: 'Réserver une Voiture →',
+        btnSwitchBay: 'Changer de Vue',
+        footerTag: 'Taxi koh chang (Mr.jang taxi) • Koh Chang, Trat, Thaïlande',
+        modalTitle: 'Mr.Jang taxi • Calculateur & Réservation',
+        modalSub: 'Choisissez le trajet, passagers, bagages, véhicule et lien Google Maps',
+        stepGuestsBags: '3. Passagers & Bagages',
+        lblHighSeason: '+100 THB/pers. (Haute Saison / Note Van)',
+        bagVisualTitle: 'Vos Bagages :',
+        noBagsText: 'Aucun bagage sélectionné',
+        detailSectionTitle: '5. Détails du Trajet & Bon de Réservation',
+        lblGuest: 'Nom du Passager',
+        lblFlight: 'N° de Vol',
+        lblDriver: 'Nom du Chauffeur',
+        lblCarPlate: 'Véhicule & Plaque',
+        lblCustomPickup: 'Lieu de Prise en Charge',
+        lblCustomDropoff: 'Lieu de Dépose',
+        lblPlaceSearch: 'Rechercher un Lieu ou Coller un Lien Google Maps',
+        btnUseGps: 'Ma Position',
+        btnOpenMap: 'Ouvrir Carte',
+        lblPriceNote: 'Note de Paiement',
+        lblMeetingNote: 'Point de Rendez-vous & Pancarte',
+        labelTime: 'Heure',
+        labelPax: 'Passagers',
+        labelLargeBag: 'Grande Valise',
+        labelSmallBag: 'Petit Bagage',
+        labelVehicle: '4. Touchez la Photo du Véhicule',
+        sizeHint: 'Envisagez un véhicule plus grand pour plus de bagages.',
+        totalFareLabel: 'Tarif Fixe Total',
+        fareNote: 'Carburant, péages, voiture privée et chauffeur inclus',
+        sendPrompt: 'Réserver via',
+        btnCopySummary: 'Copier le Résumé',
+        btnOpenVoucher: 'Voir & Télécharger le Voucher',
+        voucherTitle: 'Bon de Transfert (Booking Voucher)',
+        voucherSub: 'Prêt à télécharger ou partager avec le passager et le chauffeur',
+        btnCopy: 'Copier',
+        btnDownloadVoucher: 'Télécharger',
+        btnPrintPdf: 'Imprimer / PDF',
+        modeNightBtn: 'Nuit',
+        modeDayBtn: 'Jour'
+      },
+      de: {
+        brandSubText: 'Taxi koh',
+        brandDriverWord: 'chang',
+        navPage: 'Seite',
+        navWhyUs: 'Ablauf',
+        navRoutes: 'Preise',
+        navStory: 'Insel-Story',
+        navBeaches: 'Strände & Inseln',
+        navBook: 'Buchen',
+        heroPill: 'Mr.Jang taxi • Privater Wagen + Lokaler Fahrer',
+        heroPillNight: 'Mr.Jang taxi Nacht • Privater Wagen + Fahrer',
+        heroKohChang: 'Koh Chang',
+        heroPrivateDriver: 'Privater Fahrer',
+        heroDesc: 'Zuverlässige Transfers & klare Festpreise für Koh Chang, Flughafen Trat, Pattaya, Bangkok und Hua Hin. Kraftstoff und Maut inklusive.',
+        callShort: 'Anrufen',
+        labelFrom: '1. Strecke / Start',
+        labelTo: '2. Strand / Zone Koh Chang',
+        labelDate: 'Datum',
+        heroCta: 'Preis prüfen',
+        beachLabel: 'Strandspot:',
+        spotWhite: 'White Sand',
+        spotPrao: 'Klong Prao',
+        spotSon: 'Klong Son',
+        spotKae: 'Kai Bae',
+        pageBadge: 'Offizielle Verifizierte Seite',
+        pageQuote: '"Alles für Koh Chang finden Sie hier! Erfahrene lokale Fahrer, saubere Fahrzeuge und faire Festpreise. Kraftstoff und Maut inklusive."',
+        btnFbPage: 'Facebook-Seite öffnen',
+        btnLineChat: 'Auf LINE chatten',
+        whyPill: 'Ablauf & Service',
+        whyHeading: 'So Läuft Es Nach Ihrer Buchungsbestätigung',
+        whySub: 'Klare Infos vor der Abholung, Namensschild-Empfang und Hilfe beim Gepäck auf jeder Fahrt.',
+        stepTag1: '1–2 Tage Vorher',
+        stepTag2: '1 Tag Vorher',
+        stepTag3: '30 Min. Vorher',
+        work1Title: '1. Buchungscheck & Namensschild',
+        work1Desc: 'Wir prüfen Ihre Fahrt 1–2 Tage vorher und halten bei Bedarf ein Namensschild am Ausgang bereit.',
+        work2Title: '2. Fahrer- & Fahrzeug-Info + Gepäckhilfe',
+        work2Desc: '1 Tag vorher erhalten Sie Fahrername, Fahrzeugmodell und Kennzeichen – inklusive Hilfe beim Verstauen des Gepäcks.',
+        work3Title: '3. Ankunftsfoto 30 Min. Vorher',
+        work3Desc: 'Sobald der Fahrer 30 Minuten früher am Hotel oder Abholort eintrifft, senden wir ein Live-Foto.',
+        fleetSectionTitle: 'Unsere Privatflotte & VIP-Kabinen',
+        fleetSectionSub: 'Tippen Sie auf ein Fahrzeug, um den genauen Preis im Buchungsfenster zu berechnen.',
+        camryMpvNote: 'MPV und Comfort Sedan (Camry) zum gleichen Preis!',
+        fSedanTitle: 'Standard-Limousine (Altis)',
+        fSedanDesc: '1–3 Gäste • Günstiger Privattransfer',
+        fCamryTitle: 'Komfort-Limousine (Camry)',
+        fCamryDesc: 'Mehr Beinfreiheit • Gleicher Preis wie MPV',
+        fMpvTitle: 'MPV (Innova / Veloz)',
+        fMpvDesc: 'Bis zu 4 Gäste • Flexibler Gepäckraum',
+        fSuvTitle: 'SUV (Fortuner)',
+        fSuvDesc: '1–4 Gäste • Bis zu 4 große Koffer bequem',
+        fVanVipTitle: 'VIP-Minivan (8–9 Sitze)',
+        fVanVipDesc: 'Captain-Sitze / Commuter Gen6 VIP',
+        fVanCabinTitle: 'Minivan (8–10 Normalsitze)',
+        fVanCabinDesc: 'Geräumige Kabine & großer Gepäckbereich',
+        routesTitle: 'Offizielle Preise Mr.Jang Taxi',
+        routesSub: 'Kraftstoff und Autobahnmaut sind bereits inklusive. Besseres Preis-Leistungs-Verhältnis als 13GO!',
+        customCalc: 'Preisrechner öffnen',
+        rateTabCars: 'PKW Koh Chang (Sedan / MPV / SUV)',
+        rateTabVans: 'Minivans Koh Chang (8–10 Sitze)',
+        rateTabAirport: 'Pattaya & Hua Hin ⇄ Flughafen BKK',
+        rateTabDayHire: 'Tagesmiete (10–12 Std.)',
+        thRoute: 'Strecke',
+        thDayHirePkg: 'Paket',
+        dayHireRowLabel: 'Tagesmiete (10–12 Std.)',
+        thAction: 'Buchen',
+        btnBook: 'Buchen',
+        fareNotesTitle: '📌 Wichtige Preisinfos:',
+        fareNote1: '• +100 THB / Person zusätzlich zu den Koh-Chang-Preisen in der Hochsaison (1. Okt. 2026 – 31. Mai 2027) sowie bei den obigen Minivan-Preisen.',
+        fareNote2: '• MPV und Comfort Sedan (Camry) gleicher Preis • Kraftstoff und Maut sind bereits inklusive.',
+        fareNoteDayHire: '• Tagesmiete (10–12 Std.): Sedan ฿3,500 / SUV ฿4,500 / Van ฿5,500 (Kraftstoff & Maut inklusive).',
+        fareNote3: '• Monsunwetter kann unvorhersehbar sein – bitte extra Fahrzeit für Flughafentransfers einplanen.',
+        portraitBadge: 'Koh Chang Feeling',
+        portraitLive: 'Frische Meeresbrise',
+        storyPill: 'Koh Chang Erleben',
+        islandSeaBadge: 'Insel- & Meertransfer',
+        storyTitle: 'Von Ruhigen Buchten zu Sonnigen Westküstenstränden',
+        storyDesc: 'Koh Chang verbindet grüne Hügel, smaragdgrüne Buchten und Küstenstraßen vorbei an White Sand, Klong Prao, Kai Bae und Klong Son. Mit einem lokalen Fahrer entspannt zum Resort.',
+        perk1Title: 'Küstenblicke',
+        perk1Desc: 'Angenehme Fahrt entlang von Buchten, Palmen und Stränden.',
+        perk2Title: 'Direkt zum Resort',
+        perk2Desc: 'Bequeme Abgabe direkt am Hotel oder Resort auf der Insel.',
+        perk3Title: 'Kraftstoff & Maut Inklusive',
+        perk3Desc: 'Transparente Festpreise inklusive Benzin und Mautgebühren.',
+        moodBreeze: 'Meeresbrise',
+        moodSunset: 'Sonnenuntergang',
+        moodLocal: 'Lokal Unterwegs',
+        beachesPill: 'Strände & Inseln auf Koh Chang',
+        beachesHeading: 'Helle Buchten, Weißer Sand & Inselblicke',
+        beachesSub: 'Wählen Sie einen Strandspot aus oder wechseln Sie zwischen hellen Tagesbuchten und goldenen Sonnenuntergängen.',
+        tabBrightSea: 'Klares Meer & Buchten',
+        tabSunsetBeach: 'Sonnenuntergang',
+        bWhiteTitle: 'White Sand Beach',
+        bWhiteDesc: 'Feiner Sand, klares Wasser & lebhafte Strandresorts.',
+        bNgamTitle: 'Koh Ngam Bucht',
+        bNgamDesc: 'Smaragdgrünes Wasser umrahmt von Palmen und Hügeln.',
+        bSonTitle: 'Klong Son Küste',
+        bSonDesc: 'Ruhige Nordküste mit entspanntem Meerblick.',
+        bSon2Title: 'Klong Son Bucht',
+        bSon2Desc: 'Geschwungene Türkisbucht und entspannte Küstenfahrt.',
+        bYaoTitle: 'Had Yao Bucht',
+        bYaoDesc: 'Klares flaches Wasser vor grüner Bergkulisse.',
+        bYao2Title: 'Had Yao Horizont',
+        bYao2Desc: 'Frische Seeluft und ruhiger Küstenabschnitt.',
+        bKaeTitle: 'Kai Bae Strand',
+        bKaeDesc: 'Sonnige Bucht mit Blick auf kleine vorgelagerte Inseln.',
+        bLaoYa2Title: 'Koh Lao Ya Ausblick',
+        bLaoYa2Desc: 'Klares türkisfarbenes Wasser und Inselruhe.',
+        bPraoSunsetTitle: 'Klong Prao Sonnenuntergang',
+        bPraoSunsetDesc: 'Warmer Gold-Orange-Schimmer am langen Sandstrand.',
+        bKaeSunsetTitle: 'Kai Bae Goldene Stunde',
+        bKaeSunsetDesc: 'Sanfte Rosa- und Goldtöne über ruhigem Abendwasser.',
+        btnSelectSpot: 'Ziel wählen →',
+        parallaxBadge: 'Koh Lao Ya & Küste von Koh Chang',
+        parallaxTitle: 'Klares Wasser, Inselhorizonte & Entspannte Transfers',
+        parallaxDesc: 'Kraftstoff und Mautgebühren sind bereits inklusive – ab Flughafen, Pier, Stadt oder Resort ohne Preisüberraschungen.',
+        parallaxCta: 'Privatwagen Buchen →',
+        btnSwitchBay: 'Buchtansicht wechseln',
+        footerTag: 'Taxi koh chang (Mr.jang taxi) • Koh Chang, Trat, Thailand',
+        modalTitle: 'Mr.Jang taxi • Preisrechner & Buchung',
+        modalSub: 'Strecke, Gäste, Gepäck, Fahrzeug & Google-Maps-Link wählen',
+        stepGuestsBags: '3. Gäste & Gepäck wählen',
+        lblHighSeason: '+100 THB/Pers. (Hauptsaison / Van-Hinweis)',
+        bagVisualTitle: 'Ihr Gepäck:',
+        noBagsText: 'Kein Gepäck gewählt',
+        detailSectionTitle: '5. Reise- & Voucher-Details',
+        lblGuest: 'Gastname',
+        lblFlight: 'Flugnummer',
+        lblDriver: 'Fahrername',
+        lblCarPlate: 'Fahrzeug & Kennzeichen',
+        lblCustomPickup: 'Abholort',
+        lblCustomDropoff: 'Zielort',
+        lblPlaceSearch: 'Ort suchen oder Google-Maps-Link einfügen',
+        btnUseGps: 'Mein Standort',
+        btnOpenMap: 'Karte öffnen',
+        lblPriceNote: 'Zahlungshinweis',
+        lblMeetingNote: 'Treffpunkt & Namensschild',
+        labelTime: 'Abholzeit',
+        labelPax: 'Gäste',
+        labelLargeBag: 'Großer Koffer',
+        labelSmallBag: 'Handgepäck',
+        labelVehicle: '4. Fahrzeugfoto antippen',
+        sizeHint: 'Für zusätzliches Gepäck empfiehlt sich ein größeres Fahrzeug.',
+        totalFareLabel: 'Gesamtfestpreis',
+        fareNote: 'Kraftstoff, Maut, Privatwagen & Fahrer inklusive',
+        sendPrompt: 'Buchen über',
+        btnCopySummary: 'Zusammenfassung kopieren',
+        btnOpenVoucher: 'Voucher öffnen & laden',
+        voucherTitle: 'Transfer-Buchungs-Voucher',
+        voucherSub: 'Bereit zum Herunterladen oder Teilen mit Gast & Fahrer',
+        btnCopy: 'Kopieren',
+        btnDownloadVoucher: 'Download',
+        btnPrintPdf: 'Drucken / PDF',
+        modeNightBtn: 'Nacht',
+        modeDayBtn: 'Tag'
+      },
       th: {
         brandSubText: 'Taxi koh',
         brandDriverWord: 'chang',
@@ -2059,7 +2391,7 @@ My ref. she will holding a sign with your name there</textarea>
         heroPillNight: 'Mr.Jang taxi ยามค่ำคืน • รถส่วนตัว + คนขับ',
         heroKohChang: 'เกาะช้าง',
         heroPrivateDriver: 'รถส่วนตัวพร้อมคนขับ',
-        heroDesc: 'ราคาชัดเจน คุ้มค่า สะดวกสบาย ทั้งเกาะช้าง สนามบินตราด พัทยา กรุงเทพฯ และหัวหิน',
+        heroDesc: 'ราคาชัดเจน คุ้มค่า สะดวกสบาย ทั้งเกาะช้าง สนามบินตราด พัทยา กรุงเทพฯ และหัวหิน รวมค่าน้ำมันและค่าทางด่วนแล้ว',
         callShort: 'โทร',
         labelFrom: '1. เส้นทาง / จุดรับ',
         labelTo: '2. โซนชายหาดบนเกาะช้าง',
@@ -2071,12 +2403,15 @@ My ref. she will holding a sign with your name there</textarea>
         spotSon: 'คลองสน',
         spotKae: 'ไก่แบ้',
         pageBadge: 'เพจทางการยืนยันตัวตน',
-        pageQuote: '"ครบทุกบริการเดินทางบนเกาะช้าง คนขับท้องถิ่นมากประสบการณ์ รถสะอาด ราคาชัดเจนเป็นกันเอง"',
+        pageQuote: '"ครบทุกบริการเดินทางบนเกาะช้าง คนขับท้องถิ่นมากประสบการณ์ รถสะอาด ราคาชัดเจน รวมค่าน้ำมันและค่าทางด่วนแล้ว"',
         btnFbPage: 'ไปที่เพจ Facebook',
         btnLineChat: 'แชทผ่าน LINE',
         whyPill: 'ขั้นตอนมาตรฐานหลังยืนยันทริป',
         whyHeading: 'การทำงานของเราหลังยืนยันการเดินทาง',
         whySub: 'อัปเดตชัดเจนก่อนเดินทาง ถือป้ายชื่อรับตรงจุด และช่วยดูแลสัมภาระอย่างเรียบร้อย',
+        stepTag1: 'ล่วงหน้า 1–2 วัน',
+        stepTag2: 'ล่วงหน้า 1 วัน',
+        stepTag3: 'ก่อนเวลา 30 นาที',
         work1Title: '1. เช็กทริปล่วงหน้า 1–2 วัน & ป้ายชื่อ',
         work1Desc: 'ตรวจสอบรายละเอียดการเดินทางล่วงหน้า 1–2 วัน และเตรียมป้ายชื่อที่จุดนัดพบเมื่อต้องการ',
         work2Title: '2. แจ้งคนขับ-ทะเบียนล่วงหน้า 1 วัน & จัดกระเป๋า',
@@ -2104,9 +2439,17 @@ My ref. she will holding a sign with your name there</textarea>
         rateTabCars: 'รถเกาะช้าง (Sedan / MPV / SUV)',
         rateTabVans: 'รถตู้ไปเกาะช้าง (8–10 ที่นั่ง)',
         rateTabAirport: 'พัทยา & หัวหิน ⇄ สนามบินสุวรรณภูมิ',
+        rateTabDayHire: 'เหมาวัน (10–12 ชม.)',
         thRoute: 'เส้นทาง',
+        thDayHirePkg: 'แพ็กเกจบริการ',
+        dayHireRowLabel: 'เหมาวัน (10–12 ชม.)',
         thAction: 'จอง',
         btnBook: 'จอง',
+        fareNotesTitle: '📌 หมายเหตุราคาสำคัญ:',
+        fareNote1: '• บวกเพิ่ม 100 บาท/ท่าน จากราคาเกาะช้างช่วง High Season (1 ต.ค. 2026 – 31 พ.ค. 2027) และเรทรถตู้ด้านบน',
+        fareNote2: '• MPV และ Comfort Sedan (Camry) ราคาเท่ากัน • รวมค่าน้ำมันและค่าทางด่วนเรียบร้อยแล้ว',
+        fareNoteDayHire: '• เหมาวัน (10–12 ชม.): Sedan ฿3,500 / SUV ฿4,500 / Van ฿5,500 (รวมค่าน้ำมันและค่าทางด่วนแล้ว)',
+        fareNote3: '• สภาพอากาศช่วงมรสุมอาจเปลี่ยนแปลงได้ แนะนำเผื่อเวลาเดินทางสำหรับรับ-ส่งสนามบิน',
         portraitBadge: 'บรรยากาศเกาะช้าง',
         portraitLive: 'ลมทะเลสดชื่น',
         storyPill: 'เรื่องราวบนเกาะช้าง',
@@ -2200,7 +2543,26 @@ My ref. she will holding a sign with your name there</textarea>
         koh_chang_bkk_airport: 'Koh Chang ⇄ BKK Airport',
         koh_chang_bkk_city: 'Koh Chang ⇄ BKK City',
         pattaya_bkk_airport: 'Pattaya ⇄ BKK Airport',
-        huahin_bkk_airport: 'Hua Hin ⇄ BKK Airport'
+        huahin_bkk_airport: 'Hua Hin ⇄ BKK Airport',
+        day_hire_10_12h: 'Day Hire (10–12 hrs)'
+      },
+      fr: {
+        koh_chang_trat: 'Koh Chang ⇄ Aéroport de Trat',
+        koh_chang_pattaya: 'Koh Chang ⇄ Pattaya',
+        koh_chang_bkk_airport: 'Koh Chang ⇄ Aéroport de Bangkok (BKK)',
+        koh_chang_bkk_city: 'Koh Chang ⇄ Centre de Bangkok',
+        pattaya_bkk_airport: 'Pattaya ⇄ Aéroport de Bangkok (BKK)',
+        huahin_bkk_airport: 'Hua Hin ⇄ Aéroport de Bangkok (BKK)',
+        day_hire_10_12h: 'Location à la journée (10–12 h)'
+      },
+      de: {
+        koh_chang_trat: 'Koh Chang ⇄ Flughafen Trat',
+        koh_chang_pattaya: 'Koh Chang ⇄ Pattaya',
+        koh_chang_bkk_airport: 'Koh Chang ⇄ Flughafen Bangkok (BKK)',
+        koh_chang_bkk_city: 'Koh Chang ⇄ Bangkok Stadt',
+        pattaya_bkk_airport: 'Pattaya ⇄ Flughafen Bangkok (BKK)',
+        huahin_bkk_airport: 'Hua Hin ⇄ Flughafen Bangkok (BKK)',
+        day_hire_10_12h: 'Tagesmiete (10–12 Std.)'
       },
       th: {
         koh_chang_trat: 'เกาะช้าง ⇄ สนามบินตราด',
@@ -2208,7 +2570,8 @@ My ref. she will holding a sign with your name there</textarea>
         koh_chang_bkk_airport: 'เกาะช้าง ⇄ สนามบินสุวรรณภูมิ',
         koh_chang_bkk_city: 'เกาะช้าง ⇄ กรุงเทพฯ',
         pattaya_bkk_airport: 'พัทยา ⇄ สนามบินสุวรรณภูมิ',
-        huahin_bkk_airport: 'หัวหิน ⇄ สนามบินสุวรรณภูมิ'
+        huahin_bkk_airport: 'หัวหิน ⇄ สนามบินสุวรรณภูมิ',
+        day_hire_10_12h: 'เหมาวัน (10–12 ชม.)'
       }
     };
 
@@ -2220,6 +2583,22 @@ My ref. she will holding a sign with your name there</textarea>
         kai_bae: 'Kai Bae Beach',
         had_yao: 'Had Yao Bay',
         koh_ngam: 'Koh Ngam / Nearby Isles'
+      },
+      fr: {
+        white_sand: 'White Sand Beach',
+        klong_prao: 'Klong Prao Beach',
+        klong_son: 'Klong Son Bay',
+        kai_bae: 'Kai Bae Beach',
+        had_yao: 'Had Yao Bay',
+        koh_ngam: 'Koh Ngam / Îles Proches'
+      },
+      de: {
+        white_sand: 'White Sand Beach',
+        klong_prao: 'Klong Prao Beach',
+        klong_son: 'Klong Son Bay',
+        kai_bae: 'Kai Bae Beach',
+        had_yao: 'Had Yao Bay',
+        koh_ngam: 'Koh Ngam / Nachbarinseln'
       },
       th: {
         white_sand: 'หาดทรายขาว',
@@ -2234,18 +2613,26 @@ My ref. she will holding a sign with your name there</textarea>
     const spotNotes = {
       white_sand: {
         en: 'Clear turquoise water & easy resort drop-off',
+        fr: 'Eau turquoise claire et dépose facile au resort',
+        de: 'Klares türkisfarbenes Wasser & bequeme Resort-Anfahrt',
         th: 'น้ำทะเลสีฟ้าใส เดินทางถึงรีสอร์ตสะดวก'
       },
       klong_prao: {
         en: 'Lush palms & calm sunset resort area',
+        fr: 'Palmiers et quartier calme au coucher du soleil',
+        de: 'Palmen & ruhige Resort-Lage zum Sonnenuntergang',
         th: 'ร่มรื่นแนวต้นมะพร้าว บรรยากาศสบายริมทะเล'
       },
       klong_son: {
         en: 'Calm northern bay & easy coastal transfer',
+        fr: 'Baie nord paisible et transfert côtier facile',
+        de: 'Ruhige Nordbucht & entspannter Küstentransfer',
         th: 'อ่าวทางเหนือบรรยากาศสงบ เดินทางสะดวก'
       },
       kai_bae: {
         en: 'Sunny sea views & golden evening horizons',
+        fr: 'Vues mer ensoleillées et horizons dorés du soir',
+        de: 'Sonnige Meerblicke & goldene Abendstimmung',
         th: 'วิวทะเลสดใสและแสงยามเย็นสวยสบายตา'
       }
     };
@@ -2253,14 +2640,20 @@ My ref. she will holding a sign with your name there</textarea>
     const storyMoodTips = {
       breeze: {
         en: 'Fresh coastal air & easy stops from piers and resorts around the island.',
+        fr: 'Air marin frais et arrêts faciles depuis les embarcadères et resorts.',
+        de: 'Frische Meeresluft & bequeme Stopps ab Pier und Resort.',
         th: 'ลมทะเลสดชื่น แวะจุดพักและส่งตรงถึงรีสอร์ตทั่วเกาะได้สะดวก'
       },
       sunset: {
         en: 'Warm golden-hour skies along Klong Prao and Kai Bae beaches.',
+        fr: 'Ciel doré chaleureux le long de Klong Prao et Kai Bae.',
+        de: 'Warme Abendstimmung an den Stränden Klong Prao und Kai Bae.',
         th: 'แสงยามเย็นโทนอบอุ่นริมหาดคลองพร้าวและหาดไก่แบ้'
       },
       local: {
         en: 'Gas & tolls included with local drivers who know ferry timing and routes.',
+        fr: 'Carburant et péages inclus avec chauffeurs locaux connaissant les ferries.',
+        de: 'Kraftstoff & Maut inklusive mit ortskundigen Fahrern und Fährzeiten.',
         th: 'รวมค่าน้ำมันและทางด่วนแล้ว พร้อมคนขับที่รู้เส้นทางและรอบเรือ'
       }
     };
@@ -2299,6 +2692,10 @@ My ref. she will holding a sign with your name there</textarea>
       huahin_bkk_airport: {
         sedan: 1800, comfort_sedan: 2000, mpv: 2000, suv: 2200,
         van_normal: 4600, van_captain: 5100, van_vip: 5600
+      },
+      day_hire_10_12h: {
+        sedan: 3500, comfort_sedan: 3500, mpv: 4500, suv: 4500,
+        van_normal: 5500, van_captain: 5500, van_vip: 5500
       }
     };
 
@@ -2432,7 +2829,7 @@ My ref. she will holding a sign with your name there</textarea>
       updateMapPreviewUI();
       if (box) box.classList.add('hidden');
       calculateBooking();
-      showToast(state.lang === 'en' ? `Selected: ${place.name}` : `เลือกจุดหมาย: ${place.name}`);
+      showToast(state.lang === 'th' ? `เลือกจุดหมาย: ${place.name}` : `Selected: ${place.name}`);
     }
 
     function clearPlaceSearch() {
@@ -2450,11 +2847,10 @@ My ref. she will holding a sign with your name there</textarea>
 
     function useCurrentLocation() {
       if (!navigator.geolocation) {
-        showToast(state.lang === 'en' ? 'Geolocation is not supported on this device.' : 'อุปกรณ์นี้ไม่รองรับการระบุตำแหน่งค่ะ');
+        showToast(state.lang === 'th' ? 'อุปกรณ์นี้ไม่รองรับการระบุตำแหน่งค่ะ' : 'Geolocation is not supported on this device.');
         return;
       }
-
-      showToast(state.lang === 'en' ? 'Getting current location...' : 'กำลังดึงตำแหน่งปัจจุบัน...');
+      showToast(state.lang === 'th' ? 'กำลังดึงตำแหน่งปัจจุบัน...' : 'Getting current location...');
       navigator.geolocation.getCurrentPosition(
         pos => {
           const lat = pos.coords.latitude.toFixed(6);
@@ -2474,10 +2870,10 @@ My ref. she will holding a sign with your name there</textarea>
           state.selectedMapLink = gpsUrl;
           updateMapPreviewUI();
           calculateBooking();
-          showToast(state.lang === 'en' ? 'Current location pinned!' : 'ปักหมุดตำแหน่งปัจจุบันแล้วค่ะ');
+          showToast(state.lang === 'th' ? 'ปักหมุดตำแหน่งปัจจุบันแล้วค่ะ' : 'Current location pinned!');
         },
         () => {
-          showToast(state.lang === 'en' ? 'Location permission denied or unavailable.' : 'ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่งค่ะ');
+          showToast(state.lang === 'th' ? 'ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่งค่ะ' : 'Location permission denied or unavailable.');
         },
         { enableHighAccuracy: true, timeout: 8000 }
       );
@@ -2525,7 +2921,7 @@ My ref. she will holding a sign with your name there</textarea>
 
     function setRateTab(tab) {
       state.rateTab = tab;
-      const tabs = ['cars', 'vans', 'airport'];
+      const tabs = ['cars', 'vans', 'airport', 'dayhire'];
       tabs.forEach(t => {
         const btn = document.getElementById(`rate-tab-${t}`);
         const panel = document.getElementById(`table-panel-${t}`);
@@ -2541,7 +2937,7 @@ My ref. she will holding a sign with your name there</textarea>
     }
 
     function updateBrandTexts() {
-      const dict = translations[state.lang];
+      const dict = translations[state.lang] || translations.en;
       const accentEl = document.getElementById('brand-accent');
       const subEl = document.getElementById('brand-sub');
 
@@ -2598,7 +2994,7 @@ My ref. she will holding a sign with your name there</textarea>
       if (dIcon) dIcon.setAttribute('data-lucide', night ? 'sun' : 'moon');
       if (mIcon) mIcon.setAttribute('data-lucide', night ? 'sun' : 'moon');
 
-      const dict = translations[state.lang];
+      const dict = translations[state.lang] || translations.en;
       const mobileThemeLabel = document.getElementById('mobile-theme-label');
       if (mobileThemeLabel) {
         mobileThemeLabel.textContent = night ? dict.modeDayBtn : dict.modeNightBtn;
@@ -2625,29 +3021,29 @@ My ref. she will holding a sign with your name there</textarea>
     }
 
     function setLanguage(lang) {
-      state.lang = lang;
-      document.documentElement.lang = lang;
+      state.lang = translations[lang] ? lang : 'en';
+      document.documentElement.lang = state.lang;
 
-      const enBtn = document.getElementById('lang-en-btn');
-      const thBtn = document.getElementById('lang-th-btn');
-      const mEnBtn = document.getElementById('m-lang-en-btn');
-      const mThBtn = document.getElementById('m-lang-th-btn');
+      const langs = ['en', 'fr', 'de', 'th'];
+      langs.forEach(code => {
+        const dBtn = document.getElementById(`lang-${code}-btn`);
+        const mBtn = document.getElementById(`m-lang-${code}-btn`);
+        const active = code === state.lang;
+        if (dBtn) {
+          dBtn.className = active
+            ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition'
+            : 'px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition';
+        }
+        if (mBtn) {
+          mBtn.className = active
+            ? 'px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition'
+            : 'px-2.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition';
+        }
+      });
 
-      if (lang === 'en') {
-        enBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition';
-        thBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition';
-        mEnBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition';
-        mThBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition';
-        document.body.classList.remove('font-th');
-      } else {
-        thBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-lagoon-500 text-white shadow-xs transition';
-        enBtn.className = 'px-2.5 py-1 rounded-full text-xs font-bold text-lagoon-900 hover:text-lagoon-600 transition';
-        mThBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-lagoon-500 text-white shadow-xs transition';
-        mEnBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold text-lagoon-900 transition';
-        document.body.classList.add('font-th');
-      }
+      document.body.classList.toggle('font-th', state.lang === 'th');
 
-      const dict = translations[lang];
+      const dict = translations[state.lang] || translations.en;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
@@ -2658,19 +3054,21 @@ My ref. she will holding a sign with your name there</textarea>
         if (dict[key]) el.placeholder = dict[key];
       });
 
+      const rMap = routeLabels[state.lang] || routeLabels.en;
       ['pickup-select', 'modal-pickup'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         Array.from(sel.options).forEach(opt => {
-          if (routeLabels[lang][opt.value]) opt.text = routeLabels[lang][opt.value];
+          if (rMap[opt.value]) opt.text = rMap[opt.value];
         });
       });
 
+      const sMap = spotLabels[state.lang] || spotLabels.en;
       ['dropoff-select', 'modal-dropoff'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         Array.from(sel.options).forEach(opt => {
-          if (spotLabels[lang][opt.value]) opt.text = spotLabels[lang][opt.value];
+          if (sMap[opt.value]) opt.text = sMap[opt.value];
         });
       });
 
@@ -2779,10 +3177,11 @@ My ref. she will holding a sign with your name there</textarea>
     function renderBagVisualIcons() {
       const box = document.getElementById('bag-icon-preview');
       if (!box) return;
+      const dict = translations[state.lang] || translations.en;
 
       const totalBags = state.largeBag + state.smallBag;
       if (totalBags === 0) {
-        box.innerHTML = `<span class="text-slate-400 font-medium">${translations[state.lang].noBagsText}</span>`;
+        box.innerHTML = `<span class="text-slate-400 font-medium">${dict.noBagsText}</span>`;
         return;
       }
 
@@ -2896,7 +3295,7 @@ My ref. she will holding a sign with your name there</textarea>
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(state.lang === 'en' ? 'Booking summary copied!' : 'ก๊อปข้อความสรุปแล้วค่ะ');
+        showToast(state.lang === 'th' ? 'ก๊อปข้อความสรุปแล้วค่ะ' : 'Booking summary copied!');
       } catch (e) {}
       document.body.removeChild(ta);
     }
@@ -2933,7 +3332,7 @@ My ref. she will holding a sign with your name there</textarea>
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(state.lang === 'en' ? 'Booking voucher downloaded!' : 'ดาวน์โหลดใบจองเรียบร้อยแล้วค่ะ');
+      showToast(state.lang === 'th' ? 'ดาวน์โหลดใบจองเรียบร้อยแล้วค่ะ' : 'Booking voucher downloaded!');
     }
 
     function openBookingModal() {
